@@ -32,7 +32,7 @@
 <meta name="description" content="从 Gridea 迁移到 Gridea Pro 的完整指南：两版数据结构的差异（6 位 NanoID、标签分类改存 ID、时间字段拆分）、启动时自动迁移做了什么、迁移前如何备份，以及一步步完成迁移的操作流程。">
 <meta name="keywords" content="述尔, Eliauk, 产品经理, Product Manager, AI, FDE, Forward Deployed Engineer, Gridea Pro, Gridea, 静态博客, Static Blog, 静态博客客户端, Static Blog Client, Vibe Coding">
 <link rel="canonical" href="https://are.ink/post/migrating-from-gridea-to-gridea-pro/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从 Gridea 迁移到 Gridea Pro：零风险完整指南","url":"https://are.ink/post/migrating-from-gridea-to-gridea-pro/","description":"从 Gridea 迁移到 Gridea Pro 的完整指南：两版数据结构的差异（6 位 NanoID、标签分类改存 ID、时间字段拆分）、启动时自动迁移做了什么、迁移前如何备份，以及一步步完成迁移的操作流程。","image":"https://are.ink/post-images/migrating-from-gridea-to-gridea-pro-cover.webp","datePublished":"2026-04-02T23:00:00+08:00","dateModified":"2026-04-03T00:19:05+08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从 Gridea 迁移到 Gridea Pro：零风险完整指南","url":"https://are.ink/post/migrating-from-gridea-to-gridea-pro/","description":"从 Gridea 迁移到 Gridea Pro 的完整指南：两版数据结构的差异（6 位 NanoID、标签分类改存 ID、时间字段拆分）、启动时自动迁移做了什么、迁移前如何备份，以及一步步完成迁移的操作流程。","image":"https://are.ink/post-images/migrating-from-gridea-to-gridea-pro-cover.webp","datePublished":"2026-04-02T23:00:00+08:00","dateModified":"2026-11-28T23:51:40+08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://are.ink","name":"述尔","position":1},{"@type":"ListItem","item":"https://are.ink/post/migrating-from-gridea-to-gridea-pro/","name":"从 Gridea 迁移到 Gridea Pro：零风险完整指南","position":2}]}</script>
 <meta property="og:title" content="从 Gridea 迁移到 Gridea Pro：零风险完整指南">
 <meta property="og:description" content="从 Gridea 迁移到 Gridea Pro 的完整指南：两版数据结构的差异（6 位 NanoID、标签分类改存 ID、时间字段拆分）、启动时自动迁移做了什么、迁移前如何备份，以及一步步完成迁移的操作流程。">
@@ -220,9 +220,8 @@
   
 
   <div class="article-content">
-    <p>如果你是 Gridea 的老用户，正在考虑是否要升级到 Gridea Pro，这篇文章是为你写的。</p>
-<p>我们知道，博客数据是多年心血的积累，迁移这件事如果出了差错，损失难以弥补。因此，在设计 Gridea Pro 时，<strong>数据兼容与自动迁移</strong>是优先级最高的功能之一。</p>
-<p><strong>结论先说：你的数据是安全的。</strong> Gridea Pro 内置了完整的自动迁移机制，无需手动转换任何文件，打开即用。</p>
+    <p><strong>结论先说：从 Gridea 迁移到 Gridea Pro 不会丢数据，也不用手动转换文件。</strong> 备份数据目录、安装 Gridea Pro、打开它，启动时会自动把标签和分类改成新的 ID 格式，文章正文一个字都不会改。迁移后需要手动重填的只有部署平台和评论系统。唯一要注意的是，迁移后的数据无法再用旧版 Gridea 打开，所以一定要先备份。</p>
+<p>博客数据是多年心血的积累，迁移出了差错损失难以弥补，所以设计 Gridea Pro 时，<strong>数据兼容与自动迁移</strong>是优先级最高的功能之一。下面依次讲两个版本的数据结构差异、迁移机制、操作步骤和常见问题。</p>
 <hr />
 <h2 id="gridea--gridea-pro-">Gridea 与 Gridea Pro 的数据结构差异</h2>
 <p>在了解迁移机制之前，先简单说明两个版本之间的数据结构变化，这有助于你理解迁移在做什么。</p>
@@ -303,7 +302,7 @@ categoryIDs:
 </ol>
 <p>整个过程完全自动，用户无感知。</p>
 <hr />
-<h2 id="heading-2">迁移前需要做什么</h2>
+<h2 id="heading-2">迁移前需要做什么？</h2>
 <h3 id="1-">1. 备份你的数据目录（强烈建议）</h3>
 <p>虽然迁移机制是非破坏性的（保留旧字段），但备份永远是最保险的一步。</p>
 <p>你的 Gridea 数据默认存放在：</p>
@@ -351,7 +350,7 @@ cp -r ~/Documents/gridea ~/Documents/gridea-backup-$(date +%Y%m%d)
 <p><strong>预览一篇文章</strong>：随机打开一篇文章进入编辑器，确认正文内容完整，标签和分类关联正确。</p>
 <p><strong>本地预览站点</strong>：点击预览，确认站点整体渲染正常。</p>
 <hr />
-<h2 id="heading-7">需要重新配置的部分</h2>
+<h2 id="heading-7">迁移后哪些设置要重新配置？</h2>
 <p>迁移机制覆盖了绝大多数数据，但以下内容由于结构变化较大，需要手动重新配置：</p>
 <h3 id="heading-8">部署平台设置</h3>
 <p>Gridea Pro 重新设计了部署配置的存储方式，<strong>不会自动读取旧版的平台配置</strong>。你需要在「基础设置」中重新填写：</p>
@@ -417,6 +416,56 @@ cp -r ~/Documents/gridea ~/Documents/gridea-backup-$(date +%Y%m%d)
 </blockquote>
 
   </div>
+
+  
+  
+  <section class="related-posts" aria-labelledby="related-posts-title">
+    <h2 id="related-posts-title" class="related-posts__title">推荐阅读</h2>
+    <div class="related-posts__grid">
+      
+      <a href="/post/gridea-pro-6-nanoid/" class="related-card">
+        
+        <div class="related-card__img"><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/gridea-pro-6-nanoid-cover.webp" alt="Gridea Pro 架构演进：为什么我们选择 6位 NanoID？" loading="lazy" /></div>
+        
+        <div class="related-card__body">
+          <span class="related-card__title">Gridea Pro 架构演进：为什么我们选择 6位 NanoID？</span>
+          <span class="related-card__meta meta-text">2026年03月03日</span>
+        </div>
+      </a>
+      
+      <a href="/post/gridea-pro-jinja2-theme-dev-guide/" class="related-card">
+        
+        <div class="related-card__img"><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/gridea-pro-jinja2-theme-dev-guide-cover.webp" alt="Gridea Pro Jinja2 主题开发完全指南：从踩坑到精通" loading="lazy" /></div>
+        
+        <div class="related-card__body">
+          <span class="related-card__title">Gridea Pro Jinja2 主题开发完全指南：从踩坑到精通</span>
+          <span class="related-card__meta meta-text">2026年02月28日</span>
+        </div>
+      </a>
+      
+      <a href="/post/gridea-pro-cdn/" class="related-card">
+        
+        <div class="related-card__img"><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/gridea-pro-cdn-cover.webp" alt="从零实现 CDN 图床：Gridea Pro 如何让图片管理彻底自动化" loading="lazy" /></div>
+        
+        <div class="related-card__body">
+          <span class="related-card__title">从零实现 CDN 图床：Gridea Pro 如何让图片管理彻底自动化</span>
+          <span class="related-card__meta meta-text">2026年03月12日</span>
+        </div>
+      </a>
+      
+      <a href="/post/quick-start/" class="related-card">
+        
+        <div class="related-card__img"><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/quick-start-cover.webp" alt="Gridea Pro 完全上手指南 —— 从写作到发布，一篇搞定" loading="lazy" /></div>
+        
+        <div class="related-card__body">
+          <span class="related-card__title">Gridea Pro 完全上手指南 —— 从写作到发布，一篇搞定</span>
+          <span class="related-card__meta meta-text">2026年04月06日</span>
+        </div>
+      </a>
+      
+    </div>
+  </section>
+  
 
   
   <nav class="post-nav">

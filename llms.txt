@@ -30,7 +30,7 @@ Gridea Pro 的设计、开发与使用记录。Gridea Pro 是一款开源的桌�
 - [从 Gridea 迁移到 Gridea Pro：零风险完整指南](https://are.ink/post/migrating-from-gridea-to-gridea-pro/): 从 Gridea 迁移到 Gridea Pro 的完整指南：两版数据结构的差异（6 位 NanoID、标签分类改存 ID、时间字段拆分）、启动时自动迁移做了什么、迁移前如何备份，以及一步步完成迁移的操作流程。
 - [从零实现 CDN 图床：Gridea Pro 如何让图片管理彻底自动化](https://are.ink/post/gridea-pro-cdn/): 静态博客仓库被图片撑到几百 MB、海外访问又慢？本文介绍 Gridea Pro 如何把图片自动上传到 CDN 图床：路径模板、保持目录结构、智能去重、单文件失败不中断部署，以及为什么不在编辑器里实时上传。
 - [Gridea Pro MCP 的设计理念与技术取舍](https://are.ink/post/gridea-pro-mcp-design-philosophy/): 为什么 Gridea Pro 选择 MCP，而不是 REST API 或内嵌 AI？本文讲清 MCP 服务背后的设计取舍：独立二进制解耦、工具/资源/提示词三层能力、读写分级的信任梯度、两步确认，以及面向意图的接口设计。
-- [Gridea Pro vs Hexo vs Hugo — 深度对比分析报告](https://are.ink/post/gridea-pro-vs-hexo-vs-hugo/): Gridea Pro、Hexo、Hugo 三款静态博客工具深度对比：技术栈、架构、核心功能、构建性能与用户口碑，并据此给出 Gridea Pro 的定位——做静态博客领域的 Notion，以图形界面和 AI 原生集成服务不想折腾命令行的人。
+- [Hexo、Hugo 还是 Gridea Pro？2026 年静态博客工具怎么选](https://are.ink/post/gridea-pro-vs-hexo-vs-hugo/): 会用命令行、想要最多主题和中文教程，选 Hexo；站点大、在意构建速度和内置功能，选 Hugo；不想装环境、只想写完就发布，选 Gridea Pro。按上手门槛、发布方式、SEO 和 AI 支持逐项对比，数据截至 2026 年 11 月。
 - [Gridea Pro 架构演进：为什么我们选择 6位 NanoID？](https://are.ink/post/gridea-pro-6-nanoid/): Gridea Pro 为什么把分类、标签、文章等全部实体的 ID 统一为 6 位 NanoID？本文对比自增 ID、UUID、ShortID 与 NanoID，算清 62 字符 6 位的碰撞概率，并复盘从旧数据迁移到新 ID 的完整改造过程。
 - [Gridea Pro Jinja2 主题开发完全指南：从踩坑到精通](https://are.ink/post/gridea-pro-jinja2-theme-dev-guide/): Gridea Pro Jinja2 主题开发完全指南：主题目录结构、config.json、模板可用的全部数据变量，以及 Pongo2 与 Python Jinja2 的语法差异和兼容性陷阱，帮你从零写出一个零报错的博客主题。
 - [Wails 应用实战：重构 Boot 启动逻辑与原生菜单国际化最佳实践](https://are.ink/post/wails-boot/): Gridea Pro 如何重构 Wails 桌面应用的 Boot 启动逻辑，以及原生菜单国际化的三次迭代：从后端硬编码、前后端共享 JSON，到运行时重构菜单，最后攻克 Wails 默认 Window 菜单无法汉化的问题。
@@ -53,7 +53,7 @@ Gridea Pro 的设计、开发与使用记录。Gridea Pro 是一款开源的桌�
 
 技术文章
 
-- [Claude 里的小螃蟹，现在住在我博客的里](https://are.ink/post/clawd-crab/): Claude App 小游戏里的像素小螃蟹 Clawd，被我从安装包里的文本像素数据还原了出来，放进了博客。本文介绍它的 22 套动作、设计上的取舍、怎么把它放到你自己的网站上，以及素材的版权边界。
+- [Claude 里的小螃蟹，现在住在我的博客里](https://are.ink/post/clawd-crab/): Claude App 小游戏里的像素小螃蟹 Clawd，被我从安装包里的文本像素数据还原了出来，放进了博客。本文介绍它的 22 套动作、设计上的取舍、怎么把它放到你自己的网站上，以及素材的版权边界。
 
 ## AI 趋势
 
