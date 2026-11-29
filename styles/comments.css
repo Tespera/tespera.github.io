@@ -36,36 +36,6 @@
   margin-bottom: var(--spacing-lg);
 }
 
-/* ── Waline：配色取自主题变量，深浅模式自动跟随 ── */
-.comment-section [data-waline] {
-  --waline-theme-color: var(--color-badge-gold);
-  --waline-active-color: var(--color-badge-gold);
-  --waline-badge-color: var(--color-badge-gold);
-  --waline-color: var(--color-text-body);
-  --waline-bg-color: var(--color-bg);
-  --waline-bg-color-light: var(--color-surface);
-  --waline-bg-color-hover: var(--color-border-light);
-  --waline-border-color: var(--color-border);
-  --waline-info-bg-color: var(--color-surface);
-  --waline-info-color: var(--color-text-muted);
-  --waline-code-bg-color: var(--color-surface);
-  --waline-box-shadow: none;
-}
-.comment-section .wl-card {
-  background: transparent;
-  border-color: var(--color-border);
-}
-.comment-section .wl-btn.primary {
-  background: var(--color-surface);
-  border-color: var(--color-border);
-  color: var(--color-text-primary);
-}
-.comment-section .wl-btn.primary:hover {
-  background: var(--color-border-light);
-  border-color: var(--color-border-hover);
-  color: var(--color-text-primary);
-}
-
 /* ── Valine dark overrides ── */
 .comment-section .v {
   color: var(--color-text-body);
