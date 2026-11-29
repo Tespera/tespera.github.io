@@ -391,12 +391,11 @@
   
     <section class="comment-section">
   <h2 class="comment-section__title">评论</h2>
-  <div id="vcomments"></div>
+  <div id="waline"></div>
   <script>
-    // 评论区快滚到时才加载 Valine（约 130KB 脚本 + 样式），不拖慢首屏。
-    // 版本写死 1.5.3：写 @1 时 unpkg 会先跳转一次再给文件。
+    // 评论区快滚到时才加载 Waline 脚本和样式，不拖慢首屏。
     (function () {
-      var box = document.getElementById('vcomments');
+      var box = document.getElementById('waline');
       if (!box) return;
       var started = false;
       function load() {
@@ -404,24 +403,17 @@
         started = true;
         var css = document.createElement('link');
         css.rel = 'stylesheet';
-        css.href = 'https://unpkg.com/valine@1.5.3/dist/Valine.min.css';
+        css.href = 'https://unpkg.com/@waline/client@3.16.3/dist/waline.css';
         document.head.appendChild(css);
-        var js = document.createElement('script');
-        js.src = 'https://unpkg.com/valine@1.5.3/dist/Valine.min.js';
-        js.onload = function () {
-          new Valine({
-            el: '#vcomments',
-            appId: 'dAWkPrxZg50VZ7iV39rrZL5U-MdYXbMMI',
-            appKey: 'YCfYt8rhK8d0mh9vr42YTaA1',
-            serverURLs: 'https://dawkprxz.api.lncldglobal.com',
-            avatar: 'mp',
-            placeholder: '说点什么吧…'
+        import('https://unpkg.com/@waline/client@3.16.3/dist/waline.js').then(function (waline) {
+          waline.init({
+            el: '#waline',
+            serverURL: 'https://comment.are.ink',
+            lang: 'zh-CN',
+            dark: 'html:not(.theme-light)',
+            locale: { placeholder: '说点什么吧…' }
           });
-          // Valine 内置 locale 不支持覆盖，手动替换 placeholder
-          var linkInput = document.querySelector('#vcomments .vlink');
-          if (linkInput) linkInput.placeholder = '网址(https://)';
-        };
-        document.body.appendChild(js);
+        });
       }
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
@@ -431,7 +423,7 @@
       } else {
         load();
       }
-      // 直接打开 #评论锚点 或从评论通知跳过来时，立即加载
+      // 带锚点打开（如从回复通知邮件跳过来）时立即加载
       if (location.hash) load();
     })();
   </script>
