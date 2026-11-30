@@ -6,6 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
+<link rel="stylesheet" href="/styles/design.css?v=20261130h">
+
 
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
@@ -29,12 +31,12 @@
   <meta name="generator" content="Gridea Pro 0.0.0-dev">
   <title>闪念 | 述尔</title>
   
-<meta name="description" content="述尔的闪念：12 条随手记下的短想法，最近一条写于 2026-04-22：「真我不是藏在深处的一块宝石等着被挖出来，而是通过剥离那些不属于你的东西才慢慢显…」等">
+<meta name="description" content="述尔的闪念：6 条随手记下的短想法，最近一条写于 2026-04-22：「真我不是藏在深处的一块宝石等着被挖出来，而是通过剥离那些不属于你的东西才慢慢显…」等">
 <meta name="keywords" content="述尔, Eliauk, 产品经理, Product Manager, AI, FDE, Forward Deployed Engineer, Gridea Pro, Gridea, 静态博客, Static Blog, 静态博客客户端, Static Blog Client, Vibe Coding">
 <link rel="canonical" href="https://are.ink/memos/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"述尔","url":"https://are.ink","description":"述尔（are.ink）是产品经理 Eliauk 的个人博客。述尔，取“说给你听”之意。记录 AI 时代的思考与心得；正在转型 FDE，也是开源静态博客客户端 Gridea Pro 的作者。","potentialAction":{"@type":"SearchAction","query-input":"required name=search_term_string","target":"https://are.ink/search?q={search_term_string}"}}</script>
 <meta property="og:title" content="述尔">
-<meta property="og:description" content="述尔的闪念：12 条随手记下的短想法，最近一条写于 2026-04-22：「真我不是藏在深处的一块宝石等着被挖出来，而是通过剥离那些不属于你的东西才慢慢显…」等">
+<meta property="og:description" content="述尔的闪念：6 条随手记下的短想法，最近一条写于 2026-04-22：「真我不是藏在深处的一块宝石等着被挖出来，而是通过剥离那些不属于你的东西才慢慢显…」等">
 <meta property="og:url" content="https://are.ink/memos/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="述尔">
@@ -42,7 +44,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://are.ink/memos/">
 <meta name="twitter:title" content="述尔">
-<meta name="twitter:description" content="述尔的闪念：12 条随手记下的短想法，最近一条写于 2026-04-22：「真我不是藏在深处的一块宝石等着被挖出来，而是通过剥离那些不属于你的东西才慢慢显…」等">
+<meta name="twitter:description" content="述尔的闪念：6 条随手记下的短想法，最近一条写于 2026-04-22：「真我不是藏在深处的一块宝石等着被挖出来，而是通过剥离那些不属于你的东西才慢慢显…」等">
 <meta name="twitter:image" content="https://are.ink/images/theme/avatar.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://are.ink/#author","name":"Eliauk","alternateName":["Tespera"],"url":"https://are.ink/post/about/","jobTitle":"软件产品经理","description":"软件产品经理，正在转型 FDE，人在深圳。博客「述尔」的作者，不手写代码，用 AI 开发了开源静态博客客户端 Gridea Pro 和 decision-kernel。","sameAs":["https://github.com/Tespera","https://weibo.com/u/5364722640"],"knowsAbout":["产品设计","AI 协作","Vibe Coding","静态博客","Gridea Pro"],"homeLocation":{"@type":"City","name":"深圳"},"email":"mailto:are.ink@icloud.com"},{"@type":"SoftwareApplication","@id":"https://gridea.pro/#software","name":"Gridea Pro","url":"https://gridea.pro","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","description":"一个简洁的桌面端静态博客写作客户端。内置编辑器、多主题支持、一键部署——让你专注于内容本身。","author":{"@id":"https://are.ink/#author"},"sameAs":["https://github.com/Gridea-Pro/gridea-pro"],"license":"https://www.gnu.org/licenses/gpl-3.0.html"}]}</script>
 <link rel="manifest" href="/manifest.json">
@@ -74,23 +76,19 @@
       </div>
 
       
-      <nav class="top-bar__nav" id="sectionBar">
-        
+      <nav class="top-bar__nav" id="sectionBar" aria-label="主导航">
         
         <a class="nav-item" href="/">首页</a>
         
-        <a class="nav-item" href="/post/">博客</a>
+        <a class="nav-item" href="/post/" data-sub="1" aria-haspopup="true" aria-expanded="false">博客</a>
         
         <a class="nav-item" href="/memos/">闪念</a>
         
-        <a class="nav-item" href="/archives/">归档</a>
-        
-        <a class="nav-item" href="/tags/">标签</a>
+        <a class="nav-item" href="/shelf/">书影</a>
         
         <a class="nav-item" href="/links/">友链</a>
         
-        <a class="nav-item" href="/post/about/">关于</a>
-        
+        <a class="nav-item" href="/post/about/" data-sub="5" aria-haspopup="true" aria-expanded="false">关于</a>
         
       </nav>
 
@@ -137,24 +135,146 @@
 </header>
 
 
+<div class="flyout">
+  
+  <div class="flyout__panel" data-for="1">
+    <div class="flyout__inner">
+      <p class="flyout__label" style="--i:0">博客</p>
+      <div class="flyout__grid">
+        
+        <a class="flyout__link" style="--i:1" href="/post/">
+          <span class="flyout__name">文章</span>
+          
+          <span class="flyout__desc">按时间倒序的全部文章</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:2" href="/archives/">
+          <span class="flyout__name">归档</span>
+          
+          <span class="flyout__desc">按年、按月翻阅写过的一切</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:3" href="/categories/">
+          <span class="flyout__name">分类</span>
+          
+          <span class="flyout__desc">8 个分类，每类附最近三篇</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:4" href="/tags/">
+          <span class="flyout__name">标签</span>
+          
+          <span class="flyout__desc">55 个标签，常写的排在前面</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+  
+  <div class="flyout__panel" data-for="5">
+    <div class="flyout__inner">
+      <p class="flyout__label" style="--i:0">关于</p>
+      <div class="flyout__grid">
+        
+        <a class="flyout__link" style="--i:1" href="/post/about/">
+          <span class="flyout__name">关于我</span>
+          
+          <span class="flyout__desc">我是谁，在做什么</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:2" href="https://gridea.pro/" target="_blank" rel="noopener">
+          <span class="flyout__name">Gridea Pro</span>
+          
+          <span class="flyout__desc">我做的开源静态博客写作客户端</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:3" href="/feed.xml">
+          <span class="flyout__name">订阅本站</span>
+          
+          <span class="flyout__desc">RSS 订阅，新文章不错过</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+  
+</div>
+<div class="flyout-scrim"></div>
+
+
+<div class="sheet">
+  <div class="sheet__view sheet__view--root">
+    
+    <a class="sheet__row" style="--i:0" href="/"><span>首页</span></a>
+    
+    <a class="sheet__row" style="--i:1" href="/post/" data-sub="1"><span>博客</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    
+    <a class="sheet__row" style="--i:2" href="/memos/"><span>闪念</span></a>
+    
+    <a class="sheet__row" style="--i:3" href="/shelf/"><span>书影</span></a>
+    
+    <a class="sheet__row" style="--i:4" href="/links/"><span>友链</span></a>
+    
+    <a class="sheet__row" style="--i:5" href="/post/about/" data-sub="5"><span>关于</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    
+  </div>
+  
+  <div class="sheet__view sheet__view--sub" data-for="1">
+    <button type="button" class="sheet__back" style="--i:0" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <p class="sheet__label" style="--i:1">博客</p>
+    <a class="sheet__row" style="--i:2" href="/post/"><span>文章</span></a><a class="sheet__row" style="--i:3" href="/archives/"><span>归档</span></a><a class="sheet__row" style="--i:4" href="/categories/"><span>分类</span></a><a class="sheet__row" style="--i:5" href="/tags/"><span>标签</span></a>
+  </div>
+  
+  <div class="sheet__view sheet__view--sub" data-for="5">
+    <button type="button" class="sheet__back" style="--i:0" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <p class="sheet__label" style="--i:1">关于</p>
+    <a class="sheet__row" style="--i:2" href="/post/about/"><span>关于我</span></a><a class="sheet__row" style="--i:3" href="https://gridea.pro/" target="_blank" rel="noopener"><span>Gridea Pro</span></a><a class="sheet__row" style="--i:4" href="/feed.xml"><span>订阅本站</span></a>
+  </div>
+  
+</div>
+
+
 <div class="header-spacer"></div>
 
 <script>
 (function(){
-  var btn = document.getElementById('btnNavToggle');
-  var nav = document.getElementById('sectionBar');
-  var hamburger = document.getElementById('hamburger');
-  if (btn && nav) {
-    btn.addEventListener('click', function(){
-      nav.classList.toggle('top-bar__nav--open');
-      if (hamburger) hamburger.classList.toggle('is-active');
-    });
-    nav.querySelectorAll('.nav-item').forEach(function(item){
-      item.addEventListener('click', function(){
-        nav.classList.remove('top-bar__nav--open');
-        if (hamburger) hamburger.classList.remove('is-active');
-      });
-    });
+  // 标出当前所在栏目：子菜单命中时标它的一级菜单；取匹配路径最长的一项（文章页归到“博客”）
+  var path = location.pathname, best = null, bestLen = 0;
+  var norm = function (href) { try { return new URL(href, location.href).pathname; } catch (e) { return ''; } };
+  var test = function (link) { var p = norm(link); return p && (p === '/' ? path === '/' : path.indexOf(p) === 0) ? p.length : 0; };
+  document.querySelectorAll('#sectionBar .nav-item').forEach(function (item, i) {
+    var len = test(item.getAttribute('href'));
+    var panel = item.dataset.sub && document.querySelector('.flyout__panel[data-for="' + item.dataset.sub + '"]');
+    if (panel) panel.querySelectorAll('.flyout__link').forEach(function (a) { len = Math.max(len, test(a.getAttribute('href'))); });
+    if (len > bestLen) { bestLen = len; best = i; }
+  });
+  if (best !== null) {
+    document.querySelectorAll('#sectionBar .nav-item')[best].classList.add('nav-item--active');
+    var row = document.querySelectorAll('.sheet__view--root .sheet__row')[best];
+    if (row) row.classList.add('sheet__row--active');
+  }
+
+  // 当前栏目下的红线做成独立元素，页面首帧前就定位好：悬停时滑到别的菜单项（site.js），跳转页面时由跨页过渡从旧位置滑到新位置
+  var bar = document.getElementById('sectionBar');
+  if (bar) {
+    var line = document.createElement('span');
+    line.className = 'nav-indicator';
+    line.setAttribute('aria-hidden', 'true');
+    bar.appendChild(line);
+    var active = bar.querySelector('.nav-item--active');
+    if (active) {
+      line.style.width = (active.offsetWidth - 28) + 'px';
+      line.style.transform = 'translateX(' + (active.offsetLeft + 14) + 'px)';
+    } else {
+      line.style.opacity = '0';
+    }
+    bar.classList.add('has-indicator');
   }
 
   var root = document.documentElement;
@@ -178,7 +298,7 @@
 
   <main class="site-main" role="main">
     
-<div class="container">
+<div class="container page--narrow">
   <div class="page-header">
     <h1 class="page-title">闪念</h1>
     <p class="page-subtitle">灵感碎片与随想</p>
@@ -232,70 +352,6 @@
       <div class="memo-item__marker"></div>
       <div class="memo-item__card">
         <div class="memo-item__content article-content">
-          <p>竞争定位： Hexo 和 Hugo 都没有成熟的桌面 GUI——这是 Gridea Pro 最大的差异化机会。不要在 CLI 维度与它们正面竞争，而是做“静态博客领域的 Notion”，用 GUI 体验 + 开放生态 + AI 集成来服务不愿折腾命令行的用户群体。</p>
-
-        </div>
-        <time class="memo-item__date meta-text">2026年02月25日</time>
-      </div>
-    </div>
-    
-    <div class="memo-item" data-created="2026-02-25">
-      <div class="memo-item__marker"></div>
-      <div class="memo-item__card">
-        <div class="memo-item__content article-content">
-          <p>内置 SEO 与分析</p>
-<p>静态博客普遍缺乏的能力：</p>
-<p>内置 SEO 检查清单（标题优化、meta description、Open Graph、结构化数据）<br />
-集成 Umami/Plausible 等隐私友好的开源分析工具<br />
-Sitemap 和 RSS 自动生成和优化<br />
-社交分享预览（发布前预览在 Twitter/微信等平台的分享卡片效果）</p>
-
-        </div>
-        <time class="memo-item__date meta-text">2026年02月25日</time>
-      </div>
-    </div>
-    
-    <div class="memo-item" data-created="2026-02-25">
-      <div class="memo-item__marker"></div>
-      <div class="memo-item__card">
-        <div class="memo-item__content article-content">
-          <p>开放的主题/插件生态系统</p>
-<p>这是与 Hexo/Hugo 竞争的关键：</p>
-<ul>
-<li>设计规范化的主题 API 和模板规范，降低主题开发门槛</li>
-<li>建设主题市场（内置浏览、预览、一键安装），参考 VS Code 扩展市场的体验</li>
-<li>支持插件系统（评论、搜索、统计、SEO 等功能可通过插件添加）</li>
-<li>提供主题/插件开发 SDK 和文档，吸引社区贡献</li>
-<li>可考虑兼容 Hugo/Hexo 主题格式，直接继承其庞大的主题库</li>
-</ul>
-
-        </div>
-        <time class="memo-item__date meta-text">2026年02月25日</time>
-      </div>
-    </div>
-    
-    <div class="memo-item" data-created="2026-02-25">
-      <div class="memo-item__marker"></div>
-      <div class="memo-item__card">
-        <div class="memo-item__content article-content">
-          <p>编辑器是 Gridea 作为“写作客户端”的核心体验，但当前编辑器被评价为“对小白还差点意思”：</p>
-<ul>
-<li>采用 Milkdown、Tiptap 或 BlockNote 等现代编辑器框架，实现 Notion 级别的块编辑体验</li>
-<li>支持所见即所得（WYSIWYG）与 Markdown 源码双模式无缝切换</li>
-<li>内置图片拖拽上传 + 多图床支持（GitHub、S3、Cloudflare R2、SM.MS 等）</li>
-<li>支持实时预览（编辑器左侧编辑，右侧实时预览最终页面效果）</li>
-<li>AI 辅助写作能力（语法检查、摘要生成、SEO 标题建议等）</li>
-</ul>
-
-        </div>
-        <time class="memo-item__date meta-text">2026年02月25日</time>
-      </div>
-    </div>
-    
-    <div class="memo-item" data-created="2026-02-25">
-      <div class="memo-item__marker"></div>
-      <div class="memo-item__card">
-        <div class="memo-item__content article-content">
           <p>Gridea 有一个竞品普遍不具备的核心价值：图形化操作界面对纯新手极度友好。</p>
 
         </div>
@@ -329,17 +385,6 @@ Sitemap 和 RSS 自动生成和优化<br />
       <div class="memo-item__marker"></div>
       <div class="memo-item__card">
         <div class="memo-item__content article-content">
-          <p>反转叙事：AI 时代的博客反而更有价值</p>
-
-        </div>
-        <time class="memo-item__date meta-text">2026年02月25日</time>
-      </div>
-    </div>
-    
-    <div class="memo-item" data-created="2026-02-25">
-      <div class="memo-item__marker"></div>
-      <div class="memo-item__card">
-        <div class="memo-item__content article-content">
           <p>“在 AI 时代，帮助每个人用最低的门槛拥有自己的数字根据地。”</p>
 
         </div>
@@ -347,18 +392,41 @@ Sitemap 和 RSS 自动生成和优化<br />
       </div>
     </div>
     
-    <div class="memo-item" data-created="2026-02-13">
-      <div class="memo-item__marker"></div>
-      <div class="memo-item__card">
-        <div class="memo-item__content article-content">
-          <p>🎉 刚用 MCP 服务成功发布了第一篇通过 AI 直接创建的技术博客！从规划到实现，28 个 Tools + 3 个 Resources + 5 个 Prompts，Gridea Pro 正式进入 AI 原生时代。 #MCP #GrideaPro #AI</p>
-
-        </div>
-        <time class="memo-item__date meta-text">2026年02月13日</time>
-      </div>
-    </div>
-    
   </div>
+  <script>
+    // 正文按天分组，日期大字吸附在左；顶部加近一年每月条数（只在手机上显示，电脑上是热力图）
+    (function () {
+      var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+      var timeline = document.querySelector('.memo-timeline');
+      var memos = [].slice.call(timeline.querySelectorAll('.memo-item'));
+      var now = new Date(), bars = el('div', 'memo-rhythm memo-mobile'), names = el('div', 'memo-months memo-mobile');
+      var months = [];
+      for (var i = 0; i < 12; i++) months.push(new Date(now.getFullYear(), now.getMonth() - 11 + i, 1));
+      var key = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+      var counts = months.map(function (d) { return memos.filter(function (m) { return m.dataset.created.slice(0, 7) === key(d); }).length; });
+      var max = Math.max.apply(null, counts.concat(1)), total = counts.reduce(function (a, b) { return a + b; }, 0);
+      months.forEach(function (d, i) {
+        var bar = el('i'); bar.dataset.n = counts[i];
+        bar.style.height = counts[i] ? Math.max(8, counts[i] / max * 52) + 'px' : '2px';
+        bars.append(bar); names.append(el('span', '', (d.getMonth() + 1) + '月'));
+      });
+      var sub = document.querySelector('.page-subtitle');
+      if (sub) sub.textContent = '随手记下的短想法 · 近一年 ' + total + ' 条';
+      var days = {}, order = [];
+      memos.forEach(function (m) { var d = m.dataset.created.slice(0, 10); if (!days[d]) { days[d] = []; order.push(d); } days[d].push(m); });
+      order.sort().reverse();
+      var list = el('div');
+      order.forEach(function (d) {
+        var box = el('section', 'memo-day'), side = el('div', 'memo-day__date'), notes = el('div', 'memo-day__notes');
+        var date = new Date(d + 'T00:00:00');
+        side.append(el('b', '', String(date.getDate()).padStart(2, '0')), el('span', '', (date.getMonth() + 1) + '月 周' + '日一二三四五六'[date.getDay()]));
+        if (date.getFullYear() !== now.getFullYear()) side.append(el('span', '', String(date.getFullYear())));
+        days[d].forEach(function (m) { notes.append(m); });
+        box.append(side, notes); list.append(box);
+      });
+      timeline.replaceChildren(bars, names, list);
+    })();
+  </script>
 
   
   <script>
@@ -480,9 +548,7 @@ Sitemap 和 RSS 自动生成和优化<br />
       
       <a class="footer-nav__link" href="/memos/">闪念</a>
       
-      <a class="footer-nav__link" href="/archives/">归档</a>
-      
-      <a class="footer-nav__link" href="/tags/">标签</a>
+      <a class="footer-nav__link" href="/shelf/">书影</a>
       
       <a class="footer-nav__link" href="/links/">友链</a>
       
@@ -542,7 +608,7 @@ Sitemap 和 RSS 自动生成和优化<br />
   
 
   
-  <div class="search-overlay" id="searchOverlay" style="display:none;">
+  <div class="search-overlay" id="searchOverlay" style="display:none;" role="dialog" aria-label="搜索" aria-hidden="true">
   <div class="search-modal">
     <div class="search-header">
       <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -550,8 +616,8 @@ Sitemap 和 RSS 自动生成和优化<br />
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章..." autocomplete="off" />
-      <span class="search-kbd">&#8984;K</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章、标签" autocomplete="off" />
+      <span class="search-kbd" role="button" aria-label="关闭">esc</span>
       <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
@@ -560,13 +626,15 @@ Sitemap 和 RSS 自动生成和优化<br />
         </svg>
       </button>
     </div>
-    <div class="search-results" id="searchResults"></div>
+    <div class="search-results" id="searchResults" role="listbox"></div>
+    <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>选择</span><span><kbd>↵</kbd>打开</span><span><kbd>esc</kbd>关闭</span></div>
   </div>
 </div>
 
-<script src="/scripts/search.js"></script>
+<script src="/scripts/search.js?v=20261130"></script>
   
 
+  <script src="/scripts/site.js?v=20261130" defer></script>
   
 
   

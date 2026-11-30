@@ -6,6 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
+<link rel="stylesheet" href="/styles/design.css?v=20261130h">
+
 
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
@@ -74,23 +76,19 @@
       </div>
 
       
-      <nav class="top-bar__nav" id="sectionBar">
-        
+      <nav class="top-bar__nav" id="sectionBar" aria-label="主导航">
         
         <a class="nav-item" href="/">首页</a>
         
-        <a class="nav-item" href="/post/">博客</a>
+        <a class="nav-item" href="/post/" data-sub="1" aria-haspopup="true" aria-expanded="false">博客</a>
         
         <a class="nav-item" href="/memos/">闪念</a>
         
-        <a class="nav-item" href="/archives/">归档</a>
-        
-        <a class="nav-item" href="/tags/">标签</a>
+        <a class="nav-item" href="/shelf/">书影</a>
         
         <a class="nav-item" href="/links/">友链</a>
         
-        <a class="nav-item" href="/post/about/">关于</a>
-        
+        <a class="nav-item" href="/post/about/" data-sub="5" aria-haspopup="true" aria-expanded="false">关于</a>
         
       </nav>
 
@@ -137,24 +135,146 @@
 </header>
 
 
+<div class="flyout">
+  
+  <div class="flyout__panel" data-for="1">
+    <div class="flyout__inner">
+      <p class="flyout__label" style="--i:0">博客</p>
+      <div class="flyout__grid">
+        
+        <a class="flyout__link" style="--i:1" href="/post/">
+          <span class="flyout__name">文章</span>
+          
+          <span class="flyout__desc">按时间倒序的全部文章</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:2" href="/archives/">
+          <span class="flyout__name">归档</span>
+          
+          <span class="flyout__desc">按年、按月翻阅写过的一切</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:3" href="/categories/">
+          <span class="flyout__name">分类</span>
+          
+          <span class="flyout__desc">8 个分类，每类附最近三篇</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:4" href="/tags/">
+          <span class="flyout__name">标签</span>
+          
+          <span class="flyout__desc">55 个标签，常写的排在前面</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+  
+  <div class="flyout__panel" data-for="5">
+    <div class="flyout__inner">
+      <p class="flyout__label" style="--i:0">关于</p>
+      <div class="flyout__grid">
+        
+        <a class="flyout__link" style="--i:1" href="/post/about/">
+          <span class="flyout__name">关于我</span>
+          
+          <span class="flyout__desc">我是谁，在做什么</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:2" href="https://gridea.pro/" target="_blank" rel="noopener">
+          <span class="flyout__name">Gridea Pro</span>
+          
+          <span class="flyout__desc">我做的开源静态博客写作客户端</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:3" href="/feed.xml">
+          <span class="flyout__name">订阅本站</span>
+          
+          <span class="flyout__desc">RSS 订阅，新文章不错过</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+  
+</div>
+<div class="flyout-scrim"></div>
+
+
+<div class="sheet">
+  <div class="sheet__view sheet__view--root">
+    
+    <a class="sheet__row" style="--i:0" href="/"><span>首页</span></a>
+    
+    <a class="sheet__row" style="--i:1" href="/post/" data-sub="1"><span>博客</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    
+    <a class="sheet__row" style="--i:2" href="/memos/"><span>闪念</span></a>
+    
+    <a class="sheet__row" style="--i:3" href="/shelf/"><span>书影</span></a>
+    
+    <a class="sheet__row" style="--i:4" href="/links/"><span>友链</span></a>
+    
+    <a class="sheet__row" style="--i:5" href="/post/about/" data-sub="5"><span>关于</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    
+  </div>
+  
+  <div class="sheet__view sheet__view--sub" data-for="1">
+    <button type="button" class="sheet__back" style="--i:0" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <p class="sheet__label" style="--i:1">博客</p>
+    <a class="sheet__row" style="--i:2" href="/post/"><span>文章</span></a><a class="sheet__row" style="--i:3" href="/archives/"><span>归档</span></a><a class="sheet__row" style="--i:4" href="/categories/"><span>分类</span></a><a class="sheet__row" style="--i:5" href="/tags/"><span>标签</span></a>
+  </div>
+  
+  <div class="sheet__view sheet__view--sub" data-for="5">
+    <button type="button" class="sheet__back" style="--i:0" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <p class="sheet__label" style="--i:1">关于</p>
+    <a class="sheet__row" style="--i:2" href="/post/about/"><span>关于我</span></a><a class="sheet__row" style="--i:3" href="https://gridea.pro/" target="_blank" rel="noopener"><span>Gridea Pro</span></a><a class="sheet__row" style="--i:4" href="/feed.xml"><span>订阅本站</span></a>
+  </div>
+  
+</div>
+
+
 <div class="header-spacer"></div>
 
 <script>
 (function(){
-  var btn = document.getElementById('btnNavToggle');
-  var nav = document.getElementById('sectionBar');
-  var hamburger = document.getElementById('hamburger');
-  if (btn && nav) {
-    btn.addEventListener('click', function(){
-      nav.classList.toggle('top-bar__nav--open');
-      if (hamburger) hamburger.classList.toggle('is-active');
-    });
-    nav.querySelectorAll('.nav-item').forEach(function(item){
-      item.addEventListener('click', function(){
-        nav.classList.remove('top-bar__nav--open');
-        if (hamburger) hamburger.classList.remove('is-active');
-      });
-    });
+  // 标出当前所在栏目：子菜单命中时标它的一级菜单；取匹配路径最长的一项（文章页归到“博客”）
+  var path = location.pathname, best = null, bestLen = 0;
+  var norm = function (href) { try { return new URL(href, location.href).pathname; } catch (e) { return ''; } };
+  var test = function (link) { var p = norm(link); return p && (p === '/' ? path === '/' : path.indexOf(p) === 0) ? p.length : 0; };
+  document.querySelectorAll('#sectionBar .nav-item').forEach(function (item, i) {
+    var len = test(item.getAttribute('href'));
+    var panel = item.dataset.sub && document.querySelector('.flyout__panel[data-for="' + item.dataset.sub + '"]');
+    if (panel) panel.querySelectorAll('.flyout__link').forEach(function (a) { len = Math.max(len, test(a.getAttribute('href'))); });
+    if (len > bestLen) { bestLen = len; best = i; }
+  });
+  if (best !== null) {
+    document.querySelectorAll('#sectionBar .nav-item')[best].classList.add('nav-item--active');
+    var row = document.querySelectorAll('.sheet__view--root .sheet__row')[best];
+    if (row) row.classList.add('sheet__row--active');
+  }
+
+  // 当前栏目下的红线做成独立元素，页面首帧前就定位好：悬停时滑到别的菜单项（site.js），跳转页面时由跨页过渡从旧位置滑到新位置
+  var bar = document.getElementById('sectionBar');
+  if (bar) {
+    var line = document.createElement('span');
+    line.className = 'nav-indicator';
+    line.setAttribute('aria-hidden', 'true');
+    bar.appendChild(line);
+    var active = bar.querySelector('.nav-item--active');
+    if (active) {
+      line.style.width = (active.offsetWidth - 28) + 'px';
+      line.style.transform = 'translateX(' + (active.offsetLeft + 14) + 'px)';
+    } else {
+      line.style.opacity = '0';
+    }
+    bar.classList.add('has-indicator');
   }
 
   var root = document.documentElement;
@@ -178,7 +298,7 @@
 
   <main class="site-main" role="main">
     
-<div class="container">
+<div class="container page--narrow">
   <div class="page-header">
     <a href="/tags/" class="page-back meta-text">&larr; 所有标签</a>
     <h1 class="page-title"><span class="page-title__hash">#</span>哲学思辨</h1>
@@ -196,18 +316,11 @@
       <h3 class="post-card__title clamp-3">我蒸馏了自己，并让 AI 用我的决策习惯进行决策</h3>
     </a>
     <a href="/post/distilling-myself/" class="post-card__excerpt clamp-2">
-      用 AI 写过代码的人，都熟悉这个画面：它做到一半，停下来，列出两个选项，各写一段利弊，然后等你拍板。
-你放下手里的事，把两段读完，回一个字，它继续。
-这样的动作，一天几十次。
-我被问过一次印象最深的：
-
-这里有两档做法：
-
-A 档换...
+      用 AI 写代码，一天要拍板上百次。我把九个月的对话记录蒸馏成 11 条决策内核，让 Claude 按我的决策习惯自己做判断。本文复盘踩过的坑：规则分类会杀死动机、矛盾多半是漏了条件，以及实测效果如何。
     </a>
     <div class="post-card__meta meta-text">
-      2026年09月04日
       
+      <time datetime="2026-09-04T12:00:00+08:00">2026-09-04</time>
     </div>
   </div>
   
@@ -224,12 +337,11 @@ A 档换...
       <h3 class="post-card__title clamp-3">我一天做了两百个决定，然后开始怀疑自己的脑子</h3>
     </a>
     <a href="/post/two-hundred-decisions-a-day/" class="post-card__excerpt clamp-2">
-      今天下班前，我干了件闲事：把这一天和 AI 的对话记录从头翻了一遍，数我拍了多少次板。
-三个技术方案里选一个，算一次。五处“这样改行不行”，算五次。一份分析看完说“结论站不住，重来”，也算一次。数到第四个会话窗口我放弃了——照这个密度...
+      和 AI 协作一天要拍板两百次，下班累得像跑完半马，前额叶是不是被磨损了？本文从“意志力是块肌肉”这个塌了一半的比喻讲起，重新理解决策疲劳，以及如何给大脑造一副外骨骼，把注意力留给真正重要的决定。
     </a>
     <div class="post-card__meta meta-text">
-      2026年08月12日
       
+      <time datetime="2026-08-12T18:15:06+08:00">2026-08-12</time>
     </div>
   </div>
   
@@ -246,16 +358,11 @@ A 档换...
       <h3 class="post-card__title clamp-3">一场感冒，让我开始想：人到底是不是被设计的？</h3>
     </a>
     <a href="/post/cold-03-evolution-design/" class="post-card__excerpt clamp-2">
-      系列第 3 篇 / 共 4 篇 · 接第 2 篇
-
-上一篇聊到，感冒时身体的反应精妙得像一支训练有素的军队：信号弹、援军调动、恒温器调高、强制休息令……每一个机制都恰到好处。
-很多读者读完后会冒出一个念头：
-
-这一切真的是大自然瞎蒙出...
+      人体精妙得像被设计过，可进化论说没有设计师。本文从感冒时的免疫反应聊到进化留下的补丁：气管与食道共用通道、智齿、“贴反了”的视网膜，并解释视网膜反贴为何可能是最优解。感冒科普系列第 3 篇。
     </a>
     <div class="post-card__meta meta-text">
-      2026年04月29日
       
+      <time datetime="2026-04-29T15:00:00+08:00">2026-04-29</time>
     </div>
   </div>
   
@@ -272,13 +379,11 @@ A 档换...
       <h3 class="post-card__title clamp-3">我们如何成为自己</h3>
     </a>
     <a href="/post/how-we-become-ourselves/" class="post-card__excerpt clamp-2">
-      「做自己」这三个字，你一定听过很多遍。
-它出现在毕业典礼的演讲里、出现在情感博主的推送里、出现在运动品牌的 slogan 里、出现在朋友劝你的时候、出现在你想安慰一个刚失恋的人的时候。
-它已经成了这个时代最默认的生活建议之一，流行到几...
+      “做自己”人人都在说，可那个“自己”到底是谁？本文从一百年前乡下人不需要回答的身份问题讲起，谈现代人为何越往内挖越找不到自己，以及一个人如何在所爱的事、人与责任里，被慢慢塑造成自己。
     </a>
     <div class="post-card__meta meta-text">
-      2026年04月22日
       
+      <time datetime="2026-04-22T14:30:00+08:00">2026-04-22</time>
     </div>
   </div>
   
@@ -295,12 +400,11 @@ A 档换...
       <h3 class="post-card__title clamp-3">地球上和 Claude 对话最多的人，是一位哲学家</h3>
     </a>
     <a href="/post/most-conversations-with-Claude-on-Earth-is-a-philosopher/" class="post-card__excerpt clamp-2">
-      2024 年秋天，一位用户在对话中对 Claude 说：“水是纯粹的能量，喷泉是生命的源泉。”
-换作大多数语言模型，标准答案早已备好：水的化学式是 H₂O，由氢原子和氧原子组成，并非能量。这是事实，无可辩驳。然而 Claude 没有这...
+      Amanda Askell，牛津与纽约大学出身的哲学博士，据说是地球上和 Claude 对话最多的人。本文讲她如何在 Anthropic 用哲学塑造 Claude 的品格：教 AI 理解“不精确”，从遵守规则走向成为好的存在。
     </a>
     <div class="post-card__meta meta-text">
-      2026年03月11日
       
+      <time datetime="2026-03-11T12:33:33+08:00">2026-03-11</time>
     </div>
   </div>
   
@@ -317,14 +421,11 @@ A 档换...
       <h3 class="post-card__title clamp-3">程序正义与实体正义：在规则与良知之间寻找文明的支点</h3>
     </a>
     <a href="/post/procedura-justice-and-substantive-justice/" class="post-card__excerpt clamp-2">
-      “正义不仅要实现，而且要以看得见的方式实现。” ——丹宁勋爵
-
-当规则与良心相遇
-设想这样一个场景：一位母亲为了给身患重病的孩子筹集救命钱，在走投无路之下偷窃了药店的药品。法庭上，法官面前摊开的是清晰的犯罪事实——盗窃罪名成立，证据确...
+      一位母亲为救病重的孩子偷药，法律该如何判？本文从这个场景出发，讨论程序正义与实体正义各自守护什么、为何会冲突，以及法治文明如何在规则与良知之间寻找平衡。
     </a>
     <div class="post-card__meta meta-text">
-      2026年03月10日
       
+      <time datetime="2026-03-10T10:38:00+08:00">2026-03-10</time>
     </div>
   </div>
   
@@ -354,9 +455,7 @@ A 档换...
       
       <a class="footer-nav__link" href="/memos/">闪念</a>
       
-      <a class="footer-nav__link" href="/archives/">归档</a>
-      
-      <a class="footer-nav__link" href="/tags/">标签</a>
+      <a class="footer-nav__link" href="/shelf/">书影</a>
       
       <a class="footer-nav__link" href="/links/">友链</a>
       
@@ -416,7 +515,7 @@ A 档换...
   
 
   
-  <div class="search-overlay" id="searchOverlay" style="display:none;">
+  <div class="search-overlay" id="searchOverlay" style="display:none;" role="dialog" aria-label="搜索" aria-hidden="true">
   <div class="search-modal">
     <div class="search-header">
       <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -424,8 +523,8 @@ A 档换...
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章..." autocomplete="off" />
-      <span class="search-kbd">&#8984;K</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章、标签" autocomplete="off" />
+      <span class="search-kbd" role="button" aria-label="关闭">esc</span>
       <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
@@ -434,13 +533,15 @@ A 档换...
         </svg>
       </button>
     </div>
-    <div class="search-results" id="searchResults"></div>
+    <div class="search-results" id="searchResults" role="listbox"></div>
+    <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>选择</span><span><kbd>↵</kbd>打开</span><span><kbd>esc</kbd>关闭</span></div>
   </div>
 </div>
 
-<script src="/scripts/search.js"></script>
+<script src="/scripts/search.js?v=20261130"></script>
   
 
+  <script src="/scripts/site.js?v=20261130" defer></script>
   
 
   

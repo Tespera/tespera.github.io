@@ -6,6 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
+<link rel="stylesheet" href="/styles/design.css?v=20261130h">
+
 
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
@@ -74,23 +76,19 @@
       </div>
 
       
-      <nav class="top-bar__nav" id="sectionBar">
-        
+      <nav class="top-bar__nav" id="sectionBar" aria-label="主导航">
         
         <a class="nav-item" href="/">首页</a>
         
-        <a class="nav-item" href="/post/">博客</a>
+        <a class="nav-item" href="/post/" data-sub="1" aria-haspopup="true" aria-expanded="false">博客</a>
         
         <a class="nav-item" href="/memos/">闪念</a>
         
-        <a class="nav-item" href="/archives/">归档</a>
-        
-        <a class="nav-item" href="/tags/">标签</a>
+        <a class="nav-item" href="/shelf/">书影</a>
         
         <a class="nav-item" href="/links/">友链</a>
         
-        <a class="nav-item" href="/post/about/">关于</a>
-        
+        <a class="nav-item" href="/post/about/" data-sub="5" aria-haspopup="true" aria-expanded="false">关于</a>
         
       </nav>
 
@@ -137,24 +135,146 @@
 </header>
 
 
+<div class="flyout">
+  
+  <div class="flyout__panel" data-for="1">
+    <div class="flyout__inner">
+      <p class="flyout__label" style="--i:0">博客</p>
+      <div class="flyout__grid">
+        
+        <a class="flyout__link" style="--i:1" href="/post/">
+          <span class="flyout__name">文章</span>
+          
+          <span class="flyout__desc">按时间倒序的全部文章</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:2" href="/archives/">
+          <span class="flyout__name">归档</span>
+          
+          <span class="flyout__desc">按年、按月翻阅写过的一切</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:3" href="/categories/">
+          <span class="flyout__name">分类</span>
+          
+          <span class="flyout__desc">8 个分类，每类附最近三篇</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:4" href="/tags/">
+          <span class="flyout__name">标签</span>
+          
+          <span class="flyout__desc">55 个标签，常写的排在前面</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+  
+  <div class="flyout__panel" data-for="5">
+    <div class="flyout__inner">
+      <p class="flyout__label" style="--i:0">关于</p>
+      <div class="flyout__grid">
+        
+        <a class="flyout__link" style="--i:1" href="/post/about/">
+          <span class="flyout__name">关于我</span>
+          
+          <span class="flyout__desc">我是谁，在做什么</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:2" href="https://gridea.pro/" target="_blank" rel="noopener">
+          <span class="flyout__name">Gridea Pro</span>
+          
+          <span class="flyout__desc">我做的开源静态博客写作客户端</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:3" href="/feed.xml">
+          <span class="flyout__name">订阅本站</span>
+          
+          <span class="flyout__desc">RSS 订阅，新文章不错过</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+  
+</div>
+<div class="flyout-scrim"></div>
+
+
+<div class="sheet">
+  <div class="sheet__view sheet__view--root">
+    
+    <a class="sheet__row" style="--i:0" href="/"><span>首页</span></a>
+    
+    <a class="sheet__row" style="--i:1" href="/post/" data-sub="1"><span>博客</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    
+    <a class="sheet__row" style="--i:2" href="/memos/"><span>闪念</span></a>
+    
+    <a class="sheet__row" style="--i:3" href="/shelf/"><span>书影</span></a>
+    
+    <a class="sheet__row" style="--i:4" href="/links/"><span>友链</span></a>
+    
+    <a class="sheet__row" style="--i:5" href="/post/about/" data-sub="5"><span>关于</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    
+  </div>
+  
+  <div class="sheet__view sheet__view--sub" data-for="1">
+    <button type="button" class="sheet__back" style="--i:0" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <p class="sheet__label" style="--i:1">博客</p>
+    <a class="sheet__row" style="--i:2" href="/post/"><span>文章</span></a><a class="sheet__row" style="--i:3" href="/archives/"><span>归档</span></a><a class="sheet__row" style="--i:4" href="/categories/"><span>分类</span></a><a class="sheet__row" style="--i:5" href="/tags/"><span>标签</span></a>
+  </div>
+  
+  <div class="sheet__view sheet__view--sub" data-for="5">
+    <button type="button" class="sheet__back" style="--i:0" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <p class="sheet__label" style="--i:1">关于</p>
+    <a class="sheet__row" style="--i:2" href="/post/about/"><span>关于我</span></a><a class="sheet__row" style="--i:3" href="https://gridea.pro/" target="_blank" rel="noopener"><span>Gridea Pro</span></a><a class="sheet__row" style="--i:4" href="/feed.xml"><span>订阅本站</span></a>
+  </div>
+  
+</div>
+
+
 <div class="header-spacer"></div>
 
 <script>
 (function(){
-  var btn = document.getElementById('btnNavToggle');
-  var nav = document.getElementById('sectionBar');
-  var hamburger = document.getElementById('hamburger');
-  if (btn && nav) {
-    btn.addEventListener('click', function(){
-      nav.classList.toggle('top-bar__nav--open');
-      if (hamburger) hamburger.classList.toggle('is-active');
-    });
-    nav.querySelectorAll('.nav-item').forEach(function(item){
-      item.addEventListener('click', function(){
-        nav.classList.remove('top-bar__nav--open');
-        if (hamburger) hamburger.classList.remove('is-active');
-      });
-    });
+  // 标出当前所在栏目：子菜单命中时标它的一级菜单；取匹配路径最长的一项（文章页归到“博客”）
+  var path = location.pathname, best = null, bestLen = 0;
+  var norm = function (href) { try { return new URL(href, location.href).pathname; } catch (e) { return ''; } };
+  var test = function (link) { var p = norm(link); return p && (p === '/' ? path === '/' : path.indexOf(p) === 0) ? p.length : 0; };
+  document.querySelectorAll('#sectionBar .nav-item').forEach(function (item, i) {
+    var len = test(item.getAttribute('href'));
+    var panel = item.dataset.sub && document.querySelector('.flyout__panel[data-for="' + item.dataset.sub + '"]');
+    if (panel) panel.querySelectorAll('.flyout__link').forEach(function (a) { len = Math.max(len, test(a.getAttribute('href'))); });
+    if (len > bestLen) { bestLen = len; best = i; }
+  });
+  if (best !== null) {
+    document.querySelectorAll('#sectionBar .nav-item')[best].classList.add('nav-item--active');
+    var row = document.querySelectorAll('.sheet__view--root .sheet__row')[best];
+    if (row) row.classList.add('sheet__row--active');
+  }
+
+  // 当前栏目下的红线做成独立元素，页面首帧前就定位好：悬停时滑到别的菜单项（site.js），跳转页面时由跨页过渡从旧位置滑到新位置
+  var bar = document.getElementById('sectionBar');
+  if (bar) {
+    var line = document.createElement('span');
+    line.className = 'nav-indicator';
+    line.setAttribute('aria-hidden', 'true');
+    bar.appendChild(line);
+    var active = bar.querySelector('.nav-item--active');
+    if (active) {
+      line.style.width = (active.offsetWidth - 28) + 'px';
+      line.style.transform = 'translateX(' + (active.offsetLeft + 14) + 'px)';
+    } else {
+      line.style.opacity = '0';
+    }
+    bar.classList.add('has-indicator');
   }
 
   var root = document.documentElement;
@@ -178,7 +298,7 @@
 
   <main class="site-main" role="main">
     
-<div class="container">
+<div class="container page--narrow">
   <div class="page-header">
     <h1 class="page-title">标签</h1>
     
@@ -187,284 +307,134 @@
   </div>
 
   
-  <div class="tag-cloud">
+  <div class="tag-top" id="tagTop"></div>
+  <p class="tag-index__label">全部 55 个</p>
+  <div class="tag-index" id="tagIndex">
     
-    <a href="/tag/gridea/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Gridea</span>
-      <span class="tag-pill__count">2</span>
-    </a>
+    <a href="/tag/gridea/" data-n="2"><span>Gridea</span><i>2</i></a>
     
-    <a href="/tag/gridea-pro/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Gridea Pro</span>
-      <span class="tag-pill__count">16</span>
-    </a>
+    <a href="/tag/gridea-pro/" data-n="16"><span>Gridea Pro</span><i>16</i></a>
     
-    <a href="/tag/mcp/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">MCP</span>
-      <span class="tag-pill__count">2</span>
-    </a>
+    <a href="/tag/mcp/" data-n="2"><span>MCP</span><i>2</i></a>
     
-    <a href="/tag/go/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Go</span>
-      <span class="tag-pill__count">3</span>
-    </a>
+    <a href="/tag/go/" data-n="3"><span>Go</span><i>3</i></a>
     
-    <a href="/tag/wails/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Wails</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/wails/" data-n="1"><span>Wails</span><i>1</i></a>
     
-    <a href="/tag/ai-agent/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">AI Agent</span>
-      <span class="tag-pill__count">3</span>
-    </a>
+    <a href="/tag/ai-agent/" data-n="3"><span>AI Agent</span><i>3</i></a>
     
-    <a href="/tag/agi/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">AGI</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/agi/" data-n="1"><span>AGI</span><i>1</i></a>
     
-    <a href="/tag/refactoring/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Refactoring</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/refactoring/" data-n="1"><span>Refactoring</span><i>1</i></a>
     
-    <a href="/tag/i18n/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">i18n</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/i18n/" data-n="1"><span>i18n</span><i>1</i></a>
     
-    <a href="/tag/jinja2/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Jinja2</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/jinja2/" data-n="1"><span>Jinja2</span><i>1</i></a>
     
-    <a href="/tag/pongo2/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Pongo2</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/pongo2/" data-n="1"><span>Pongo2</span><i>1</i></a>
     
-    <a href="/tag/uuid/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">UUID</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/uuid/" data-n="1"><span>UUID</span><i>1</i></a>
     
-    <a href="/tag/nanoid/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">NanoID</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/nanoid/" data-n="1"><span>NanoID</span><i>1</i></a>
     
-    <a href="/tag/ai/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">AI</span>
-      <span class="tag-pill__count">5</span>
-    </a>
+    <a href="/tag/ai/" data-n="5"><span>AI</span><i>5</i></a>
     
-    <a href="/tag/dan-koe/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Dan Koe</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/dan-koe/" data-n="1"><span>Dan Koe</span><i>1</i></a>
     
-    <a href="/tag/hugo/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Hugo</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/hugo/" data-n="1"><span>Hugo</span><i>1</i></a>
     
-    <a href="/tag/hexo/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Hexo</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/hexo/" data-n="1"><span>Hexo</span><i>1</i></a>
     
-    <a href="/tag/deep-dive/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Deep Dive</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/deep-dive/" data-n="1"><span>Deep Dive</span><i>1</i></a>
     
-    <a href="/tag/philosophy/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">哲学思辨</span>
-      <span class="tag-pill__count">6</span>
-    </a>
+    <a href="/tag/philosophy/" data-n="6"><span>哲学思辨</span><i>6</i></a>
     
-    <a href="/tag/law-and-humanity/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">法治与人文</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/law-and-humanity/" data-n="1"><span>法治与人文</span><i>1</i></a>
     
-    <a href="/tag/trends/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">趋势</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/trends/" data-n="1"><span>趋势</span><i>1</i></a>
     
-    <a href="/tag/tutorial/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">教程</span>
-      <span class="tag-pill__count">3</span>
-    </a>
+    <a href="/tag/tutorial/" data-n="3"><span>教程</span><i>3</i></a>
     
-    <a href="/tag/dev-notes/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">开发手记</span>
-      <span class="tag-pill__count">3</span>
-    </a>
+    <a href="/tag/dev-notes/" data-n="3"><span>开发手记</span><i>3</i></a>
     
-    <a href="/tag/theme-dev/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">主题开发</span>
-      <span class="tag-pill__count">2</span>
-    </a>
+    <a href="/tag/theme-dev/" data-n="2"><span>主题开发</span><i>2</i></a>
     
-    <a href="/tag/debugging/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Bug排查</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/debugging/" data-n="1"><span>Bug排查</span><i>1</i></a>
     
-    <a href="/tag/architecture-design/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">架构设计</span>
-      <span class="tag-pill__count">4</span>
-    </a>
+    <a href="/tag/architecture-design/" data-n="4"><span>架构设计</span><i>4</i></a>
     
-    <a href="/tag/best-practice/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">最佳实践</span>
-      <span class="tag-pill__count">2</span>
-    </a>
+    <a href="/tag/best-practice/" data-n="2"><span>最佳实践</span><i>2</i></a>
     
-    <a href="/tag/life-reset/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">人生重置</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/life-reset/" data-n="1"><span>人生重置</span><i>1</i></a>
     
-    <a href="/tag/productivity/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">效率</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/productivity/" data-n="1"><span>效率</span><i>1</i></a>
     
-    <a href="/tag/psychology/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">心理学</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/psychology/" data-n="1"><span>心理学</span><i>1</i></a>
     
-    <a href="/tag/translation/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">翻译</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/translation/" data-n="1"><span>翻译</span><i>1</i></a>
     
-    <a href="/tag/anthropic/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Anthropic</span>
-      <span class="tag-pill__count">2</span>
-    </a>
+    <a href="/tag/anthropic/" data-n="2"><span>Anthropic</span><i>2</i></a>
     
-    <a href="/tag/claude/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Claude</span>
-      <span class="tag-pill__count">5</span>
-    </a>
+    <a href="/tag/claude/" data-n="5"><span>Claude</span><i>5</i></a>
     
-    <a href="/tag/cdn/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">CDN</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/cdn/" data-n="1"><span>CDN</span><i>1</i></a>
     
-    <a href="/tag/tu-chuang/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">图床</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/tu-chuang/" data-n="1"><span>图床</span><i>1</i></a>
     
-    <a href="/tag/jing-tai-bo-ke/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">静态博客</span>
-      <span class="tag-pill__count">3</span>
-    </a>
+    <a href="/tag/jing-tai-bo-ke/" data-n="3"><span>静态博客</span><i>3</i></a>
     
-    <a href="/tag/she-ji-li-nian/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">设计理念</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/she-ji-li-nian/" data-n="1"><span>设计理念</span><i>1</i></a>
     
-    <a href="/tag/chan-pin-she-ji/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">产品设计</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/chan-pin-she-ji/" data-n="1"><span>产品设计</span><i>1</i></a>
     
-    <a href="/tag/shu-ju-qian-yi/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">数据迁移</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/shu-ju-qian-yi/" data-n="1"><span>数据迁移</span><i>1</i></a>
     
-    <a href="/tag/zi-wo/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">自我</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/zi-wo/" data-n="1"><span>自我</span><i>1</i></a>
     
-    <a href="/tag/ren-sheng-si-kao/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">人生思考</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/ren-sheng-si-kao/" data-n="1"><span>人生思考</span><i>1</i></a>
     
-    <a href="/tag/common-cold/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">感冒</span>
-      <span class="tag-pill__count">4</span>
-    </a>
+    <a href="/tag/common-cold/" data-n="4"><span>感冒</span><i>4</i></a>
     
-    <a href="/tag/health/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">健康</span>
-      <span class="tag-pill__count">3</span>
-    </a>
+    <a href="/tag/health/" data-n="3"><span>健康</span><i>3</i></a>
     
-    <a href="/tag/popular-science/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">科普</span>
-      <span class="tag-pill__count">6</span>
-    </a>
+    <a href="/tag/popular-science/" data-n="6"><span>科普</span><i>6</i></a>
     
-    <a href="/tag/immunity/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">免疫</span>
-      <span class="tag-pill__count">2</span>
-    </a>
+    <a href="/tag/immunity/" data-n="2"><span>免疫</span><i>2</i></a>
     
-    <a href="/tag/evolution/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">进化论</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/evolution/" data-n="1"><span>进化论</span><i>1</i></a>
     
-    <a href="/tag/zhong-yi/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">中医</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/zhong-yi/" data-n="1"><span>中医</span><i>1</i></a>
     
-    <a href="/tag/ni-hai-sha/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">倪海厦</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/ni-hai-sha/" data-n="1"><span>倪海厦</span><i>1</i></a>
     
-    <a href="/tag/shang-han-lun/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">伤寒论</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/shang-han-lun/" data-n="1"><span>伤寒论</span><i>1</i></a>
     
-    <a href="/tag/jing-fang/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">经方</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/jing-fang/" data-n="1"><span>经方</span><i>1</i></a>
     
-    <a href="/tag/macos/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">macOS</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/macos/" data-n="1"><span>macOS</span><i>1</i></a>
     
-    <a href="/tag/postfix/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">Postfix</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/postfix/" data-n="1"><span>Postfix</span><i>1</i></a>
     
-    <a href="/tag/jue-ce/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">决策</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/jue-ce/" data-n="1"><span>决策</span><i>1</i></a>
     
-    <a href="/tag/ru-men/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">入门</span>
-      <span class="tag-pill__count">1</span>
-    </a>
+    <a href="/tag/ru-men/" data-n="1"><span>入门</span><i>1</i></a>
     
-    <a href="/tag/indie-blog/" class="tag-pill tag-pill--lg">
-      <span class="tag-pill__name">独立博客</span>
-      <span class="tag-pill__count">5</span>
-    </a>
+    <a href="/tag/indie-blog/" data-n="5"><span>独立博客</span><i>5</i></a>
     
   </div>
+  <script>
+    // 按篇数排序（同数按名称），常写的六个用大数字放在上面
+    (function () {
+      var index = document.getElementById('tagIndex'), top = document.getElementById('tagTop');
+      var all = [].slice.call(index.children).sort(function (a, b) { return b.dataset.n - a.dataset.n || a.textContent.localeCompare(b.textContent, 'zh'); });
+      index.replaceChildren.apply(index, all);
+      all.slice(0, 6).forEach(function (a) {
+        var big = document.createElement('a'), b = document.createElement('b'), s = document.createElement('span');
+        big.href = a.href; b.textContent = a.dataset.n; s.textContent = a.querySelector('span').textContent;
+        big.append(b, s); top.append(big);
+      });
+    })();
+  </script>
   
 </div>
 
@@ -483,9 +453,7 @@
       
       <a class="footer-nav__link" href="/memos/">闪念</a>
       
-      <a class="footer-nav__link" href="/archives/">归档</a>
-      
-      <a class="footer-nav__link" href="/tags/">标签</a>
+      <a class="footer-nav__link" href="/shelf/">书影</a>
       
       <a class="footer-nav__link" href="/links/">友链</a>
       
@@ -545,7 +513,7 @@
   
 
   
-  <div class="search-overlay" id="searchOverlay" style="display:none;">
+  <div class="search-overlay" id="searchOverlay" style="display:none;" role="dialog" aria-label="搜索" aria-hidden="true">
   <div class="search-modal">
     <div class="search-header">
       <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -553,8 +521,8 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章..." autocomplete="off" />
-      <span class="search-kbd">&#8984;K</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章、标签" autocomplete="off" />
+      <span class="search-kbd" role="button" aria-label="关闭">esc</span>
       <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
@@ -563,13 +531,15 @@
         </svg>
       </button>
     </div>
-    <div class="search-results" id="searchResults"></div>
+    <div class="search-results" id="searchResults" role="listbox"></div>
+    <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>选择</span><span><kbd>↵</kbd>打开</span><span><kbd>esc</kbd>关闭</span></div>
   </div>
 </div>
 
-<script src="/scripts/search.js"></script>
+<script src="/scripts/search.js?v=20261130"></script>
   
 
+  <script src="/scripts/site.js?v=20261130" defer></script>
   
 
   

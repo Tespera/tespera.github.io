@@ -6,6 +6,8 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
+<link rel="stylesheet" href="/styles/design.css?v=20261130h">
+
 
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
@@ -75,23 +77,19 @@
       </div>
 
       
-      <nav class="top-bar__nav" id="sectionBar">
-        
+      <nav class="top-bar__nav" id="sectionBar" aria-label="主导航">
         
         <a class="nav-item" href="/">首页</a>
         
-        <a class="nav-item" href="/post/">博客</a>
+        <a class="nav-item" href="/post/" data-sub="1" aria-haspopup="true" aria-expanded="false">博客</a>
         
         <a class="nav-item" href="/memos/">闪念</a>
         
-        <a class="nav-item" href="/archives/">归档</a>
-        
-        <a class="nav-item" href="/tags/">标签</a>
+        <a class="nav-item" href="/shelf/">书影</a>
         
         <a class="nav-item" href="/links/">友链</a>
         
-        <a class="nav-item" href="/post/about/">关于</a>
-        
+        <a class="nav-item" href="/post/about/" data-sub="5" aria-haspopup="true" aria-expanded="false">关于</a>
         
       </nav>
 
@@ -138,24 +136,146 @@
 </header>
 
 
+<div class="flyout">
+  
+  <div class="flyout__panel" data-for="1">
+    <div class="flyout__inner">
+      <p class="flyout__label" style="--i:0">博客</p>
+      <div class="flyout__grid">
+        
+        <a class="flyout__link" style="--i:1" href="/post/">
+          <span class="flyout__name">文章</span>
+          
+          <span class="flyout__desc">按时间倒序的全部文章</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:2" href="/archives/">
+          <span class="flyout__name">归档</span>
+          
+          <span class="flyout__desc">按年、按月翻阅写过的一切</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:3" href="/categories/">
+          <span class="flyout__name">分类</span>
+          
+          <span class="flyout__desc">8 个分类，每类附最近三篇</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:4" href="/tags/">
+          <span class="flyout__name">标签</span>
+          
+          <span class="flyout__desc">55 个标签，常写的排在前面</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+  
+  <div class="flyout__panel" data-for="5">
+    <div class="flyout__inner">
+      <p class="flyout__label" style="--i:0">关于</p>
+      <div class="flyout__grid">
+        
+        <a class="flyout__link" style="--i:1" href="/post/about/">
+          <span class="flyout__name">关于我</span>
+          
+          <span class="flyout__desc">我是谁，在做什么</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:2" href="https://gridea.pro/" target="_blank" rel="noopener">
+          <span class="flyout__name">Gridea Pro</span>
+          
+          <span class="flyout__desc">我做的开源静态博客写作客户端</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:3" href="/feed.xml">
+          <span class="flyout__name">订阅本站</span>
+          
+          <span class="flyout__desc">RSS 订阅，新文章不错过</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+  
+</div>
+<div class="flyout-scrim"></div>
+
+
+<div class="sheet">
+  <div class="sheet__view sheet__view--root">
+    
+    <a class="sheet__row" style="--i:0" href="/"><span>首页</span></a>
+    
+    <a class="sheet__row" style="--i:1" href="/post/" data-sub="1"><span>博客</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    
+    <a class="sheet__row" style="--i:2" href="/memos/"><span>闪念</span></a>
+    
+    <a class="sheet__row" style="--i:3" href="/shelf/"><span>书影</span></a>
+    
+    <a class="sheet__row" style="--i:4" href="/links/"><span>友链</span></a>
+    
+    <a class="sheet__row" style="--i:5" href="/post/about/" data-sub="5"><span>关于</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    
+  </div>
+  
+  <div class="sheet__view sheet__view--sub" data-for="1">
+    <button type="button" class="sheet__back" style="--i:0" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <p class="sheet__label" style="--i:1">博客</p>
+    <a class="sheet__row" style="--i:2" href="/post/"><span>文章</span></a><a class="sheet__row" style="--i:3" href="/archives/"><span>归档</span></a><a class="sheet__row" style="--i:4" href="/categories/"><span>分类</span></a><a class="sheet__row" style="--i:5" href="/tags/"><span>标签</span></a>
+  </div>
+  
+  <div class="sheet__view sheet__view--sub" data-for="5">
+    <button type="button" class="sheet__back" style="--i:0" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <p class="sheet__label" style="--i:1">关于</p>
+    <a class="sheet__row" style="--i:2" href="/post/about/"><span>关于我</span></a><a class="sheet__row" style="--i:3" href="https://gridea.pro/" target="_blank" rel="noopener"><span>Gridea Pro</span></a><a class="sheet__row" style="--i:4" href="/feed.xml"><span>订阅本站</span></a>
+  </div>
+  
+</div>
+
+
 <div class="header-spacer"></div>
 
 <script>
 (function(){
-  var btn = document.getElementById('btnNavToggle');
-  var nav = document.getElementById('sectionBar');
-  var hamburger = document.getElementById('hamburger');
-  if (btn && nav) {
-    btn.addEventListener('click', function(){
-      nav.classList.toggle('top-bar__nav--open');
-      if (hamburger) hamburger.classList.toggle('is-active');
-    });
-    nav.querySelectorAll('.nav-item').forEach(function(item){
-      item.addEventListener('click', function(){
-        nav.classList.remove('top-bar__nav--open');
-        if (hamburger) hamburger.classList.remove('is-active');
-      });
-    });
+  // 标出当前所在栏目：子菜单命中时标它的一级菜单；取匹配路径最长的一项（文章页归到“博客”）
+  var path = location.pathname, best = null, bestLen = 0;
+  var norm = function (href) { try { return new URL(href, location.href).pathname; } catch (e) { return ''; } };
+  var test = function (link) { var p = norm(link); return p && (p === '/' ? path === '/' : path.indexOf(p) === 0) ? p.length : 0; };
+  document.querySelectorAll('#sectionBar .nav-item').forEach(function (item, i) {
+    var len = test(item.getAttribute('href'));
+    var panel = item.dataset.sub && document.querySelector('.flyout__panel[data-for="' + item.dataset.sub + '"]');
+    if (panel) panel.querySelectorAll('.flyout__link').forEach(function (a) { len = Math.max(len, test(a.getAttribute('href'))); });
+    if (len > bestLen) { bestLen = len; best = i; }
+  });
+  if (best !== null) {
+    document.querySelectorAll('#sectionBar .nav-item')[best].classList.add('nav-item--active');
+    var row = document.querySelectorAll('.sheet__view--root .sheet__row')[best];
+    if (row) row.classList.add('sheet__row--active');
+  }
+
+  // 当前栏目下的红线做成独立元素，页面首帧前就定位好：悬停时滑到别的菜单项（site.js），跳转页面时由跨页过渡从旧位置滑到新位置
+  var bar = document.getElementById('sectionBar');
+  if (bar) {
+    var line = document.createElement('span');
+    line.className = 'nav-indicator';
+    line.setAttribute('aria-hidden', 'true');
+    bar.appendChild(line);
+    var active = bar.querySelector('.nav-item--active');
+    if (active) {
+      line.style.width = (active.offsetWidth - 28) + 'px';
+      line.style.transform = 'translateX(' + (active.offsetLeft + 14) + 'px)';
+    } else {
+      line.style.opacity = '0';
+    }
+    bar.classList.add('has-indicator');
   }
 
   var root = document.documentElement;
@@ -190,33 +310,12 @@
       
       <span class="article-meta__sep">·</span>
       
-      <span class="article-meta__item">2026年08月06日</span>
+      <time class="article-meta__item" datetime="2026-08-06T11:08:12+08:00">2026 年 8 月 6 日</time>
       
       <span class="article-meta__sep">·</span>
       <span class="article-meta__item">10 分钟阅读</span>
       
     </div>
-    
-    <div class="article-header__tags">
-      
-      <a href="/tag/zhong-yi/" class="tag-pill tag-pill--sm">中医</a>
-      
-      <a href="/tag/ni-hai-sha/" class="tag-pill tag-pill--sm">倪海厦</a>
-      
-      <a href="/tag/shang-han-lun/" class="tag-pill tag-pill--sm">伤寒论</a>
-      
-      <a href="/tag/jing-fang/" class="tag-pill tag-pill--sm">经方</a>
-      
-      <a href="/tag/ai-agent/" class="tag-pill tag-pill--sm">AI Agent</a>
-      
-      <a href="/tag/claude/" class="tag-pill tag-pill--sm">Claude</a>
-      
-      <a href="/tag/architecture-design/" class="tag-pill tag-pill--sm">架构设计</a>
-      
-      <a href="/tag/popular-science/" class="tag-pill tag-pill--sm">科普</a>
-      
-    </div>
-    
   </header>
 
   
@@ -225,7 +324,7 @@
   </div>
   
 
-  <div class="article-content">
+  <div class="article-content" id="articleContent">
     <p>同样是感冒，有人让你赶紧喝碗姜汤发发汗，有人说千万别发汗、会更虚。同样是发烧，有人说要捂着，有人说要散热。你追问一句为什么，通常得到的答案是“体质不一样”——这话等于没说。</p>
 <p>如果你去看中医，可能会遇到这样的场景：医生没怎么看化验单，先问三句话。出汗吗？怕冷还是怕热？脖子后面僵不僵？然后落笔开方。</p>
 <p>这三句话不是随口问的。它背后有一套两千年前就定下来的判断框架，出自东汉张仲景的《伤寒论》。你回家想搞明白刚才那张方子，搜一下名字，比如<strong>桂枝汤</strong>，得到的通常是这样一段：</p>
@@ -473,7 +572,86 @@
 <p>学中医这件事，难点从来不在记住多少个方子。难在你能不能建立起那套判断的次序：先看在哪一层，再看寒热虚实，最后才谈用什么。</p>
 <p>倪海厦最大的贡献，是他愿意把这个次序，用你能听懂的话，一遍一遍地讲。</p>
 
+    <div class="endmark" aria-hidden="true">THE END</div>
   </div>
+  <script>
+    // 正文渲染完立即整理，避免先闪一下原样
+    (function () {
+      var body = document.getElementById('articleContent');
+      var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+      // 1. 代码块：语言栏 + 复制按钮 + 行号（行号用样式计数，复制时不会带上）
+      var LANG = { go: 'Go', html: 'HTML', json: 'JSON', bash: 'Shell', sh: 'Shell', shell: 'Shell', yaml: 'YAML', yml: 'YAML', javascript: 'JavaScript', js: 'JavaScript', typescript: 'TypeScript', ts: 'TypeScript', css: 'CSS', python: 'Python', py: 'Python', markdown: 'Markdown', md: 'Markdown', sql: 'SQL', text: '纯文本', plaintext: '纯文本' };
+      body.querySelectorAll('pre > code').forEach(function (code) {
+        var lang = (code.className.match(/language-([\w-]+)/) || [])[1] || 'text';
+        var raw = code.textContent.replace(/\n$/, '');
+        code.innerHTML = '';
+        raw.split('\n').forEach(function (line) { code.appendChild(el('span', 'ln', line + '\n')); });
+        var box = el('div', 'codeblock'), bar = el('div', 'codeblock__bar'), copy = el('button', 'codeblock__copy', '复制');
+        copy.type = 'button';
+        copy.addEventListener('click', function () {
+          navigator.clipboard.writeText(raw).then(function () {
+            copy.textContent = '已复制';
+            setTimeout(function () { copy.textContent = '复制'; }, 1600);
+          });
+        });
+        bar.append(el('span', 'codeblock__lang', LANG[lang.toLowerCase()] || lang), copy);
+        var pre = code.parentElement;
+        pre.before(box); box.append(bar, pre);
+      });
+
+      // 2. 表格：套一层可横向滑动的框；内容少时撑满，列多时左右滑
+      body.querySelectorAll('table').forEach(function (t) { var w = el('div', 'table-wrap'); t.before(w); w.append(t); });
+
+      // 3. 连续两段以上只含图片的段落合成一组：电脑 2–3 张并排，更多改为横向滑动；手机一律横滑
+      var onlyImgs = function (n) {
+        return n && n.tagName === 'P' && n.querySelector('img') && !n.textContent.trim() &&
+          [].every.call(n.children, function (c) { return c.tagName === 'IMG' || (c.tagName === 'A' && c.querySelector('img')); });
+      };
+      var run = [];
+      var flush = function () {
+        var imgs = [];
+        run.forEach(function (p) { imgs = imgs.concat([].slice.call(p.querySelectorAll('img'))); });
+        if (imgs.length > 1) {
+          var wrap = el('div', 'gallery-wrap'), g = el('div', 'gallery' + (imgs.length > 3 ? ' gallery--scroll' : ''));
+          imgs.forEach(function (img) {
+            var f = el('figure');
+            var ratio = function () { if (img.naturalWidth) f.style.setProperty('--ar', (img.naturalWidth / img.naturalHeight).toFixed(3)); };
+            f.style.setProperty('--ar', '1.5'); ratio(); img.addEventListener('load', ratio);
+            f.append(img); g.append(f);
+          });
+          wrap.append(g, el('div', 'gallery__count', imgs.length + ' 张 · 左右滑动'));
+          run[0].before(wrap);
+          run.forEach(function (p) { p.remove(); });
+        }
+        run = [];
+      };
+      [].slice.call(body.children).forEach(function (n) { onlyImgs(n) ? run.push(n) : flush(); });
+      flush();
+    })();
+  </script>
+
+  
+  <div class="article-header__tags">
+    
+    <a href="/tag/zhong-yi/" class="tag-pill tag-pill--sm">中医</a>
+    
+    <a href="/tag/ni-hai-sha/" class="tag-pill tag-pill--sm">倪海厦</a>
+    
+    <a href="/tag/shang-han-lun/" class="tag-pill tag-pill--sm">伤寒论</a>
+    
+    <a href="/tag/jing-fang/" class="tag-pill tag-pill--sm">经方</a>
+    
+    <a href="/tag/ai-agent/" class="tag-pill tag-pill--sm">AI Agent</a>
+    
+    <a href="/tag/claude/" class="tag-pill tag-pill--sm">Claude</a>
+    
+    <a href="/tag/architecture-design/" class="tag-pill tag-pill--sm">架构设计</a>
+    
+    <a href="/tag/popular-science/" class="tag-pill tag-pill--sm">科普</a>
+    
+  </div>
+  
 
   
   
@@ -487,7 +665,8 @@
         
         <div class="related-card__body">
           <span class="related-card__title">我把 Mac 里沉睡的邮局，改造成了 Claude 的深夜汇报系统</span>
-          <span class="related-card__meta meta-text">2026年08月14日</span>
+          
+          <span class="related-card__desc">让 Claude Code 跑完深夜长任务后，用 macOS 自带的 Postfix 给你发一封 HTML 邮件汇报。本文讲 Postfix 中继配置、汇报技能的设计，以及如何让 Claude 自己判断何时该发邮件；完整配置已开源为 mail-me-when-done。</span><span class="related-card__meta meta-text">2026-08-14</span>
         </div>
       </a>
       
@@ -497,7 +676,8 @@
         
         <div class="related-card__body">
           <span class="related-card__title">我蒸馏了自己，并让 AI 用我的决策习惯进行决策</span>
-          <span class="related-card__meta meta-text">2026年09月04日</span>
+          
+          <span class="related-card__desc">用 AI 写代码，一天要拍板上百次。我把九个月的对话记录蒸馏成 11 条决策内核，让 Claude 按我的决策习惯自己做判断。本文复盘踩过的坑：规则分类会杀死动机、矛盾多半是漏了条件，以及实测效果如何。</span><span class="related-card__meta meta-text">2026-09-04</span>
         </div>
       </a>
       
@@ -507,7 +687,8 @@
         
         <div class="related-card__body">
           <span class="related-card__title">Claude 里的小螃蟹，现在住在我的博客里</span>
-          <span class="related-card__meta meta-text">2026年10月29日</span>
+          
+          <span class="related-card__desc">Claude App 小游戏里的像素小螃蟹 Clawd，被我从安装包里的文本像素数据还原了出来，放进了博客。本文介绍它的 22 套动作、设计上的取舍、怎么把它放到你自己的网站上，以及素材的版权边界。</span><span class="related-card__meta meta-text">2026-10-29</span>
         </div>
       </a>
       
@@ -517,7 +698,8 @@
         
         <div class="related-card__body">
           <span class="related-card__title">地球上和 Claude 对话最多的人，是一位哲学家</span>
-          <span class="related-card__meta meta-text">2026年03月11日</span>
+          
+          <span class="related-card__desc">Amanda Askell，牛津与纽约大学出身的哲学博士，据说是地球上和 Claude 对话最多的人。本文讲她如何在 Anthropic 用哲学塑造 Claude 的品格：教 AI 理解“不精确”，从遵守规则走向成为好的存在。</span><span class="related-card__meta meta-text">2026-03-11</span>
         </div>
       </a>
       
@@ -739,6 +921,95 @@
         box.querySelectorAll('.wl-like').forEach(function (like) {
           like.toggleAttribute('data-zero', like.textContent.trim() === '0');
         });
+        // 登录后：名字后面放文字操作“退出”（代为点击 Waline 头像角上的退出按钮）；博主多一个“管理后台”
+        var login = box.querySelector('.wl-login-info');
+        if (login && !login.querySelector('.wl-login-actions')) {
+          var acts = document.createElement('span');
+          acts.className = 'wl-login-actions';
+          var user = {};
+          try { user = JSON.parse(localStorage.getItem('WALINE_USER') || '{}'); } catch (e) {}
+          if (user.type === 'administrator') {
+            var admin = document.createElement('a');
+            admin.href = server.replace(/\/$/, '') + '/ui';
+            admin.target = '_blank';
+            admin.rel = 'noopener';
+            admin.textContent = '管理后台';
+            acts.appendChild(admin);
+          }
+          var out = document.createElement('button');
+          out.type = 'button';
+          out.textContent = '退出';
+          out.addEventListener('click', function () { var b = login.querySelector('.wl-logout-btn'); if (b) b.click(); });
+          acts.appendChild(out);
+          login.appendChild(acts);
+        }
+        // 博主：编辑、删除、审核状态收进点赞前的“···”菜单，避免误触；菜单项代为点击 Waline 原来的按钮
+        box.querySelectorAll('.wl-comment-actions').forEach(function (actions) {
+          var edit = actions.querySelector(':scope > .wl-edit');
+          if (!edit || actions.querySelector(':scope > .wl-more')) return;
+          var card = actions.closest('.wl-card');
+          var more = document.createElement('button');
+          more.type = 'button';
+          more.className = 'wl-more';
+          more.setAttribute('aria-label', '更多操作');
+          more.setAttribute('aria-expanded', 'false');
+          more.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
+          var menu = document.createElement('div');
+          menu.className = 'wl-more-menu';
+          menu.setAttribute('role', 'menu');
+          var ICON = {
+            edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+            del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>'
+          };
+          function act(cls, icon, text, target) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'wl-more-item ' + cls;
+            b.setAttribute('role', 'menuitem');
+            b.innerHTML = ICON[icon] + '<span></span>';
+            b.lastChild.textContent = text;
+            b.addEventListener('click', function (e) { e.stopPropagation(); close(); if (target) target.click(); });
+            menu.appendChild(b);
+          }
+          function build() {
+            menu.innerHTML = '';
+            act('', 'edit', '编辑', actions.querySelector(':scope > .wl-edit'));
+            act('wl-more-item--danger', 'del', '删除', actions.querySelector(':scope > .wl-delete'));
+            var status = card && card.querySelectorAll(':scope > .wl-admin-actions .wl-comment-status .wl-btn');
+            if (status && status.length) {
+              var label = document.createElement('p');
+              label.className = 'wl-more-label';
+              label.textContent = '审核';
+              var seg = document.createElement('div');
+              seg.className = 'wl-more-seg';
+              seg.setAttribute('role', 'radiogroup');
+              seg.setAttribute('aria-label', '审核状态');
+              status.forEach(function (st) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('role', 'radio');
+                b.setAttribute('aria-checked', st.disabled ? 'true' : 'false');
+                b.textContent = st.textContent.trim();
+                b.addEventListener('click', function (e) { e.stopPropagation(); if (st.disabled) return; close(); st.click(); });
+                seg.appendChild(b);
+              });
+              menu.appendChild(label);
+              menu.appendChild(seg);
+            }
+          }
+          function close() { menu.classList.remove('is-open'); more.setAttribute('aria-expanded', 'false'); }
+          more.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = !menu.classList.contains('is-open');
+            box.querySelectorAll('.wl-more-menu.is-open').forEach(function (m) { m.classList.remove('is-open'); });
+            if (open) { build(); menu.classList.add('is-open'); }
+            more.setAttribute('aria-expanded', open);
+          });
+          document.addEventListener('click', close);
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+          actions.insertBefore(more, actions.querySelector(':scope > .wl-like'));
+          actions.appendChild(menu);
+        });
       }
       function load() {
         if (started) return;
@@ -795,9 +1066,7 @@
       
       <a class="footer-nav__link" href="/memos/">闪念</a>
       
-      <a class="footer-nav__link" href="/archives/">归档</a>
-      
-      <a class="footer-nav__link" href="/tags/">标签</a>
+      <a class="footer-nav__link" href="/shelf/">书影</a>
       
       <a class="footer-nav__link" href="/links/">友链</a>
       
@@ -857,7 +1126,7 @@
   
 
   
-  <div class="search-overlay" id="searchOverlay" style="display:none;">
+  <div class="search-overlay" id="searchOverlay" style="display:none;" role="dialog" aria-label="搜索" aria-hidden="true">
   <div class="search-modal">
     <div class="search-header">
       <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -865,8 +1134,8 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章..." autocomplete="off" />
-      <span class="search-kbd">&#8984;K</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章、标签" autocomplete="off" />
+      <span class="search-kbd" role="button" aria-label="关闭">esc</span>
       <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
@@ -875,13 +1144,15 @@
         </svg>
       </button>
     </div>
-    <div class="search-results" id="searchResults"></div>
+    <div class="search-results" id="searchResults" role="listbox"></div>
+    <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>选择</span><span><kbd>↵</kbd>打开</span><span><kbd>esc</kbd>关闭</span></div>
   </div>
 </div>
 
-<script src="/scripts/search.js"></script>
+<script src="/scripts/search.js?v=20261130"></script>
   
 
+  <script src="/scripts/site.js?v=20261130" defer></script>
   
 
   
