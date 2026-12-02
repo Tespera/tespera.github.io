@@ -38,4 +38,18 @@
       }
     })
     .catch(function () { });
+
+  // 在线人数：最近 5 分钟内的访客，单独接口、缓存更短。
+  // 正在看这一页的人一定在线，但他自己的访问可能还没进缓存，所以至少显示 1。
+  var online = site && site.querySelector('[data-views-online]');
+  if (online) {
+    fetch(host.replace(/\/$/, '') + '/api/public/online', { mode: 'cors', credentials: 'omit' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data || typeof data.online !== 'number') return;
+        online.querySelector('[data-views-online-num]').textContent = format(Math.max(data.online, 1));
+        online.hidden = false;
+      })
+      .catch(function () { });
+  }
 })();
