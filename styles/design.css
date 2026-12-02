@@ -849,3 +849,10 @@ a.poster:hover .shelf-cover { transform: translateY(-5px); box-shadow: 0 0 0 1px
 /* 分类目录：模板输出该分类下全部标题，只显示最近三篇 */
 .cat-row__latest li:nth-child(n+4) { display: none; }
 .cat-row__latest:empty { display: none; }
+
+/* ── 浏览量（数据来自自建 Umami，取到数字前隐藏） ── */
+[data-views][hidden], [data-views-site][hidden] { display: none !important; }
+.article-meta__views { display: contents; }
+.post-card__views { font-variant-numeric: tabular-nums; }
+.post-card--compact .post-card__views::before { content: "·"; margin: 0 6px; }
+.footer-stats { margin-top: 4px; font-variant-numeric: tabular-nums; }
