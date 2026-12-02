@@ -39,17 +39,24 @@
     })
     .catch(function () { });
 
-  // 在线人数：最近 5 分钟内的访客，单独接口、缓存更短。
+  // 在线人数：最近 5 分钟内的访客，单独接口、缓存更短（最多晚 30 秒）。
+  // 停留在页面上时每 30 秒刷新一次，切回标签页时立即刷新；页面在后台时不请求。
   // 正在看这一页的人一定在线，但他自己的访问可能还没进缓存，所以至少显示 1。
   var online = site && site.querySelector('[data-views-online]');
   if (online) {
-    fetch(host.replace(/\/$/, '') + '/api/public/online', { mode: 'cors', credentials: 'omit' })
-      .then(function (res) { return res.ok ? res.json() : null; })
-      .then(function (data) {
-        if (!data || typeof data.online !== 'number') return;
-        online.querySelector('[data-views-online-num]').textContent = format(Math.max(data.online, 1));
-        online.hidden = false;
-      })
-      .catch(function () { });
+    var loadOnline = function () {
+      if (document.hidden) return;
+      fetch(host.replace(/\/$/, '') + '/api/public/online', { mode: 'cors', credentials: 'omit' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data || typeof data.online !== 'number') return;
+          online.querySelector('[data-views-online-num]').textContent = format(Math.max(data.online, 1));
+          online.hidden = false;
+        })
+        .catch(function () { });
+    };
+    loadOnline();
+    setInterval(loadOnline, 30000);
+    document.addEventListener('visibilitychange', loadOnline);
   }
 })();
