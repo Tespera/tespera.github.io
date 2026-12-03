@@ -6,13 +6,13 @@
     <description>一个产品经理的碎碎念 | 温故而知新</description>
     <language>zh-cn</language>
     <generator>Gridea Pro</generator>
-    <lastBuildDate>Sun, 29 Nov 2026 00:16:12 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 00:16:12 -0800</lastBuildDate>
     <atom:link href="https://are.ink/feed.xml" rel="self" type="application/rss+xml"></atom:link>
     <item>
       <title>AI 时代独立博客生态与 Gridea Pro 战略定位分析</title>
       <link>https://are.ink/post/ai-era-indie-blog-gridea-pro-strategy/</link>
       <guid isPermaLink="true">https://are.ink/post/ai-era-indie-blog-gridea-pro-strategy/</guid>
-      <pubDate>Tue, 03 Mar 2026 18:46:01 +0800</pubDate>
+      <pubDate>Tue, 03 Mar 2026 18:46:01 -0800</pubDate>
       <description><![CDATA[<h2 id="heading">核心结论</h2>
 <p><strong>独立博客没有死，正在死的是平庸的博客。</strong></p>
 <p>全球 6 亿+ 博客、每天 750 万篇新文章、77% 的互联网用户定期阅读博客——这些数据说明博客作为内容形式依然庞大且活跃。但 AI 正在重塑整个生态的游戏规则：Google 60% 的搜索以零点击结束，AI Overview 将搜索结果点击率腰斩了 47%，HubSpot 有机流量暴跌 70-80%。“写篇文章等 Google 收录”的时代结束了。</p>
@@ -390,7 +390,7 @@
       <title>Claude 里的小螃蟹，现在住在我的博客里</title>
       <link>https://are.ink/post/clawd-crab/</link>
       <guid isPermaLink="true">https://are.ink/post/clawd-crab/</guid>
-      <pubDate>Thu, 29 Oct 2026 06:01:25 +0800</pubDate>
+      <pubDate>Thu, 29 Oct 2026 06:01:25 -0700</pubDate>
       <description><![CDATA[<p>如果你最近在我的博客里多停留了一会儿，可能见过它：一只橙色的像素风小螃蟹，会从某条分隔线下面悄悄冒出来，在空白处走两步，掏出笔记本敲一会儿，或者举起一块写着「述尔」的小牌子，过一阵又缩回线下。</p>
 <p>是不是很可爱？</p>
 <p>它叫 Clawd，是 Anthropic 的吉祥物。</p>
@@ -557,7 +557,7 @@ clawd.destroy();
       <title>我蒸馏了自己，并让 AI 用我的决策习惯进行决策</title>
       <link>https://are.ink/post/distilling-myself/</link>
       <guid isPermaLink="true">https://are.ink/post/distilling-myself/</guid>
-      <pubDate>Fri, 04 Sep 2026 12:00:00 +0800</pubDate>
+      <pubDate>Fri, 04 Sep 2026 12:00:00 -0700</pubDate>
       <description><![CDATA[<p>用 AI 写过代码的人，都熟悉这个画面：它做到一半，停下来，列出两个选项，各写一段利弊，然后等你拍板。</p>
 <p>你放下手里的事，把两段读完，回一个字，它继续。</p>
 <p>这样的动作，一天几十次。</p>
@@ -820,7 +820,7 @@ clawd.destroy();
       <title>我把 Mac 里沉睡的邮局，改造成了 Claude 的深夜汇报系统</title>
       <link>https://are.ink/post/mail-me-when-done/</link>
       <guid isPermaLink="true">https://are.ink/post/mail-me-when-done/</guid>
-      <pubDate>Fri, 14 Aug 2026 12:40:00 +0800</pubDate>
+      <pubDate>Fri, 14 Aug 2026 12:40:00 -0700</pubDate>
       <description><![CDATA[<h2 id="heading">先看效果</h2>
 <p>下班前给 Claude Code 留一句话：</p>
 <blockquote>
@@ -931,12 +931,12 @@ sudo postmap hash:/etc/postfix/generic
       <title>我一天做了两百个决定，然后开始怀疑自己的脑子</title>
       <link>https://are.ink/post/two-hundred-decisions-a-day/</link>
       <guid isPermaLink="true">https://are.ink/post/two-hundred-decisions-a-day/</guid>
-      <pubDate>Wed, 12 Aug 2026 18:15:06 +0800</pubDate>
+      <pubDate>Wed, 12 Aug 2026 18:15:06 -0700</pubDate>
       <description><![CDATA[<p>今天下班前，我干了件闲事：把这一天和 AI 的对话记录从头翻了一遍，数我拍了多少次板。</p>
 <p><strong>三个技术方案里选一个，算一次。五处“这样改行不行”，算五次。一份分析看完说“结论站不住，重来”，也算一次。数到第四个会话窗口我放弃了——照这个密度推下去，一天两百个只多不少。</strong></p>
 <p>这个数字解释了一件我最近一直没想通的事：我明明一行代码没写，没开一个会，没有任何东西能填进“今天的产出”那一栏，为什么每天下班，累得像跑完半马。</p>
 <!-- more -->
-<p>手上没干活，脑子却被掏空了。于是一个念头冒出来——我记得之前看到过一个观点：**人在处理信息和做决定时会消耗大脑的认知功能，导致后续的决策质量降低，这种现象也被称为「决策疲劳」。而认知功能也恰恰是前额叶所掌管的部分。做决策是要消耗前额叶的。**现在 AI 把决策密度提高了十倍，那我的前额叶，是不是正在被这些批量生产的方案、问题和待办事项，一点点磨损？</p>
+<p>手上没干活，脑子却被掏空了。于是一个念头冒出来——我记得之前看到过一个观点：<strong>人在处理信息和做决定时会消耗大脑的认知功能，导致后续的决策质量降低，这种现象也被称为「决策疲劳」。而认知功能也恰恰是前额叶所掌管的部分。做决策是要消耗前额叶的。</strong>现在 AI 把决策密度提高了十倍，那我的前额叶，是不是正在被这些批量生产的方案、问题和待办事项，一点点磨损？</p>
 <p>这个担心听起来很有道理。所以我又在 Claude Code 里专门跟 Fable 5 聊了这个事情，然后发现，事情和我以为的完全不一样。</p>
 <h2 id="-">「意志力是块肌肉」—— 一个塌了一半的比喻</h2>
 <p>“决策消耗意志力”这个说法，有一个很体面的学术出身。</p>
@@ -984,7 +984,7 @@ sudo postmap hash:/etc/postfix/generic
       <title>把倪海厦的中医讲义，做成了一个能对话的 Skill</title>
       <link>https://are.ink/post/nihaisha-tcm-agent-skill/</link>
       <guid isPermaLink="true">https://are.ink/post/nihaisha-tcm-agent-skill/</guid>
-      <pubDate>Thu, 06 Aug 2026 11:08:12 +0800</pubDate>
+      <pubDate>Thu, 06 Aug 2026 11:08:12 -0700</pubDate>
       <description><![CDATA[<p>同样是感冒，有人让你赶紧喝碗姜汤发发汗，有人说千万别发汗、会更虚。同样是发烧，有人说要捂着，有人说要散热。你追问一句为什么，通常得到的答案是“体质不一样”——这话等于没说。</p>
 <p>如果你去看中医，可能会遇到这样的场景：医生没怎么看化验单，先问三句话。出汗吗？怕冷还是怕热？脖子后面僵不僵？然后落笔开方。</p>
 <p>这三句话不是随口问的。它背后有一套两千年前就定下来的判断框架，出自东汉张仲景的《伤寒论》。你回家想搞明白刚才那张方子，搜一下名字，比如<strong>桂枝汤</strong>，得到的通常是这样一段：</p>
@@ -1065,7 +1065,7 @@ sudo postmap hash:/etc/postfix/generic
 </tbody>
 </table>
 <p>“脉浮、头项强痛而恶寒”——这是《伤寒论》第一条，太阳病的提纲。翻成白话：脉搏往外浮、后脑勺连着脖子发僵发痛、怕冷。医生问你脖子僵不僵、怕不怕冷，就是在确认这一条。</p>
-<p>**先定病在哪一经，再谈用什么方。**这个次序不能倒过来。倪海厦反复强调的就是这一点：不是“感冒吃什么药”，而是“你这个感冒走到第几道防线了”。</p>
+<p><strong>先定病在哪一经，再谈用什么方。</strong>这个次序不能倒过来。倪海厦反复强调的就是这一点：不是“感冒吃什么药”，而是“你这个感冒走到第几道防线了”。</p>
 <h3 id="heading-3">有汗和无汗，为什么是分水岭</h3>
 <p>定完太阳病，还要再分一次。分的就是出不出汗。</p>
 <table>
@@ -1100,7 +1100,7 @@ sudo postmap hash:/etc/postfix/generic
 </tbody>
 </table>
 <p>道理不难懂：无汗，说明毛孔闭着、邪气排不出去，要用麻黄把门打开，发汗驱邪；已经有汗了，门是开的，再发汗就是白白流失津液，这时候要做的是把已经散乱的调回来。</p>
-<p>所以《伤寒论》里明确写着一条禁令：**无汗的伤寒证，禁用桂枝汤。**用错方向，不是没效，是加重。</p>
+<p>所以《伤寒论》里明确写着一条禁令：<strong>无汗的伤寒证，禁用桂枝汤。</strong>用错方向，不是没效，是加重。</p>
 <p>这就是开头那个矛盾的答案——“该不该发汗”从来不是一个可以脱离前提回答的问题。有人叫你喝姜汤，有人叫你别发汗，两边可能都对，只是说的不是同一种情况。而判断属于哪种情况，靠的就是那三句问诊。</p>
 <p>到这一步你再回头看“解肌发表，调和营卫”这八个字，它突然就有意思了。</p>
 <hr />
@@ -1119,19 +1119,19 @@ sudo postmap hash:/etc/postfix/generic
 </ul>
 <p>实际用起来大概是这样：</p>
 <blockquote>
-<p>**问：**桂枝汤和麻黄汤到底怎么区分？<br />
+<p><strong>问：</strong>桂枝汤和麻黄汤到底怎么区分？<br />
 直接给出有汗无汗、脉浮缓浮紧的分界，不用翻原文。</p>
 </blockquote>
 <blockquote>
-<p>**问：**倪海厦怎么讲伤寒论第 12 条？<br />
+<p><strong>问：</strong>倪海厦怎么讲伤寒论第 12 条？<br />
 取太阳病篇的原讲义，逐句讲，带方义和临床要点。</p>
 </blockquote>
 <blockquote>
-<p>**问：**金匮里的胸痹是什么？<br />
+<p><strong>问：</strong>金匮里的胸痹是什么？<br />
 定位到《金匮要略》第九篇，讲病机和代表方，也会说明它和现代所说的心绞痛是什么关系。</p>
 </blockquote>
 <blockquote>
-<p>**问：**用倪海厦的口吻讲一遍阳气论。<br />
+<p><strong>问：</strong>用倪海厦的口吻讲一遍阳气论。<br />
 加载完整的口述风格语料，还原他讲课的语气和类比方式。</p>
 </blockquote>
 <p>最主要的用法是<strong>经典陪读</strong>：你读原文，卡住了就问，问完接着读。它不替你读书，它是那个可以随时打断提问的老师。</p>
@@ -1208,14 +1208,14 @@ sudo postmap hash:/etc/postfix/generic
 <hr />
 <h2 id="heading-9">边界：它不能干什么</h2>
 <p>这一节比上面所有内容都重要。</p>
-<p>**它不能看病。**不下诊断、不开处方、不给剂量、不评估你的具体病情。写在 Skill 的安全契约里，是硬性禁令，不是免责声明。</p>
-<p>**它不介入治疗决策。**不会建议你拒绝、推迟、中断任何肿瘤治疗，也不会建议你停用或减量任何处方药。心梗、中风、大出血这类急症，它只会回一句“立即就医”，不做任何中医分析。</p>
+<p><strong>它不能看病。</strong>不下诊断、不开处方、不给剂量、不评估你的具体病情。写在 Skill 的安全契约里，是硬性禁令，不是免责声明。</p>
+<p><strong>它不介入治疗决策。</strong>不会建议你拒绝、推迟、中断任何肿瘤治疗，也不会建议你停用或减量任何处方药。心梗、中风、大出血这类急症，它只会回一句“立即就医”，不做任何中医分析。</p>
 <p><strong>还有一件必须说清楚的事。</strong></p>
 <p>倪海厦在 2005 年前后，对现代医学、尤其对肿瘤治疗持强烈批评态度。他称化疗使癌症扩散，称抗凝药为“老鼠药”，医案里记录过患者自行停用内分泌治疗药物之后的情况。这类内容在语料里密度很高。</p>
 <p>我没有删。删了就不是他的思想了，剩下的只是一个被修剪过的、更“安全”但也更失真的倪海厦。</p>
 <p>但收录不等于背书。所以 Skill 被强制要求：转述这类内容时<strong>必须标注“这是倪海厦的观点”，不得转化为对用户的行动建议</strong>。可以说“倪海厦认为化疗会……”，不能说“你应该停掉化疗”。一旦话题涉及你正在接受的治疗，它必须先说明：<strong>任何治疗方案的调整，必须与你的主治医师讨论。</strong></p>
 <p>方剂也是同理。附子含乌头碱，有致命毒性；麻黄、半夏、细辛都是有真实作用强度的药。语料里那句“喝到生附子，嘴唇舌头会麻，虽然是一种中毒现象，但是因为病人需要这个药，所以病人觉得很舒服”——口舌麻木是乌头碱中毒的早期体征，这句话不能当作安全性说明来读。Skill 里对此有单独的标注要求。</p>
-<p><strong>说到底，你从这里得到的是一家之言。<strong>很有力量的一家之言，但不是医学共识，更不是医嘱。它的价值在于让你</strong>读懂</strong>中医经典，不在于让你<strong>照着做</strong>。</p>
+<p><strong>说到底，你从这里得到的是一家之言。</strong>很有力量的一家之言，但不是医学共识，更不是医嘱。它的价值在于让你<strong>读懂</strong>中医经典，不在于让你<strong>照着做</strong>。</p>
 <hr />
 <h2 id="heading-10">装上试试</h2>
 <pre><code class="language-bash">git clone https://github.com/Tespera/nihaisha-skill.git ~/.claude/skills/nihaisha
@@ -1246,7 +1246,7 @@ sudo postmap hash:/etc/postfix/generic
       <title>为什么我一感冒就要命，朋友却两三天就好？</title>
       <link>https://are.ink/post/cold-04-immune-library/</link>
       <guid isPermaLink="true">https://are.ink/post/cold-04-immune-library/</guid>
-      <pubDate>Wed, 29 Apr 2026 15:30:00 +0800</pubDate>
+      <pubDate>Wed, 29 Apr 2026 15:30:00 -0700</pubDate>
       <description><![CDATA[<blockquote>
 <p>系列第 4 篇 / 共 4 篇 · 完结篇 · 接<a href="https://are.ink/post/cold-03-evolution-design/">第 3 篇</a></p>
 </blockquote>
@@ -1388,7 +1388,7 @@ sudo postmap hash:/etc/postfix/generic
       <title>一场感冒，让我开始想：人到底是不是被设计的？</title>
       <link>https://are.ink/post/cold-03-evolution-design/</link>
       <guid isPermaLink="true">https://are.ink/post/cold-03-evolution-design/</guid>
-      <pubDate>Wed, 29 Apr 2026 15:00:00 +0800</pubDate>
+      <pubDate>Wed, 29 Apr 2026 15:00:00 -0700</pubDate>
       <description><![CDATA[<blockquote>
 <p>系列第 3 篇 / 共 4 篇 · 接<a href="https://are.ink/post/cold-02-immune-battle/">第 2 篇</a></p>
 </blockquote>
@@ -1510,7 +1510,7 @@ sudo postmap hash:/etc/postfix/generic
       <title>感冒时，身体里到底在打什么仗？</title>
       <link>https://are.ink/post/cold-02-immune-battle/</link>
       <guid isPermaLink="true">https://are.ink/post/cold-02-immune-battle/</guid>
-      <pubDate>Wed, 29 Apr 2026 14:30:00 +0800</pubDate>
+      <pubDate>Wed, 29 Apr 2026 14:30:00 -0700</pubDate>
       <description><![CDATA[<blockquote>
 <p>系列第 2 篇 / 共 4 篇 · 接<a href="https://are.ink/post/cold-01-survival-guide/">第 1 篇</a></p>
 </blockquote>
@@ -1545,7 +1545,7 @@ sudo postmap hash:/etc/postfix/generic
 <h2 id="heading-1">二、炎症因子：免疫军团的“信号弹”</h2>
 <p>聊到“炎症”两个字，很多人脑子里浮现的是“发炎了，该吃消炎药了”。</p>
 <p>但<strong>炎症因子（Inflammatory factors）不是细菌或病毒的产物</strong>，<strong>它是你自己的免疫系统主动释放的化学物质</strong>。常见的有细胞因子、前列腺素、组胺等。</p>
-<p>你可以把它们理解成军队里的**“通讯兵”和“信号弹”**。一旦巡逻的巨噬细胞发现敌人，它会立刻往天上打信号弹，呼叫所有部队前来集结。</p>
+<p>你可以把它们理解成军队里的<strong>“通讯兵”和“信号弹”</strong>。一旦巡逻的巨噬细胞发现敌人，它会立刻往天上打信号弹，呼叫所有部队前来集结。</p>
 <p>炎症因子主要在战场上承担四个任务：</p>
 <p><strong>① 发射信号弹：呼叫援军</strong><br />
 顺着血液跑遍全身，告诉所有的免疫细胞：“咽喉发现病毒，立刻支援！”</p>
@@ -1690,7 +1690,7 @@ sudo postmap hash:/etc/postfix/generic
       <title>感冒求生手册：90% 的感冒不需要消炎药</title>
       <link>https://are.ink/post/cold-01-survival-guide/</link>
       <guid isPermaLink="true">https://are.ink/post/cold-01-survival-guide/</guid>
-      <pubDate>Wed, 29 Apr 2026 14:00:00 +0800</pubDate>
+      <pubDate>Wed, 29 Apr 2026 14:00:00 -0700</pubDate>
       <description><![CDATA[<blockquote>
 <p>系列第 1 篇 / 共 4 篇</p>
 </blockquote>
@@ -1753,7 +1753,7 @@ sudo postmap hash:/etc/postfix/generic
 <p>这条是我个人最推荐的判断维度，因为最不容易骗自己。</p>
 <ul>
 <li><strong>病毒</strong>有“自限性”：第 2–3 天最难受，然后开始走下坡路，<strong>5–7 天</strong>自然恢复。</li>
-<li><strong>细菌</strong>经常拖过 10 天还不好，或者出现非常典型的**“双相加重”**——本来感觉快好了，突然又烧起来、咳嗽更凶、开始吐黄脓痰。这往往意味着病毒把你免疫力打开了缺口，细菌趁虚而入。</li>
+<li><strong>细菌</strong>经常拖过 10 天还不好，或者出现非常典型的<strong>“双相加重”</strong>——本来感觉快好了，突然又烧起来、咳嗽更凶、开始吐黄脓痰。这往往意味着病毒把你免疫力打开了缺口，细菌趁虚而入。</li>
 </ul>
 <p><img src="https://are.ink/post-images/cold-02-disease-curve.webp" alt="感冒病程曲线" /></p>
 <p>把这两条线刻在脑子里：<br />
