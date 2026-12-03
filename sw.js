@@ -1,5 +1,5 @@
 // Gridea Pro PWA Service Worker
-var CACHE_NAME = 'gridea-v1796204177';
+var CACHE_NAME = 'gridea-v1796265041';
 var OFFLINE_URL = '/offline.html';
 
 // 安装：预缓存离线页面

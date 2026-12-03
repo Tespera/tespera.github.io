@@ -26,14 +26,15 @@
   }
   function close(delay) {
     clearTimeout(timer);
-    timer = setTimeout(function () {
-      flyout.style.height = '0px';
-      flyout.classList.remove('is-open');
-      scrim.classList.remove('is-open');
-      flyout.querySelectorAll('.flyout__panel').forEach(function (p) { p.classList.remove('is-active'); });
-      triggers.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
-      current = null;
-    }, delay);
+    if (delay) timer = setTimeout(shut, delay); else shut();
+  }
+  function shut() {
+    flyout.style.height = '0px';
+    flyout.classList.remove('is-open');
+    scrim.classList.remove('is-open');
+    flyout.querySelectorAll('.flyout__panel').forEach(function (p) { p.classList.remove('is-active'); });
+    triggers.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
+    current = null;
   }
 
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -50,6 +51,18 @@
       if (item.dataset.sub && !fine.matches && current !== item.dataset.sub) { e.preventDefault(); open(item.dataset.sub); }
     });
   });
+  // 点了要跳转的链接：菜单立刻收起（不走收起动画），页面同时开始加载，不用等新页面出来菜单才消失
+  function plainClick(e) { return !(e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey); }
+  function leave() {
+    root.classList.add('nav-leaving');
+    close(0); setMenu(false);
+    // 新标签页打开等不离开本页的情况，过一会儿恢复动画
+    setTimeout(function () { root.classList.remove('nav-leaving'); }, 600);
+  }
+  header.addEventListener('click', function (e) { if (plainClick(e) && e.target.closest('.nav-item')) leave(); });
+  flyout.addEventListener('click', function (e) { if (plainClick(e) && e.target.closest('.flyout__link')) leave(); });
+  // 从下一页返回时页面可能来自往返缓存，保证菜单是收起的
+  addEventListener('pageshow', function (e) { if (e.persisted) { root.classList.remove('nav-leaving'); close(0); setMenu(false); } });
   header.addEventListener('mouseleave', function () { if (!flyout.matches(':hover')) close(160); });
   flyout.addEventListener('mouseenter', function () { clearTimeout(timer); });
   flyout.addEventListener('mouseleave', function () { close(160); });
@@ -74,6 +87,8 @@
       sheet.querySelector('.sheet__view--sub[data-for="' + row.dataset.sub + '"]').classList.add('is-active');
     } else if (e.target.closest('.sheet__back')) {
       back();
+    } else if (e.target.closest('a[href]') && plainClick(e)) {
+      leave();
     }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(0); setMenu(false); } });
@@ -193,4 +208,97 @@
   addEventListener('resize', function () { moveTo(active); });
   // 字体加载完宽度可能变化，再校正一次
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveTo(active); });
+})();
+
+/* 下拉刷新：添加到主屏幕后（PWA）浏览器自带的下拉刷新没有了，这里补上。
+   页面在顶部时往下拉，12 根细辐条随下拉距离一根根亮起（系统原生的样子），亮满即到位，松手后转起来并重新加载；
+   不阻止系统的回弹，只读触摸位置。 */
+(function () {
+  var standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (!standalone || !('ontouchstart' in window)) return;
+  var root = document.documentElement, header = document.querySelector('.site-header');
+  var ptr = document.createElement('div'), spokes = '';
+  for (var k = 0; k < 12; k++) spokes += '<line x1="14" y1="4.5" x2="14" y2="9" transform="rotate(' + k * 30 + ' 14 14)" style="--k:' + (12 - k) % 12 + '"/>';
+  ptr.className = 'ptr';
+  ptr.setAttribute('aria-hidden', 'true');
+  ptr.innerHTML = '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">' + spokes + '</svg>';
+  document.body.appendChild(ptr);
+  var lines = ptr.querySelectorAll('line'), MAX = 96, GO = 64;
+  var x0, y0, pull = 0, tracking = false, loading = false;
+
+  function blocked(t) { return root.classList.contains('menu-open') || document.body.style.overflow === 'hidden' || t.closest('.search-overlay, .lightbox, .sheet, input, textarea, [contenteditable]'); }
+  function draw(d) {
+    var n = Math.min(12, Math.floor(d / GO * 12));
+    for (var k = 0; k < 12; k++) lines[k].style.opacity = k < n ? '' : '0';
+    ptr.style.transform = 'translateY(' + (Math.min(d, GO) * .55 - 40) + 'px)';
+    ptr.style.opacity = Math.min(1, d / 24);
+    ptr.classList.toggle('is-ready', d >= GO);
+  }
+  function reset() {
+    ptr.classList.add('is-back');
+    ptr.style.transform = 'translateY(-40px)'; ptr.style.opacity = '0';
+    setTimeout(function () { ptr.classList.remove('is-back', 'is-ready'); }, 300);
+  }
+
+  addEventListener('touchstart', function (e) {
+    if (loading || e.touches.length > 1 || scrollY > 0 || blocked(e.target)) return;
+    if (header) ptr.style.top = header.getBoundingClientRect().bottom + 16 + 'px';
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; pull = 0; tracking = true;
+  }, { passive: true });
+  addEventListener('touchmove', function (e) {
+    if (!tracking) return;
+    var dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0;
+    // 横向滑动（图片组）、往上推、页面已经不在顶部：不算下拉
+    if (pull === 0 && (dy <= 0 || Math.abs(dx) > dy || scrollY > 0)) { tracking = false; return; }
+    pull = Math.min(MAX, Math.max(0, dy) * .5);
+    draw(pull);
+  }, { passive: true });
+  addEventListener('touchend', function () {
+    if (!tracking) return;
+    tracking = false;
+    if (pull >= GO) {
+      loading = true;
+      draw(GO);
+      ptr.classList.add('is-loading');
+      location.reload();
+    } else if (pull > 0) reset();
+  }, { passive: true });
+  addEventListener('touchcancel', function () { if (tracking) { tracking = false; reset(); } }, { passive: true });
+  addEventListener('pageshow', function (e) { if (e.persisted) { loading = false; ptr.classList.remove('is-loading'); reset(); } });
+})();
+
+/* 首页热门 · 聚光灯：每 6 秒换一篇，当前项上方红线走满即换；电脑上悬停某篇就切到它并停住，
+   手机上左右滑封面切换；页面不在屏幕上（切到别的标签页）时不走。 */
+(function () {
+  var box = document.getElementById('spot');
+  if (!box) return;
+  var slides = box.querySelectorAll('.spot__slide'), items = box.querySelectorAll('.spot__item');
+  var count = box.querySelector('.spot__count b'), n = items.length, cur = 0, timer, DUR = 6000;
+  if (n < 2) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  box.style.setProperty('--spot-dur', DUR / 1000 + 's');
+  function hovering() { return box.matches(':hover'); }
+  function tick() { if (hovering() || document.hidden) timer = setTimeout(tick, 800); else show(cur + 1); }
+  function show(i) {
+    cur = (i + n) % n;
+    slides.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); });
+    items.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); s.classList.remove('is-run'); });
+    if (count) count.textContent = String(cur + 1).padStart(2, '0');
+    clearTimeout(timer);
+    if (still) return;
+    void box.offsetWidth;   // 重新触发红线动画
+    if (!hovering()) items[cur].classList.add('is-run');
+    timer = setTimeout(tick, DUR);
+  }
+  var fine = matchMedia('(hover: hover) and (pointer: fine)');
+  items.forEach(function (a, k) { a.addEventListener('mouseenter', function () { if (fine.matches && k !== cur) show(k); else if (fine.matches) a.classList.remove('is-run'); }); });
+  box.addEventListener('mouseleave', function () { if (fine.matches) show(cur); });
+  var sx = null, stage = box.querySelector('.spot__stage');
+  stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  show(0);
 })();

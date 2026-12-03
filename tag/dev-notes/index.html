@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
-<link rel="stylesheet" href="/styles/design.css?v=20261202b">
+<link rel="stylesheet" href="/styles/design.css?v=20261202f">
 
 
 
@@ -264,6 +264,15 @@
     var row = document.querySelectorAll('.sheet__view--root .sheet__row')[best];
     if (row) row.classList.add('sheet__row--active');
   }
+  // 二级菜单里也标出当前页：只认这一页本身（含它的分页），文章页不算“文章”列表
+  document.querySelectorAll('.flyout__link, .sheet__view--sub .sheet__row').forEach(function (a) {
+    var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+    var p = u.pathname;
+    if (u.origin === location.origin && (path === p || path.indexOf(p + 'page/') === 0)) {
+      a.classList.add(a.classList.contains('flyout__link') ? 'flyout__link--active' : 'sheet__row--active');
+      a.setAttribute('aria-current', 'page');
+    }
+  });
 
   // 当前栏目下的红线做成独立元素，页面首帧前就定位好：悬停时滑到别的菜单项（site.js），跳转页面时由跨页过渡从旧位置滑到新位置
   var bar = document.getElementById('sectionBar');
@@ -318,7 +327,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/clawd-crab/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">Claude 里的小螃蟹，现在住在我的博客里</h3>
+      <h3 class="post-card__title clamp-3">Claude 里的小螃蟹，现在住在我的博<span class="nobr">客里</span></h3>
     </a>
     <a href="/post/clawd-crab/" class="post-card__excerpt clamp-2">
       Claude App 小游戏里的像素小螃蟹 Clawd，被我从安装包里的文本像素数据还原了出来，放进了博客。本文介绍它的 22 套动作、设计上的取舍、怎么把它放到你自己的网站上，以及素材的版权边界。
@@ -340,7 +349,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/distilling-myself/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">我蒸馏了自己，并让 AI 用我的决策习惯进行决策</h3>
+      <h3 class="post-card__title clamp-3">我蒸馏了自己，并让 AI 用我的决策习惯进行<span class="nobr">决策</span></h3>
     </a>
     <a href="/post/distilling-myself/" class="post-card__excerpt clamp-2">
       用 AI 写代码，一天要拍板上百次。我把九个月的对话记录蒸馏成 11 条决策内核，让 Claude 按我的决策习惯自己做判断。本文复盘踩过的坑：规则分类会杀死动机、矛盾多半是漏了条件，以及实测效果如何。
@@ -362,7 +371,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/gridea-pro-render-bug-fix/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">Gridea Pro 渲染引擎深度排查：从“样式全丢”到“缓存穿透”的连环 Bug 修复纪实</h3>
+      <h3 class="post-card__title clamp-3">Gridea Pro 渲染引擎深度排查：从“样式全丢”到“缓存穿透”的连环 Bug 修复<span class="nobr">纪实</span></h3>
     </a>
     <a href="/post/gridea-pro-render-bug-fix/" class="post-card__excerpt clamp-2">
       切换主题后所有页面样式全部丢失，CSS 还是上一个主题的。本文记录 Gridea Pro 渲染引擎一次层层剥洋葱的排查：缓存穿透、Goja 引擎 module is not defined、资源路径推测偏移和一个隐蔽的缓存陷阱。
@@ -487,7 +496,7 @@
 <script src="/scripts/search.js?v=20261130"></script>
   
 
-  <script src="/scripts/site.js?v=20261130" defer></script>
+  <script src="/scripts/site.js?v=20261202c" defer></script>
   
   <script src="/scripts/views.js?v=20261202d" data-host="https://stats.are.ink" defer></script>
   

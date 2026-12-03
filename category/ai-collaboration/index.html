@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
-<link rel="stylesheet" href="/styles/design.css?v=20261202b">
+<link rel="stylesheet" href="/styles/design.css?v=20261202f">
 
 
 
@@ -264,6 +264,15 @@
     var row = document.querySelectorAll('.sheet__view--root .sheet__row')[best];
     if (row) row.classList.add('sheet__row--active');
   }
+  // 二级菜单里也标出当前页：只认这一页本身（含它的分页），文章页不算“文章”列表
+  document.querySelectorAll('.flyout__link, .sheet__view--sub .sheet__row').forEach(function (a) {
+    var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+    var p = u.pathname;
+    if (u.origin === location.origin && (path === p || path.indexOf(p + 'page/') === 0)) {
+      a.classList.add(a.classList.contains('flyout__link') ? 'flyout__link--active' : 'sheet__row--active');
+      a.setAttribute('aria-current', 'page');
+    }
+  });
 
   // 当前栏目下的红线做成独立元素，页面首帧前就定位好：悬停时滑到别的菜单项（site.js），跳转页面时由跨页过渡从旧位置滑到新位置
   var bar = document.getElementById('sectionBar');
@@ -327,7 +336,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/distilling-myself/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">我蒸馏了自己，并让 AI 用我的决策习惯进行决策</h3>
+      <h3 class="post-card__title clamp-3">我蒸馏了自己，并让 AI 用我的决策习惯进行<span class="nobr">决策</span></h3>
     </a>
     <a href="/post/distilling-myself/" class="post-card__excerpt clamp-2">
       用 AI 写代码，一天要拍板上百次。我把九个月的对话记录蒸馏成 11 条决策内核，让 Claude 按我的决策习惯自己做判断。本文复盘踩过的坑：规则分类会杀死动机、矛盾多半是漏了条件，以及实测效果如何。
@@ -349,7 +358,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/mail-me-when-done/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">我把 Mac 里沉睡的邮局，改造成了 Claude 的深夜汇报系统</h3>
+      <h3 class="post-card__title clamp-3">我把 Mac 里沉睡的邮局，改造成了 Claude 的深夜汇报<span class="nobr">系统</span></h3>
     </a>
     <a href="/post/mail-me-when-done/" class="post-card__excerpt clamp-2">
       让 Claude Code 跑完深夜长任务后，用 macOS 自带的 Postfix 给你发一封 HTML 邮件汇报。本文讲 Postfix 中继配置、汇报技能的设计，以及如何让 Claude 自己判断何时该发邮件；完整配置已开源为 mail-me-when-done。
@@ -371,7 +380,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/two-hundred-decisions-a-day/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">我一天做了两百个决定，然后开始怀疑自己的脑子</h3>
+      <h3 class="post-card__title clamp-3">我一天做了两百个决定，然后开始怀疑自己的<span class="nobr">脑子</span></h3>
     </a>
     <a href="/post/two-hundred-decisions-a-day/" class="post-card__excerpt clamp-2">
       和 AI 协作一天要拍板两百次，下班累得像跑完半马，前额叶是不是被磨损了？本文从“意志力是块肌肉”这个塌了一半的比喻讲起，重新理解决策疲劳，以及如何给大脑造一副外骨骼，把注意力留给真正重要的决定。
@@ -496,7 +505,7 @@
 <script src="/scripts/search.js?v=20261130"></script>
   
 
-  <script src="/scripts/site.js?v=20261130" defer></script>
+  <script src="/scripts/site.js?v=20261202c" defer></script>
   
   <script src="/scripts/views.js?v=20261202d" data-host="https://stats.are.ink" defer></script>
   

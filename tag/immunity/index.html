@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
-<link rel="stylesheet" href="/styles/design.css?v=20261202b">
+<link rel="stylesheet" href="/styles/design.css?v=20261202f">
 
 
 
@@ -264,6 +264,15 @@
     var row = document.querySelectorAll('.sheet__view--root .sheet__row')[best];
     if (row) row.classList.add('sheet__row--active');
   }
+  // 二级菜单里也标出当前页：只认这一页本身（含它的分页），文章页不算“文章”列表
+  document.querySelectorAll('.flyout__link, .sheet__view--sub .sheet__row').forEach(function (a) {
+    var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+    var p = u.pathname;
+    if (u.origin === location.origin && (path === p || path.indexOf(p + 'page/') === 0)) {
+      a.classList.add(a.classList.contains('flyout__link') ? 'flyout__link--active' : 'sheet__row--active');
+      a.setAttribute('aria-current', 'page');
+    }
+  });
 
   // 当前栏目下的红线做成独立元素，页面首帧前就定位好：悬停时滑到别的菜单项（site.js），跳转页面时由跨页过渡从旧位置滑到新位置
   var bar = document.getElementById('sectionBar');
@@ -318,7 +327,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/cold-04-immune-library/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">为什么我一感冒就要命，朋友却两三天就好？</h3>
+      <h3 class="post-card__title clamp-3">为什么我一感冒就要命，朋友却两三天就<span class="nobr">好？</span></h3>
     </a>
     <a href="/post/cold-04-immune-library/" class="post-card__excerpt clamp-2">
       为什么有人常感冒却两三天就好，有人很少感冒、一病就半条命？本文区分“免疫力强”与“免疫库丰富”，对比饱和式轰炸和精准狙击两种免疫反应，解释恢复快与症状轻为何是两回事。感冒科普系列完结篇。
@@ -340,7 +349,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/cold-02-immune-battle/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">感冒时，身体里到底在打什么仗？</h3>
+      <h3 class="post-card__title clamp-3">感冒时，身体里到底在打什么<span class="nobr">仗？</span></h3>
     </a>
     <a href="/post/cold-02-immune-battle/" class="post-card__excerpt clamp-2">
       为什么发烧还觉得冷？为什么 37.8°C 低烧就浑身痛？为什么一边鼻子流涕、一边干裂？本文用免疫系统的炎症因子、大脑的体温调定点等机制，拆解感冒时身体里那场仗。感冒科普系列第 2 篇。
@@ -465,7 +474,7 @@
 <script src="/scripts/search.js?v=20261130"></script>
   
 
-  <script src="/scripts/site.js?v=20261130" defer></script>
+  <script src="/scripts/site.js?v=20261202c" defer></script>
   
   <script src="/scripts/views.js?v=20261202d" data-host="https://stats.are.ink" defer></script>
   

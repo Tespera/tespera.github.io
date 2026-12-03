@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
-<link rel="stylesheet" href="/styles/design.css?v=20261202b">
+<link rel="stylesheet" href="/styles/design.css?v=20261202f">
 
 
 
@@ -264,6 +264,15 @@
     var row = document.querySelectorAll('.sheet__view--root .sheet__row')[best];
     if (row) row.classList.add('sheet__row--active');
   }
+  // 二级菜单里也标出当前页：只认这一页本身（含它的分页），文章页不算“文章”列表
+  document.querySelectorAll('.flyout__link, .sheet__view--sub .sheet__row').forEach(function (a) {
+    var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+    var p = u.pathname;
+    if (u.origin === location.origin && (path === p || path.indexOf(p + 'page/') === 0)) {
+      a.classList.add(a.classList.contains('flyout__link') ? 'flyout__link--active' : 'sheet__row--active');
+      a.setAttribute('aria-current', 'page');
+    }
+  });
 
   // 当前栏目下的红线做成独立元素，页面首帧前就定位好：悬停时滑到别的菜单项（site.js），跳转页面时由跨页过渡从旧位置滑到新位置
   var bar = document.getElementById('sectionBar');
@@ -318,7 +327,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/gridea-pro-backend-architecture-deep-dive/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">Gridea Pro 后端架构深度解析：一个桌面端静态博客系统的工程哲学</h3>
+      <h3 class="post-card__title clamp-3">Gridea Pro 后端架构深度解析：一个桌面端静态博客系统的工程<span class="nobr">哲学</span></h3>
     </a>
     <a href="/post/gridea-pro-backend-architecture-deep-dive/" class="post-card__excerpt clamp-2">
       深度解析 Gridea Pro 的 Go 后端架构：Facade、Service/Engine、Repository、Domain 四层单向依赖，用泛型消灭重复的 JSON 持久化代码，用工厂与策略模式实现多模板引擎渲染、评论与部署插件。
@@ -340,7 +349,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/gridea-pro-vs-hexo-vs-hugo/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">Hexo、Hugo 还是 Gridea Pro？2026 年静态博客工具怎么选</h3>
+      <h3 class="post-card__title clamp-3">Hexo、Hugo 还是 Gridea Pro？2026 年静态博客工具怎<span class="nobr">么选</span></h3>
     </a>
     <a href="/post/gridea-pro-vs-hexo-vs-hugo/" class="post-card__excerpt clamp-2">
       会用命令行、想要最多主题和中文教程，选 Hexo；站点大、在意构建速度和内置功能，选 Hugo；不想装环境、只想写完就发布，选 Gridea Pro。按上手门槛、发布方式、SEO 和 AI 支持逐项对比，数据截至 2026 年 11 月。
@@ -362,7 +371,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/gridea-pro-6-nanoid/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">Gridea Pro 架构演进：为什么我们选择 6位 NanoID？</h3>
+      <h3 class="post-card__title clamp-3">Gridea Pro 架构演进：为什么我们选择 6位 NanoI<span class="nobr">D？</span></h3>
     </a>
     <a href="/post/gridea-pro-6-nanoid/" class="post-card__excerpt clamp-2">
       Gridea Pro 为什么把分类、标签、文章等全部实体的 ID 统一为 6 位 NanoID？本文对比自增 ID、UUID、ShortID 与 NanoID，算清 62 字符 6 位的碰撞概率，并复盘从旧数据迁移到新 ID 的完整改造过程。
@@ -384,7 +393,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/gridea-pro-jinja2-theme-dev-guide/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">Gridea Pro Jinja2 主题开发完全指南：从踩坑到精通</h3>
+      <h3 class="post-card__title clamp-3">Gridea Pro Jinja2 主题开发完全指南：从踩坑到<span class="nobr">精通</span></h3>
     </a>
     <a href="/post/gridea-pro-jinja2-theme-dev-guide/" class="post-card__excerpt clamp-2">
       Gridea Pro Jinja2 主题开发完全指南：主题目录结构、config.json、模板可用的全部数据变量，以及 Pongo2 与 Python Jinja2 的语法差异和兼容性陷阱，帮你从零写出一个零报错的博客主题。
@@ -406,7 +415,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/wails-boot/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">Wails 应用实战：重构 Boot 启动逻辑与原生菜单国际化最佳实践</h3>
+      <h3 class="post-card__title clamp-3">Wails 应用实战：重构 Boot 启动逻辑与原生菜单国际化最佳<span class="nobr">实践</span></h3>
     </a>
     <a href="/post/wails-boot/" class="post-card__excerpt clamp-2">
       Gridea Pro 如何重构 Wails 桌面应用的 Boot 启动逻辑，以及原生菜单国际化的三次迭代：从后端硬编码、前后端共享 JSON，到运行时重构菜单，最后攻克 Wails 默认 Window 菜单无法汉化的问题。
@@ -428,7 +437,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/building-mcp-service-for-gridea-pro/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">从零构建 MCP 服务：让 AI 直接操作你的博客</h3>
+      <h3 class="post-card__title clamp-3">从零构建 MCP 服务：让 AI 直接操作你的<span class="nobr">博客</span></h3>
     </a>
     <a href="/post/building-mcp-service-for-gridea-pro/" class="post-card__excerpt clamp-2">
       完整记录为 Gridea Pro 桌面博客客户端实现 MCP（Model Context Protocol）服务的过程：独立二进制还是子命令的架构取舍、复用 Service 层、危险操作二次确认，以及 mcp-go SDK 升级时踩到的三个版本陷阱。
@@ -553,7 +562,7 @@
 <script src="/scripts/search.js?v=20261130"></script>
   
 
-  <script src="/scripts/site.js?v=20261130" defer></script>
+  <script src="/scripts/site.js?v=20261202c" defer></script>
   
   <script src="/scripts/views.js?v=20261202d" data-host="https://stats.are.ink" defer></script>
   

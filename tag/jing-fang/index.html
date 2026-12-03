@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
-<link rel="stylesheet" href="/styles/design.css?v=20261202b">
+<link rel="stylesheet" href="/styles/design.css?v=20261202f">
 
 
 
@@ -264,6 +264,15 @@
     var row = document.querySelectorAll('.sheet__view--root .sheet__row')[best];
     if (row) row.classList.add('sheet__row--active');
   }
+  // 二级菜单里也标出当前页：只认这一页本身（含它的分页），文章页不算“文章”列表
+  document.querySelectorAll('.flyout__link, .sheet__view--sub .sheet__row').forEach(function (a) {
+    var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+    var p = u.pathname;
+    if (u.origin === location.origin && (path === p || path.indexOf(p + 'page/') === 0)) {
+      a.classList.add(a.classList.contains('flyout__link') ? 'flyout__link--active' : 'sheet__row--active');
+      a.setAttribute('aria-current', 'page');
+    }
+  });
 
   // 当前栏目下的红线做成独立元素，页面首帧前就定位好：悬停时滑到别的菜单项（site.js），跳转页面时由跨页过渡从旧位置滑到新位置
   var bar = document.getElementById('sectionBar');
@@ -318,7 +327,7 @@
     <article class="post-card post-card--list">
   <div class="post-card__body">
     <a href="/post/nihaisha-tcm-agent-skill/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">把倪海厦的中医讲义，做成了一个能对话的 Skill</h3>
+      <h3 class="post-card__title clamp-3">把倪海厦的中医讲义，做成了一个能对话的 Ski<span class="nobr">ll</span></h3>
     </a>
     <a href="/post/nihaisha-tcm-agent-skill/" class="post-card__excerpt clamp-2">
       把倪海厦的中医讲义整理成一个能对话的 AI Skill：从六经辨证、有汗无汗的分水岭讲起，介绍 86 万字节语料如何分层、建三级索引、逐条校对，以及它的使用边界。适用于 Claude Code、Codex、Cursor 等。
@@ -443,7 +452,7 @@
 <script src="/scripts/search.js?v=20261130"></script>
   
 
-  <script src="/scripts/site.js?v=20261130" defer></script>
+  <script src="/scripts/site.js?v=20261202c" defer></script>
   
   <script src="/scripts/views.js?v=20261202d" data-host="https://stats.are.ink" defer></script>
   
