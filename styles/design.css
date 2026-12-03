@@ -84,7 +84,8 @@
 
 /* 手机字号：2026-12-02 先整体 +2px，用户觉得偏大，同日按用户指定调整（括号里是最初的值）
    最小字、信息行 11（11）· 摘要按钮 12（12）· 列表标题与默认字 14（13）· 站名小标题 14（14）
-   正文 15（14）· 正文二级标题 16（16）· 页面大标题 18（18）· 首页大图标题 17（17） */
+   正文 15（14）· 页面大标题 18（18）· 首页大图标题 17（17）
+   文章内标题：二级 17、三级 16（见 10. 文章页），保证 大标题 18 > 二级 17 > 三级 16 > 正文 15 */
 @media (max-width: 640px) {
   :root {
     --fs-micro: 11px;
@@ -93,7 +94,7 @@
     --fs-item: 14px;
     --fs-h3: 14px;
     --fs-body: 15px;
-    --fs-h2: 16px;
+    --fs-h2: 17px;
     --fs-title: 18px;
     --fs-display: 17px;
     --lh-read: 1.8;
@@ -405,8 +406,8 @@ html.nav-leaving :is(.sheet, .sheet__view, .sheet__view > *, .flyout, .flyout__l
 .article-content h2 { margin: var(--s-8) 0 var(--s-4); font-size: var(--fs-h2); font-weight: 600; line-height: var(--lh-title); letter-spacing: .01em; }
 .article-content h3 { margin: var(--s-7) 0 var(--s-3); font-size: calc(var(--fs-body) + 2px); font-weight: 600; line-height: var(--lh-title); }
 .article-content h4 { margin: var(--s-6) 0 var(--s-2); font-size: var(--fs-body); font-weight: 600; line-height: var(--lh-title); }
-/* 手机上正文 15、二级标题 16，三级标题若沿用“正文 +2”会比二级还大，改为与正文同号、靠粗细区分 */
-@media (max-width: 640px) { .article-content h3 { font-size: var(--fs-body); } }
+/* 手机上二级 17、正文 15，三级若沿用“正文 +2”会和二级一样大，定为 16 */
+@media (max-width: 640px) { .article-content h3 { font-size: 16px; } }
 .article-content > :first-child { margin-top: 0; }
 .article-content strong { font-weight: 600; color: var(--text-1); }
 .article-content ul, .article-content ol { margin: 0 0 1.25em; padding-left: 1.4em; }
@@ -879,8 +880,7 @@ a.poster:hover .shelf-cover { transform: translateY(-5px); box-shadow: 0 0 0 1px
   .search-overlay, .theme-light .search-overlay { padding: 72px 12px 12px; }
   .search-modal { width: 100%; max-width: none; max-height: calc(100dvh - 84px); border-radius: var(--r-lg); }
   .search-header { height: 52px; padding: 0 6px 0 16px; }
-  /* 输入的字和结果标题一样大（14）。iPhone 上输入框字号小于 16 会在聚焦时自动放大整页，所以按 16 排、整体缩到 0.875 显示 */
-  .search-input { font-size: 16px; transform: scale(.875); transform-origin: left center; }
+  .search-input { font-size: var(--fs-item); }   /* 和结果标题一样大；iPhone 聚焦放大的处理见文件末尾 */
   .search-kbd, .search-foot, .search-arrow { display: none; }
   .search-close { display: grid; place-items: center; width: 40px; height: 40px; color: var(--text-3); }
   .search-close svg { width: 18px; height: 18px; }
@@ -928,3 +928,47 @@ a.poster:hover .shelf-cover { transform: translateY(-5px); box-shadow: 0 0 0 1px
 .ptr.is-loading line { opacity: calc(1 - var(--k) * .07) !important; }
 .ptr.is-back { transition: transform .3s var(--ease-out), opacity .2s var(--ease); }
 @keyframes ptr-spin { to { transform: rotate(360deg); } }
+
+/* ── iPhone / iPad：输入框不触发自动放大 ──
+   iOS 上输入框的字号小于 16px，聚焦时会把整页放大。字号按 16 计算，再用 font-size-adjust 按汉字宽度把字形缩回设计字号，
+   看起来不变；行高写成像素，避免按 16 算变高。只作用于 iOS（-webkit-touch-callout 只有 iOS 支持） */
+@supports (-webkit-touch-callout: none) {
+  html #waline .wl-header input { font-size: 16px; font-size-adjust: ic-width .875; }                       /* 显示 14 */
+  html #waline .wl-editor { font-size: 16px; font-size-adjust: ic-width .9375; line-height: 26.25px; }     /* 显示 15 */
+  @media (max-width: 640px) {
+    .search-input { font-size: 16px; font-size-adjust: ic-width .875; }                                      /* 显示 14 */
+    html #waline .wl-header input { font-size-adjust: ic-width .75; }                                        /* 显示 12 */
+    html #waline .wl-editor { font-size-adjust: ic-width .875; line-height: 24.5px; }                        /* 显示 14 */
+  }
+}
+
+/* ── 首页热门：电脑、iPad 四格，手机聚光灯（模板两套都输出，按宽度只显示一套） ── */
+.hot-grid { margin-top: var(--s-5); }
+@media (min-width: 641px) { .section-popular .spot { display: none; } }
+@media (max-width: 640px) { .hot-grid { display: none; } }
+/* iPad（含竖屏 820）放不下一行四格：两行，每行两篇 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hot-grid .post-card--compact:nth-child(n) { padding-left: 20px; padding-right: 20px; }
+  .hot-grid .post-card--compact:nth-child(2n+1) { padding-left: 0; }
+  .hot-grid .post-card--compact:nth-child(2n) { padding-right: 0; }
+}
+
+/* ── 首页头图入场（hero-js / hero-wait / is-ready 由 index.html 头图处的脚本设置） ──
+   文字随页面出现、依次上浮；头图下载并解码完再淡入落定；
+   头图出来之前，下方的封面、缩略图和侧栏作者卡片先不露，之后淡入（最多等 2.5 秒） */
+.hero-js .hero-image:not(.is-ready) { opacity: 0; }
+.hero-image.is-ready { animation: hero-reveal 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes hero-reveal { from { opacity: 0; transform: scale(1.06); } 40% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
+.hero-js .hero-content > * { animation: hero-rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-js .hero-title { animation-delay: .05s; }
+.hero-js .hero-subtitle { animation-delay: .15s; }
+.hero-js .hero-cta { animation-delay: .25s; }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(10px); } }
+.hero-js .spot__slide img, .hero-js .sidebar__about { transition: opacity .6s cubic-bezier(.2, .7, .2, 1) .25s; }
+.hero-js .post-card__thumb { transition: opacity .6s cubic-bezier(.2, .7, .2, 1) .25s, transform .7s var(--ease-out); }
+.hero-js .post-card__thumb-square { transition: opacity .6s cubic-bezier(.2, .7, .2, 1) .25s, transform .4s ease; }
+.hero-wait .spot__slide img, .hero-wait .post-card__thumb, .hero-wait .post-card__thumb-square, .hero-wait .sidebar__about { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-image.is-ready, .hero-js .hero-content > * { animation: none; }
+}

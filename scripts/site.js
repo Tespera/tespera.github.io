@@ -267,8 +267,8 @@
   addEventListener('pageshow', function (e) { if (e.persisted) { loading = false; ptr.classList.remove('is-loading'); reset(); } });
 })();
 
-/* 首页热门 · 聚光灯：每 6 秒换一篇，当前项上方红线走满即换；电脑上悬停某篇就切到它并停住，
-   手机上左右滑封面切换；页面不在屏幕上（切到别的标签页）时不走。 */
+/* 首页热门 · 聚光灯（手机显示；电脑、iPad 用四格）：每 6 秒换一篇，当前项上方红线走满即换；
+   有鼠标时悬停某篇就切到它并停住，手机上左右滑封面切换；页面不在屏幕上（切到别的标签页）时不走。 */
 (function () {
   var box = document.getElementById('spot');
   if (!box) return;
@@ -277,7 +277,9 @@
   if (n < 2) return;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   box.style.setProperty('--spot-dur', DUR / 1000 + 's');
-  function hovering() { return box.matches(':hover'); }
+  // 只认真鼠标的悬停：手机上手指点过、滑过后，浏览器会让元素一直处于 :hover，按它判断会让轮播一直停住
+  var fine = matchMedia('(hover: hover) and (pointer: fine)');
+  function hovering() { return fine.matches && box.matches(':hover'); }
   function tick() { if (hovering() || document.hidden) timer = setTimeout(tick, 800); else show(cur + 1); }
   function show(i) {
     cur = (i + n) % n;
@@ -290,7 +292,6 @@
     if (!hovering()) items[cur].classList.add('is-run');
     timer = setTimeout(tick, DUR);
   }
-  var fine = matchMedia('(hover: hover) and (pointer: fine)');
   items.forEach(function (a, k) { a.addEventListener('mouseenter', function () { if (fine.matches && k !== cur) show(k); else if (fine.matches) a.classList.remove('is-run'); }); });
   box.addEventListener('mouseleave', function () { if (fine.matches) show(cur); });
   var sx = null, stage = box.querySelector('.spot__stage');

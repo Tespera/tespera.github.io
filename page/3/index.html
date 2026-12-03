@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
-<link rel="stylesheet" href="/styles/design.css?v=20261202g">
+<link rel="stylesheet" href="/styles/design.css?v=20261203a">
 
 
 
@@ -318,7 +318,17 @@
 
 
 <section class="hero-section">
-  <img class="hero-image" src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/home-hero.webp" alt="夕阳映照下的雪山主峰，岩壁被染成橙红色" fetchpriority="high" />
+  
+  <script>(function () {
+    var r = document.documentElement;
+    r.classList.add('hero-js', 'hero-wait');
+    window.__heroReady = function (img) {
+      var go = function () { if (img) img.classList.add('is-ready'); r.classList.remove('hero-wait'); };
+      if (img && img.decode) img.decode().then(go, go); else go();
+    };
+    setTimeout(function () { r.classList.remove('hero-wait'); }, 2500);
+  })();</script>
+  <img class="hero-image" src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/home-hero.webp" alt="夕阳映照下的雪山主峰，岩壁被染成橙红色" fetchpriority="high" onload="__heroReady(this)" onerror="__heroReady()" />
   <div class="hero-overlay"></div>
   <div class="hero-content">
     
@@ -350,7 +360,7 @@
       <div class="spot__stage">
         
         <a class="spot__slide is-on" href="/post/procedura-justice-and-substantive-justice/" tabindex="-1" aria-hidden="true">
-          <img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/procedura-justice-and-substantive-justice-cover.webp" alt="" />
+          <img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/procedura-justice-and-substantive-justice-cover.webp" alt="" loading="lazy" />
         </a>
         
         <a class="spot__slide" href="/post/gridea-pro-backend-architecture-deep-dive/" tabindex="-1" aria-hidden="true">
@@ -414,6 +424,53 @@
         </li>
         
       </ol>
+    </div>
+    <div class="compact-grid hot-grid">
+      <article class="post-card post-card--compact">
+  <a href="/post/procedura-justice-and-substantive-justice/" class="post-card__inner">
+    <div class="post-card__body">
+      <h3 class="post-card__title clamp-2">程序正义与实体正义：在规则与良知之间寻找文明的<span class="nobr">支点</span></h3>
+      <div class="post-card__meta meta-text"><time datetime="2026-03-10T10:38:00+08:00">2026-03-10</time><span class="post-card__views" data-views="/post/procedura-justice-and-substantive-justice/" data-views-unit=" 阅读" hidden><span data-views-num></span></span></div>
+    </div>
+    
+    <img class="post-card__thumb-square" src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/procedura-justice-and-substantive-justice-cover.webp" alt="程序正义与实体正义：在规则与良知之间寻找文明的支点" loading="lazy" />
+    
+  </a>
+</article>
+<article class="post-card post-card--compact">
+  <a href="/post/gridea-pro-backend-architecture-deep-dive/" class="post-card__inner">
+    <div class="post-card__body">
+      <h3 class="post-card__title clamp-2">Gridea Pro 后端架构深度解析：一个桌面端静态博客系统的工程<span class="nobr">哲学</span></h3>
+      <div class="post-card__meta meta-text"><time datetime="2026-03-07T17:16:29+08:00">2026-03-07</time><span class="post-card__views" data-views="/post/gridea-pro-backend-architecture-deep-dive/" data-views-unit=" 阅读" hidden><span data-views-num></span></span></div>
+    </div>
+    
+    <img class="post-card__thumb-square" src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/gridea-pro-backend-architecture-deep-dive-cover.webp" alt="Gridea Pro 后端架构深度解析：一个桌面端静态博客系统的工程哲学" loading="lazy" />
+    
+  </a>
+</article>
+<article class="post-card post-card--compact">
+  <a href="/post/gridea-pro-vs-hexo-vs-hugo/" class="post-card__inner">
+    <div class="post-card__body">
+      <h3 class="post-card__title clamp-2">Hexo、Hugo 还是 Gridea Pro？2026 年静态博客工具怎<span class="nobr">么选</span></h3>
+      <div class="post-card__meta meta-text"><time datetime="2026-03-04T18:48:32+08:00">2026-03-04</time><span class="post-card__views" data-views="/post/gridea-pro-vs-hexo-vs-hugo/" data-views-unit=" 阅读" hidden><span data-views-num></span></span></div>
+    </div>
+    
+    <img class="post-card__thumb-square" src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/gridea-pro-vs-hexo-vs-hugo-cover.webp" alt="Hexo、Hugo 还是 Gridea Pro？2026 年静态博客工具怎么选" loading="lazy" />
+    
+  </a>
+</article>
+<article class="post-card post-card--compact">
+  <a href="/post/gridea-pro-6-nanoid/" class="post-card__inner">
+    <div class="post-card__body">
+      <h3 class="post-card__title clamp-2">Gridea Pro 架构演进：为什么我们选择 6位 NanoI<span class="nobr">D？</span></h3>
+      <div class="post-card__meta meta-text"><time datetime="2026-03-03T11:29:53+08:00">2026-03-03</time><span class="post-card__views" data-views="/post/gridea-pro-6-nanoid/" data-views-unit=" 阅读" hidden><span data-views-num></span></span></div>
+    </div>
+    
+    <img class="post-card__thumb-square" src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/gridea-pro-6-nanoid-cover.webp" alt="Gridea Pro 架构演进：为什么我们选择 6位 NanoID？" loading="lazy" />
+    
+  </a>
+</article>
+
     </div>
   </section>
   
@@ -883,7 +940,7 @@
 <script src="/scripts/search.js?v=20261130"></script>
   
 
-  <script src="/scripts/site.js?v=20261202c" defer></script>
+  <script src="/scripts/site.js?v=20261203a" defer></script>
   
   <script src="/scripts/views.js?v=20261202d" data-host="https://stats.are.ink" defer></script>
   
