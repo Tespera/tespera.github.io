@@ -82,18 +82,20 @@
   --content-width: calc(var(--read) + var(--gutter) * 2);
 }
 
-/* 手机字号：2026-12-02 整体加大 2px（原 11/11/12/13/14/14/16/18/17） */
+/* 手机字号：2026-12-02 先整体 +2px，用户觉得偏大，同日按用户指定调整（括号里是最初的值）
+   最小字、信息行 11（11）· 摘要按钮 12（12）· 列表标题与默认字 14（13）· 站名小标题 14（14）
+   正文 15（14）· 正文二级标题 16（16）· 页面大标题 18（18）· 首页大图标题 17（17） */
 @media (max-width: 640px) {
   :root {
-    --fs-micro: 13px;
-    --fs-meta: 13px;
-    --fs-ui: 14px;
-    --fs-item: 15px;
-    --fs-h3: 16px;
-    --fs-body: 16px;
-    --fs-h2: 18px;
-    --fs-title: 20px;
-    --fs-display: 19px;
+    --fs-micro: 11px;
+    --fs-meta: 11px;
+    --fs-ui: 12px;
+    --fs-item: 14px;
+    --fs-h3: 14px;
+    --fs-body: 15px;
+    --fs-h2: 16px;
+    --fs-title: 18px;
+    --fs-display: 17px;
     --lh-read: 1.8;
     --gutter: 20px;
   }
@@ -195,7 +197,7 @@ html.nav-leaving :is(.sheet, .sheet__view, .sheet__view > *, .flyout, .flyout__l
   .sheet__view--sub { transform: translateX(48px); opacity: 0; visibility: hidden; }
   .sheet__view--sub.is-active { transform: none; opacity: 1; visibility: visible; transition: transform .44s var(--ease-out), opacity .3s var(--ease) .06s, visibility 0s; }
   .sheet.has-sub .sheet__view--root { transform: translateX(-48px); opacity: 0; visibility: hidden; }
-  .sheet__row { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0; font-size: 18px; font-weight: 600; letter-spacing: .02em; color: var(--text-1); text-align: left; }
+  .sheet__row { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0; font-size: 16px; font-weight: 600; letter-spacing: .02em; color: var(--text-1); text-align: left; }
   .sheet__row--active span { padding-bottom: 4px; background: linear-gradient(var(--accent), var(--accent)) left bottom / 100% 2px no-repeat; }
   .sheet__row svg { width: 16px; height: 16px; color: var(--text-4); }
   .sheet__label { margin: 4px 0 8px; font-size: var(--fs-meta); color: var(--text-4); }
@@ -403,6 +405,8 @@ html.nav-leaving :is(.sheet, .sheet__view, .sheet__view > *, .flyout, .flyout__l
 .article-content h2 { margin: var(--s-8) 0 var(--s-4); font-size: var(--fs-h2); font-weight: 600; line-height: var(--lh-title); letter-spacing: .01em; }
 .article-content h3 { margin: var(--s-7) 0 var(--s-3); font-size: calc(var(--fs-body) + 2px); font-weight: 600; line-height: var(--lh-title); }
 .article-content h4 { margin: var(--s-6) 0 var(--s-2); font-size: var(--fs-body); font-weight: 600; line-height: var(--lh-title); }
+/* 手机上正文 15、二级标题 16，三级标题若沿用“正文 +2”会比二级还大，改为与正文同号、靠粗细区分 */
+@media (max-width: 640px) { .article-content h3 { font-size: var(--fs-body); } }
 .article-content > :first-child { margin-top: 0; }
 .article-content strong { font-weight: 600; color: var(--text-1); }
 .article-content ul, .article-content ol { margin: 0 0 1.25em; padding-left: 1.4em; }
@@ -449,7 +453,7 @@ html.nav-leaving :is(.sheet, .sheet__view, .sheet__view > *, .flyout, .flyout__l
 .codeblock .ln::before { content: counter(ln); position: sticky; left: 0; display: inline-block; width: 46px; margin-right: 14px; padding-right: 10px; border-right: 1px solid var(--line); background: var(--cb-bg); text-align: right; color: var(--cb-dim); opacity: .7; user-select: none; }
 .tok-k { color: var(--accent); } .tok-s { color: #d8b48f; } .tok-c { color: #83838b; } .tok-n { color: #93b4cc; } .tok-t { color: #b9b9c6; font-weight: 600; }
 .theme-light .tok-s { color: #8a5320; } .theme-light .tok-c { color: #6e6e73; } .theme-light .tok-n { color: #2c5c80; } .theme-light .tok-t { color: #3a3a46; }
-@media (max-width: 640px) { .article-content .codeblock pre { font-size: 13px; } .codeblock__bar { height: 32px; } .codeblock .ln::before { width: 30px; margin-right: 10px; padding-right: 7px; } }
+@media (max-width: 640px) { .article-content .codeblock pre { font-size: 12px; } .codeblock__bar { height: 32px; } .codeblock .ln::before { width: 30px; margin-right: 10px; padding-right: 7px; } }
 
 /* TL;DR：杂志导语，不加框 */
 .article-content .tldr, .tldr { margin: 0 0 var(--s-7); padding: 0 0 var(--s-5); border-bottom: 1px solid var(--line); }
@@ -875,7 +879,8 @@ a.poster:hover .shelf-cover { transform: translateY(-5px); box-shadow: 0 0 0 1px
   .search-overlay, .theme-light .search-overlay { padding: 72px 12px 12px; }
   .search-modal { width: 100%; max-width: none; max-height: calc(100dvh - 84px); border-radius: var(--r-lg); }
   .search-header { height: 52px; padding: 0 6px 0 16px; }
-  .search-input { font-size: 18px; }   /* 手机上小于 16 会触发系统自动放大 */
+  /* 输入的字和结果标题一样大（14）。iPhone 上输入框字号小于 16 会在聚焦时自动放大整页，所以按 16 排、整体缩到 0.875 显示 */
+  .search-input { font-size: 16px; transform: scale(.875); transform-origin: left center; }
   .search-kbd, .search-foot, .search-arrow { display: none; }
   .search-close { display: grid; place-items: center; width: 40px; height: 40px; color: var(--text-3); }
   .search-close svg { width: 18px; height: 18px; }
