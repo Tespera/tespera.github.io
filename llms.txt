@@ -6,7 +6,7 @@
 
 Shu'er (述尔, are.ink) is the personal blog of Eliauk, a software product manager transitioning to FDE (Forward Deployed Engineer) who builds almost everything with AI, and the creator of Gridea Pro, an open-source desktop static blog client and Markdown blog editor (Go + Wails + Vue 3, GPL-3.0). The blog covers AI collaboration, product thinking, and the design of Gridea Pro.
 
-- 作者介绍：[关于 Eliauk](https://are.ink/post/about/)（作者是谁、做过的开源项目、联系方式）
+- 作者介绍：[关于 Eliauk](https://are.ink/about/)（作者是谁、做过的开源项目、联系方式）
 - Gridea Pro 官网：https://gridea.pro（产品介绍、使用文档、下载、主题与更新日志）
 - Gridea Pro 源码：https://github.com/Gridea-Pro/gridea-pro（Go + Wails + Vue 3，GPL-3.0）
 - 作者 GitHub：https://github.com/Tespera

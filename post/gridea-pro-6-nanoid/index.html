@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
-<link rel="stylesheet" href="/styles/design.css?v=20261203a">
+<link rel="stylesheet" href="/styles/design.css?v=20261204c">
 
 
 
@@ -52,7 +52,7 @@
 <meta name="twitter:title" content="Gridea Pro 架构演进：为什么我们选择 6位 NanoID？">
 <meta name="twitter:description" content="Gridea Pro 为什么把分类、标签、文章等全部实体的 ID 统一为 6 位 NanoID？本文对比自增 ID、UUID、ShortID 与 NanoID，算清 62 字符 6 位的碰撞概率，并复盘从旧数据迁移到新 ID 的完整改造过程。">
 <meta name="twitter:image" content="https://are.ink/post-images/gridea-pro-6-nanoid-cover.webp">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://are.ink/#author","name":"Eliauk","alternateName":["Tespera"],"url":"https://are.ink/post/about/","jobTitle":"软件产品经理","description":"软件产品经理，正在转型 FDE，人在深圳。博客「述尔」的作者，不手写代码，用 AI 开发了开源静态博客客户端 Gridea Pro 和 decision-kernel。","sameAs":["https://github.com/Tespera","https://weibo.com/u/5364722640"],"knowsAbout":["产品设计","AI 协作","Vibe Coding","静态博客","Gridea Pro"],"homeLocation":{"@type":"City","name":"深圳"},"email":"mailto:are.ink@icloud.com"},{"@type":"SoftwareApplication","@id":"https://gridea.pro/#software","name":"Gridea Pro","url":"https://gridea.pro","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","description":"一个简洁的桌面端静态博客写作客户端。内置编辑器、多主题支持、一键部署——让你专注于内容本身。","author":{"@id":"https://are.ink/#author"},"sameAs":["https://github.com/Gridea-Pro/gridea-pro"],"license":"https://www.gnu.org/licenses/gpl-3.0.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://are.ink/#author","name":"Eliauk","alternateName":["Tespera"],"url":"https://are.ink/about/","jobTitle":"软件产品经理","description":"软件产品经理，正在转型 FDE，人在深圳。博客「述尔」的作者，不手写代码，用 AI 开发了开源静态博客客户端 Gridea Pro 和 decision-kernel。","sameAs":["https://github.com/Tespera","https://weibo.com/u/5364722640"],"knowsAbout":["产品设计","AI 协作","Vibe Coding","静态博客","Gridea Pro"],"homeLocation":{"@type":"City","name":"深圳"},"email":"mailto:are.ink@icloud.com"},{"@type":"SoftwareApplication","@id":"https://gridea.pro/#software","name":"Gridea Pro","url":"https://gridea.pro","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","description":"一个简洁的桌面端静态博客写作客户端。内置编辑器、多主题支持、一键部署——让你专注于内容本身。","author":{"@id":"https://are.ink/#author"},"sameAs":["https://github.com/Gridea-Pro/gridea-pro"],"license":"https://www.gnu.org/licenses/gpl-3.0.html"}]}</script>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -126,7 +126,7 @@
         
         <a class="nav-item" href="/links/">友链</a>
         
-        <a class="nav-item" href="/post/about/" data-sub="5" aria-haspopup="true" aria-expanded="false">关于</a>
+        <a class="nav-item" href="/about/" data-sub="5" aria-haspopup="true" aria-expanded="false">关于</a>
         
       </nav>
 
@@ -217,21 +217,56 @@
       <p class="flyout__label" style="--i:0">关于</p>
       <div class="flyout__grid">
         
-        <a class="flyout__link" style="--i:1" href="/post/about/">
+        <a class="flyout__link" style="--i:1" href="/about/">
           <span class="flyout__name">关于我</span>
           
           <span class="flyout__desc">我是谁，在做什么</span>
           <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
         </a>
         
-        <a class="flyout__link" style="--i:2" href="https://gridea.pro/" target="_blank" rel="noopener">
-          <span class="flyout__name">Gridea Pro</span>
+        <a class="flyout__link" style="--i:2" href="/about/#blog">
+          <span class="flyout__name">关于博客</span>
           
-          <span class="flyout__desc">我做的开源静态博客写作客户端</span>
-          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+          <span class="flyout__desc">述尔这个名字，和它是怎么搭起来的</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
         </a>
         
-        <a class="flyout__link" style="--i:3" href="/feed.xml">
+        <a class="flyout__link" style="--i:3" href="/about/#projects">
+          <span class="flyout__name">项目</span>
+          
+          <span class="flyout__desc">和 AI 一起做的开源项目</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:4" href="/about/#github">
+          <span class="flyout__name">GitHub</span>
+          
+          <span class="flyout__desc">贡献、常写的语言、什么时候写代码</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:5" href="/about/#ai">
+          <span class="flyout__name">AI 账单</span>
+          
+          <span class="flyout__desc">我的 Vibe Coding 账单</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:6" href="/about/#trips">
+          <span class="flyout__name">足迹</span>
+          
+          <span class="flyout__desc">去过的城市，走过的路</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:7" href="/about/#visitors">
+          <span class="flyout__name">访客</span>
+          
+          <span class="flyout__desc">此刻从各地来的读者</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:8" href="/feed.xml">
           <span class="flyout__name">订阅本站</span>
           
           <span class="flyout__desc">RSS 订阅，新文章不错过</span>
@@ -259,7 +294,7 @@
     
     <a class="sheet__row" style="--i:4" href="/links/"><span>友链</span></a>
     
-    <a class="sheet__row" style="--i:5" href="/post/about/" data-sub="5"><span>关于</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="sheet__row" style="--i:5" href="/about/" data-sub="5"><span>关于</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     
   </div>
   
@@ -272,7 +307,7 @@
   <div class="sheet__view sheet__view--sub" data-for="5">
     <button type="button" class="sheet__back" style="--i:0" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
     <p class="sheet__label" style="--i:1">关于</p>
-    <a class="sheet__row" style="--i:2" href="/post/about/"><span>关于我</span></a><a class="sheet__row" style="--i:3" href="https://gridea.pro/" target="_blank" rel="noopener"><span>Gridea Pro</span></a><a class="sheet__row" style="--i:4" href="/feed.xml"><span>订阅本站</span></a>
+    <a class="sheet__row" style="--i:2" href="/about/"><span>关于我</span></a><a class="sheet__row" style="--i:3" href="/about/#blog"><span>关于博客</span></a><a class="sheet__row" style="--i:4" href="/about/#projects"><span>项目</span></a><a class="sheet__row" style="--i:5" href="/about/#github"><span>GitHub</span></a><a class="sheet__row" style="--i:6" href="/about/#ai"><span>AI 账单</span></a><a class="sheet__row" style="--i:7" href="/about/#trips"><span>足迹</span></a><a class="sheet__row" style="--i:8" href="/about/#visitors"><span>访客</span></a><a class="sheet__row" style="--i:9" href="/feed.xml"><span>订阅本站</span></a>
   </div>
   
 </div>
@@ -301,7 +336,8 @@
   document.querySelectorAll('.flyout__link, .sheet__view--sub .sheet__row').forEach(function (a) {
     var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
     var p = u.pathname;
-    if (u.origin === location.origin && (path === p || path.indexOf(p + 'page/') === 0)) {
+    // 带 #标签 的链接（如关于页的 #ai）只在网址带同一个 #标签 时算当前页，不带的只在网址没有 #标签 时算
+    if (u.origin === location.origin && u.hash === location.hash && (path === p || path.indexOf(p + 'page/') === 0)) {
       a.classList.add(a.classList.contains('flyout__link') ? 'flyout__link--active' : 'sheet__row--active');
       a.setAttribute('aria-current', 'page');
     }
@@ -982,7 +1018,7 @@ id, _ := gonanoid.Generate(alphabet, 6)
       
       <a class="footer-nav__link" href="/links/">友链</a>
       
-      <a class="footer-nav__link" href="/post/about/">关于</a>
+      <a class="footer-nav__link" href="/about/">关于</a>
       
     </nav>
     

@@ -1,4 +1,4 @@
-/* 书影页：读取 shelf-data 仓库的 data.json，渲染统计、最近看过和电影 / 剧集 / 书架三个标签页。
+/* 书影页：读取 blog-data 仓库 shelf 目录下的 data.json，渲染统计、最近看过和电影 / 剧集 / 书架三个标签页。
    电影、剧集：海报网格，按标记年份切换，每次多看 20 部。
    书架：想读 / 在读 / 读过三层搁板，点书脊转出封面并更新该层的说明。
    网址带 #film / #tv / #book 时直接打开对应标签。 */
@@ -41,17 +41,26 @@
     if (i.douban_rating) line.push('豆瓣 ' + i.douban_rating);
     return line.filter(Boolean).join(' · ');
   }
-  function spine(i, on) {
-    var seed = 0;
-    for (var c = 0; c < i.id.length; c++) seed += i.id.charCodeAt(c);
+  // 书按真实尺寸摆：高度用国家图书馆登记的厘米数，厚度按页数折算（每张纸约 0.1 毫米，精装另加两块封板），
+  // 正面宽度按封面比例。搁板高度对应 25 厘米；尺寸缺失时按常见的 21 厘米、300 页平装估。多册的书一册一本
+  var SHELF_MM = 250, CN = '一二三四五六七八九十';
+  function spines(i, on) {
     var title = short(i.title);
-    var author = String(i.meta || '').split(' / ')[0].replace(/^[\[（(【][^\]）)】]*[\]）)】]\s*/, '').split('、')[0].slice(0, 5);
-    var ar = i.cover_w && i.cover_h ? i.cover_w / i.cover_h : 0.7;
-    var style = '--sw:' + (32 + seed % 4 * 4) + 'px;--k:' + (93 + seed % 8) / 100 + ';--ar:' + ar.toFixed(3) + ';--sp:' + (i.spine || '#3a3a3c') + ';--ink:' + (i.ink || '#faf8f3');
-    return '<button type="button" class="bk bk--book' + (title.length > 8 ? ' bk--long' : '') + (on ? ' on' : '') + '" aria-pressed="' + on + '" aria-label="' + esc(title) + '" style="' + style + '"'
-      + ' data-title="' + esc(title) + '" data-rating="' + (i.my_rating || 0) + '" data-line="' + esc(describe(i)) + '" data-url="' + esc(i.url) + '">'
-      + '<span class="bk__spine"><b>' + esc(title) + '</b><em>' + esc(author) + '</em></span>'
-      + '<span class="bk__cover">' + (i.cover ? '<img loading="' + (on ? 'eager' : 'lazy') + '" src="' + base + esc(i.cover) + '" alt="">' : '') + '</span></button>';
+    var author = String(i.meta || '').split(' / ')[0].replace(/^[\[（(【［][^\]）)】］]*[\]）)】］]\s*/, '').split('、')[0].slice(0, 5);
+    var hard = i.binding === '精装';
+    var h = (i.height_cm || 21) * 10;
+    var ar = i.cover_w && i.cover_h ? i.cover_w / i.cover_h : 0;
+    if (ar < 0.55 || ar > 0.8) ar = 0.7;   // 方形宣传图、带白边的封面比例不可信，用常见书的比例
+    var pages = i.pages && i.pages.length ? i.pages : [300];
+    return pages.map(function (p, v) {
+      var t = p / 2 * 0.1 + (hard ? 5 : 1.2);
+      var style = '--bh:' + (h / SHELF_MM).toFixed(4) + ';--bt:' + (t / SHELF_MM).toFixed(4) + ';--ar:' + ar.toFixed(3) + ';--sp:' + (i.spine || '#3a3a3c') + ';--ink:' + (i.ink || '#faf8f3');
+      var open = on && v === 0;
+      return '<button type="button" class="bk bk--book' + (hard ? ' bk--hard' : '') + (title.length > 8 ? ' bk--long' : '') + (open ? ' on' : '') + '" aria-pressed="' + open + '" aria-label="' + esc(title) + (pages.length > 1 ? ' 第' + CN[v] + '册' : '') + '" style="' + style + '"'
+        + ' data-title="' + esc(title) + '" data-rating="' + (i.my_rating || 0) + '" data-line="' + esc(describe(i)) + '" data-url="' + esc(i.url) + '">'
+        + '<span class="bk__spine"><b>' + esc(title) + '</b><em>' + esc(pages.length > 1 ? CN[v] : author) + '</em></span>'
+        + '<span class="bk__cover">' + (i.cover ? '<img loading="' + (open ? 'eager' : 'lazy') + '" src="' + base + esc(i.cover) + '" alt="">' : '') + '</span></button>';
+    }).join('');
   }
   function bookcase(books) {
     var tiers = [['wish', '想读'], ['doing', '在读'], ['done', '读过']].map(function (t) {
@@ -59,7 +68,7 @@
       var track = '<p class="shelf-empty">还没有</p>', cap = '';
       if (mine.length) {
         var first = mine[0];
-        track = mine.map(function (i, k) { return spine(i, k === 0); }).join('');
+        track = mine.map(function (i, k) { return spines(i, k === 0); }).join('');
         cap = '<div class="shelf-cap" aria-live="polite"><strong>' + esc(short(first.title)) + '</strong><span class="stars">' + (first.my_rating ? '★'.repeat(first.my_rating) + '<i>' + '★'.repeat(5 - first.my_rating) + '</i>' : '') + '</span>'
           + '<p><span data-line>' + esc(describe(first)) + '</span>　<a href="' + esc(first.url) + '" target="_blank" rel="noopener">详情 ↗</a></p></div>';
       }
