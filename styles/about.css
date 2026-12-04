@@ -339,3 +339,11 @@
 
 /* 数据读取中 / 读取失败 */
 .ab-loading { padding: var(--s-8) 0; text-align: center; font-size: var(--fs-meta); color: var(--text-4); }
+
+/* 手机：8 个标签排成 4 × 2 的固定网格，一眼看全、不用左右滑；当前标签下一道短红线，两行都落在字下面 */
+@media (max-width: 640px) {
+  .ab-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--s-3); margin-inline: 0; padding: 0 0 var(--s-2); overflow: visible; }
+  .ab-tabs button { justify-self: center; padding: var(--s-2) 0 var(--s-3); white-space: nowrap; }
+  .ab-tabs button[aria-selected="true"]::after { left: 50%; right: auto; bottom: 2px; width: 16px; transform: translateX(-50%); }
+}
+
