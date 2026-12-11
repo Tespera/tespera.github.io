@@ -33,13 +33,13 @@
     } catch (e) { }
   })();
 </script>
-  <meta name="generator" content="Gridea Pro 1.3.1">
+  <meta name="generator" content="Gridea Pro 0.0.0-dev">
   <title>从 Gridea 迁移到 Gridea Pro：零风险完整指南 | 述尔</title>
   
 <meta name="description" content="从 Gridea 迁移到 Gridea Pro 的完整指南：两版数据结构的差异（6 位 NanoID、标签分类改存 ID、时间字段拆分）、启动时自动迁移做了什么、迁移前如何备份，以及一步步完成迁移的操作流程。">
 <meta name="keywords" content="述尔, Eliauk, 产品经理, Product Manager, AI, FDE, Forward Deployed Engineer, Gridea Pro, Gridea, 静态博客, Static Blog, 静态博客客户端, Static Blog Client, Vibe Coding">
 <link rel="canonical" href="https://are.ink/post/migrating-from-gridea-to-gridea-pro/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从 Gridea 迁移到 Gridea Pro：零风险完整指南","url":"https://are.ink/post/migrating-from-gridea-to-gridea-pro/","description":"从 Gridea 迁移到 Gridea Pro 的完整指南：两版数据结构的差异（6 位 NanoID、标签分类改存 ID、时间字段拆分）、启动时自动迁移做了什么、迁移前如何备份，以及一步步完成迁移的操作流程。","image":"https://are.ink/post-images/migrating-from-gridea-to-gridea-pro-cover.webp","datePublished":"2026-04-02T23:00:00+08:00","dateModified":"2026-11-28T23:51:40+08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从 Gridea 迁移到 Gridea Pro：零风险完整指南","url":"https://are.ink/post/migrating-from-gridea-to-gridea-pro/","description":"从 Gridea 迁移到 Gridea Pro 的完整指南：两版数据结构的差异（6 位 NanoID、标签分类改存 ID、时间字段拆分）、启动时自动迁移做了什么、迁移前如何备份，以及一步步完成迁移的操作流程。","image":"https://are.ink/post-images/migrating-from-gridea-to-gridea-pro-cover.webp","datePublished":"2026-04-02T23:00:00-07:00","dateModified":"2026-11-28T23:51:40-08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://are.ink","name":"述尔","position":1},{"@type":"ListItem","item":"https://are.ink/post/migrating-from-gridea-to-gridea-pro/","name":"从 Gridea 迁移到 Gridea Pro：零风险完整指南","position":2}]}</script>
 <meta property="og:title" content="从 Gridea 迁移到 Gridea Pro：零风险完整指南">
 <meta property="og:description" content="从 Gridea 迁移到 Gridea Pro 的完整指南：两版数据结构的差异（6 位 NanoID、标签分类改存 ID、时间字段拆分）、启动时自动迁移做了什么、迁移前如何备份，以及一步步完成迁移的操作流程。">
@@ -391,7 +391,7 @@
       
       <span class="article-meta__sep">·</span>
       
-      <time class="article-meta__item" datetime="2026-04-02T23:00:00+08:00">2026 年 4 月 2 日</time>
+      <time class="article-meta__item" datetime="2026-04-02T23:00:00-07:00">2026 年 4 月 2 日</time>
       
       <span class="article-meta__sep">·</span>
       <span class="article-meta__item">7 分钟阅读</span>
@@ -412,11 +412,11 @@
     <p><strong>结论先说：从 Gridea 迁移到 Gridea Pro 不会丢数据，也不用手动转换文件。</strong> 备份数据目录、安装 Gridea Pro、打开它，启动时会自动把标签和分类改成新的 ID 格式，文章正文一个字都不会改。迁移后需要手动重填的只有部署平台和评论系统。唯一要注意的是，迁移后的数据无法再用旧版 Gridea 打开，所以一定要先备份。</p>
 <p>博客数据是多年心血的积累，迁移出了差错损失难以弥补，所以设计 Gridea Pro 时，<strong>数据兼容与自动迁移</strong>是优先级最高的功能之一。下面依次讲两个版本的数据结构差异、迁移机制、操作步骤和常见问题。</p>
 <hr />
-<h2 id="gridea--gridea-pro-">Gridea 与 Gridea Pro 的数据结构差异</h2>
+<h2 id="gridea-与-gridea-pro-的数据结构差异">Gridea 与 Gridea Pro 的数据结构差异</h2>
 <p>在了解迁移机制之前，先简单说明两个版本之间的数据结构变化，这有助于你理解迁移在做什么。</p>
-<h3 id="1--id-">1. 实体 ID 规范化</h3>
+<h3 id="1-实体-id-规范化">1. 实体 ID 规范化</h3>
 <p>旧版 Gridea 的分类、标签、菜单等数据，早期版本没有 ID 字段，或使用了 UUID 等较长的格式。Gridea Pro 统一采用 <strong>6 位 NanoID</strong>（如 <code>kGUBpB</code>），更简洁，读写性能更好。</p>
-<h3 id="2-">2. 文章关联方式变更</h3>
+<h3 id="2-文章关联方式变更">2. 文章关联方式变更</h3>
 <p>这是最核心的变化。</p>
 <p>旧版 Gridea 文章的 YAML frontmatter 里，标签和分类是直接存<strong>名称</strong>的：</p>
 <pre><code class="language-yaml">---
@@ -442,12 +442,12 @@ categoryIDs:
 ---
 </code></pre>
 <p>这样设计的好处是：重命名标签或分类时，不需要扫描修改所有文章文件，只改一处即可。</p>
-<h3 id="3-">3. 时间字段重命名</h3>
+<h3 id="3-时间字段重命名">3. 时间字段重命名</h3>
 <p>旧版使用 <code>date</code> 字段，Gridea Pro 拆分为 <code>createdAt</code>（创建时间）和 <code>updatedAt</code>（更新时间），支持独立追踪文章的修改历史。</p>
 <hr />
-<h2 id="heading">自动迁移机制：它做了什么</h2>
+<h2 id="自动迁移机制它做了什么">自动迁移机制：它做了什么</h2>
 <p>Gridea Pro <strong>每次启动时</strong>自动运行数据迁移，分为两个阶段。</p>
-<h3 id="-id-">第一阶段：基础数据 ID 补全</h3>
+<h3 id="第一阶段基础数据-id-补全">第一阶段：基础数据 ID 补全</h3>
 <p>扫描以下数据，为没有 ID 或 ID 格式不符规范的条目自动生成新的 6 位 NanoID：</p>
 <table>
 <thead>
@@ -480,7 +480,7 @@ categoryIDs:
 </tbody>
 </table>
 <p><strong>只有数据真正发生变化时才会写入文件</strong>，没有冗余操作。</p>
-<h3 id="heading-1">第二阶段：文章关联关系转换</h3>
+<h3 id="第二阶段文章关联关系转换">第二阶段：文章关联关系转换</h3>
 <p>这是迁移的核心步骤。程序会：</p>
 <ol>
 <li>扫描所有 <code>.md</code> 文章文件</li>
@@ -491,8 +491,8 @@ categoryIDs:
 </ol>
 <p>整个过程完全自动，用户无感知。</p>
 <hr />
-<h2 id="heading-2">迁移前需要做什么？</h2>
-<h3 id="1-">1. 备份你的数据目录（强烈建议）</h3>
+<h2 id="迁移前需要做什么">迁移前需要做什么？</h2>
+<h3 id="1-备份你的数据目录强烈建议">1. 备份你的数据目录（强烈建议）</h3>
 <p>虽然迁移机制是非破坏性的（保留旧字段），但备份永远是最保险的一步。</p>
 <p>你的 Gridea 数据默认存放在：</p>
 <ul>
@@ -503,7 +503,7 @@ categoryIDs:
 <pre><code class="language-bash"># macOS / Linux 示例
 cp -r ~/Documents/gridea ~/Documents/gridea-backup-$(date +%Y%m%d)
 </code></pre>
-<h3 id="2--1">2. 确认数据目录结构</h3>
+<h3 id="2-确认数据目录结构">2. 确认数据目录结构</h3>
 <p>Gridea Pro 沿用了与 Gridea 完全相同的数据目录结构：</p>
 <pre><code>gridea/
 ├── config/
@@ -518,13 +518,13 @@ cp -r ~/Documents/gridea ~/Documents/gridea-backup-$(date +%Y%m%d)
 </code></pre>
 <p>只要目录结构一致，Gridea Pro 即可直接读取。</p>
 <hr />
-<h2 id="heading-3">迁移步骤</h2>
+<h2 id="迁移步骤">迁移步骤</h2>
 <p><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/migrating-from-gridea-to-gridea-pro-flow.webp" alt="从 Gridea 迁移到 Gridea Pro 的四步：备份、安装、首次启动自动迁移、检查数据" /></p>
-<h3 id="heading-4">第一步：备份源数据目录</h3>
+<h3 id="第一步备份源数据目录">第一步：备份源数据目录</h3>
 <p>将整个文件夹复制一份到其他位置即可。</p>
-<h3 id="-gridea-pro">第二步：下载并安装 Gridea Pro</h3>
+<h3 id="第二步下载并安装-gridea-pro">第二步：下载并安装 Gridea Pro</h3>
 <p>前往 <a href="https://github.com/Gridea-Pro/gridea-pro/releases">GitHub Releases</a> 下载对应平台的安装包。</p>
-<h3 id="heading-5">第三步：首次打开，自动清洗数据</h3>
+<h3 id="第三步首次打开自动清洗数据">第三步：首次打开，自动清洗数据</h3>
 <p>程序启动时会在后台自动执行迁移，通常在几秒内完成。完成后即可进入主界面。</p>
 <p>如果你是开发者，运行 dev 版本，你可以在日志中看到类似输出：</p>
 <pre><code>[DataMigrator] --------- 开始全量检查与迁移历史基础关联数据 ID ---------
@@ -532,26 +532,26 @@ cp -r ~/Documents/gridea ~/Documents/gridea-backup-$(date +%Y%m%d)
 [DataMigrator] --------- 数据清洗迁移协程运行完毕 ---------
 </code></pre>
 <p>若有数据被迁移，日志会列出具体修改的条目和数量。</p>
-<h3 id="heading-6">第四步：验证数据完整性</h3>
+<h3 id="第四步验证数据完整性">第四步：验证数据完整性</h3>
 <p>迁移完成后，建议做几项基本检查：</p>
 <p><strong>检查文章列表</strong>：打开「文章」页面，确认所有文章均正常显示，标题、时间、标签、分类无缺失。</p>
 <p><strong>检查标签和分类</strong>：打开「标签」和「分类」管理页面，确认数量与迁移前一致。</p>
 <p><strong>预览一篇文章</strong>：随机打开一篇文章进入编辑器，确认正文内容完整，标签和分类关联正确。</p>
 <p><strong>本地预览站点</strong>：点击预览，确认站点整体渲染正常。</p>
 <hr />
-<h2 id="heading-7">迁移后哪些设置要重新配置？</h2>
+<h2 id="迁移后哪些设置要重新配置">迁移后哪些设置要重新配置？</h2>
 <p>迁移机制覆盖了绝大多数数据，但以下内容由于结构变化较大，需要手动重新配置：</p>
-<h3 id="heading-8">部署平台设置</h3>
+<h3 id="部署平台设置">部署平台设置</h3>
 <p>Gridea Pro 重新设计了部署配置的存储方式，<strong>不会自动读取旧版的平台配置</strong>。你需要在「基础设置」中重新填写：</p>
 <ul>
 <li>平台选择（GitHub / Gitee / Vercel / Netlify / SFTP 等）</li>
 <li>仓库地址、Token、分支等信息</li>
 </ul>
 <p>旧版的 <code>setting.json</code> 中相关字段不会被覆盖，可以参照它手动填写。</p>
-<h3 id="heading-9">评论系统</h3>
+<h3 id="评论系统">评论系统</h3>
 <p>Gridea Pro 支持 Waline、Giscus、Twikoo、Disqus、Valine 等主流评论系统，配置入口在「评论」设置页。旧版 Gridea 的评论配置不会自动迁移。</p>
 <hr />
-<h2 id="heading-10">常见问题</h2>
+<h2 id="常见问题">常见问题</h2>
 <p><strong>Q：迁移后能否退回 Gridea？</strong></p>
 <p><strong>不可以。不可以。不可以。</strong>重要的事情说三遍！所以要提前备份一份数据。<br />
 因为数据结构不一致，经过 Gridea Pro 清洗数据后，旧版 Gridea 兼容性不佳，无法打开新版的数据。<br />
@@ -566,7 +566,7 @@ cp -r ~/Documents/gridea ~/Documents/gridea-backup-$(date +%Y%m%d)
 <p>可以尝试在 Gridea Pro 的「分类」、「标签」页面手动修改。如果有其他问题，可以前往 <a href="https://github.com/Gridea-Pro/gridea-pro/issues">GitHub Issues</a> 反馈，<br />
 并说明具体问题或现象描述。</p>
 <hr />
-<h2 id="heading-11">小结</h2>
+<h2 id="小结">小结</h2>
 <table>
 <thead>
 <tr>
@@ -1191,6 +1191,6 @@ cp -r ~/Documents/gridea ~/Documents/gridea-backup-$(date +%Y%m%d)
 
 <!-- 统计脚本推迟到页面加载完成后再运行，不和首屏大图抢带宽（原在 SEO 设置的 GA / 百度统计 ID 字段） -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1SBXPCEK36');var _hmt=_hmt||[];window.addEventListener('load',function(){setTimeout(function(){['https://www.googletagmanager.com/gtag/js?id=G-1SBXPCEK36','https://hm.baidu.com/hm.js?4b792e215f23cf68ed571462a263feb3'].forEach(function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);});},0);});</script>
-<script>console.log("\n%c ✦ Gridea Pro v1.3.1 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

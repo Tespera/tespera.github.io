@@ -33,13 +33,13 @@
     } catch (e) { }
   })();
 </script>
-  <meta name="generator" content="Gridea Pro 1.3.1">
+  <meta name="generator" content="Gridea Pro 0.0.0-dev">
   <title>Gridea Pro 渲染引擎深度排查：从“样式全丢”到“缓存穿透”的连环 Bug 修复纪实 | 述尔</title>
   
 <meta name="description" content="切换主题后所有页面样式全部丢失，CSS 还是上一个主题的。本文记录 Gridea Pro 渲染引擎一次层层剥洋葱的排查：缓存穿透、Goja 引擎 module is not defined、资源路径推测偏移和一个隐蔽的缓存陷阱。">
 <meta name="keywords" content="述尔, Eliauk, 产品经理, Product Manager, AI, FDE, Forward Deployed Engineer, Gridea Pro, Gridea, 静态博客, Static Blog, 静态博客客户端, Static Blog Client, Vibe Coding">
 <link rel="canonical" href="https://are.ink/post/gridea-pro-render-bug-fix/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Gridea Pro 渲染引擎深度排查：从“样式全丢”到“缓存穿透”的连环 Bug 修复纪实","url":"https://are.ink/post/gridea-pro-render-bug-fix/","description":"切换主题后所有页面样式全部丢失，CSS 还是上一个主题的。本文记录 Gridea Pro 渲染引擎一次层层剥洋葱的排查：缓存穿透、Goja 引擎 module is not defined、资源路径推测偏移和一个隐蔽的缓存陷阱。","image":"https://are.ink/post-images/gridea-pro-render-bug-fix-cover.webp","datePublished":"2026-02-27T19:28:10+08:00","dateModified":"2026-11-23T23:54:26+08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Gridea Pro 渲染引擎深度排查：从“样式全丢”到“缓存穿透”的连环 Bug 修复纪实","url":"https://are.ink/post/gridea-pro-render-bug-fix/","description":"切换主题后所有页面样式全部丢失，CSS 还是上一个主题的。本文记录 Gridea Pro 渲染引擎一次层层剥洋葱的排查：缓存穿透、Goja 引擎 module is not defined、资源路径推测偏移和一个隐蔽的缓存陷阱。","image":"https://are.ink/post-images/gridea-pro-render-bug-fix-cover.webp","datePublished":"2026-02-27T19:28:10-08:00","dateModified":"2026-11-23T23:54:26-08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://are.ink","name":"述尔","position":1},{"@type":"ListItem","item":"https://are.ink/post/gridea-pro-render-bug-fix/","name":"Gridea Pro 渲染引擎深度排查：从“样式全丢”到“缓存穿透”的连环 Bug 修复纪实","position":2}]}</script>
 <meta property="og:title" content="Gridea Pro 渲染引擎深度排查：从“样式全丢”到“缓存穿透”的连环 Bug 修复纪实">
 <meta property="og:description" content="切换主题后所有页面样式全部丢失，CSS 还是上一个主题的。本文记录 Gridea Pro 渲染引擎一次层层剥洋葱的排查：缓存穿透、Goja 引擎 module is not defined、资源路径推测偏移和一个隐蔽的缓存陷阱。">
@@ -391,7 +391,7 @@
       
       <span class="article-meta__sep">·</span>
       
-      <time class="article-meta__item" datetime="2026-02-27T19:28:10+08:00">2026 年 2 月 27 日</time>
+      <time class="article-meta__item" datetime="2026-02-27T19:28:10-08:00">2026 年 2 月 27 日</time>
       
       <span class="article-meta__sep">·</span>
       <span class="article-meta__item">8 分钟阅读</span>
@@ -412,7 +412,7 @@
     <p>在完善 Gridea Pro 主题适配及底层渲染逻辑（Renderer Layer）的过程中，系统有时会因为几个看似微小且毫无关联的代码缺陷，引发毁灭性的“灾难”——比如今天遇到的“不管切换到哪个主题，所有页面样式全部丢失”的诡异现象。</p>
 <p>这篇手记详细记录了本次长达数小时、犹如剥洋葱般层层深入的源码级排查过程。我们一共揪出了 4 个深藏在静态资源处理（<code>renderer_assets.go</code>）中的致命 Bug，并逐一进行了修复。</p>
 <hr />
-<h2 id="-css">现象描述：“皇帝的新衣”——全线崩溃的 CSS</h2>
+<h2 id="现象描述皇帝的新衣全线崩溃的-css">现象描述：“皇帝的新衣”——全线崩溃的 CSS</h2>
 <p>起因是我在优化一个名为 <code>letters-theme</code>（纯 CSS 编写，无 LESS 预处理器）的主题的 <code>style-override.js</code>（用于通过 JS 注入用户自定义颜色变量的操作代码）逻辑时，修改了后端的资源拷贝方法 <code>CopyThemeAssets</code>。</p>
 <p>重启后端编译引擎后，恐怖的现象发生了：</p>
 <ol>
@@ -423,7 +423,7 @@
 <p>为什么切换了主题，CSS 生成出来的还是旧主题的？这绝不是单纯的前端代码写错的问题。</p>
 <hr />
 <p><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/gridea-pro-render-bug-fix-layers.webp" alt="样式全丢背后的四层 Bug：旧 CSS 未清理、Goja 缺少 module、主题路径推导偏移、只比修改时间导致不重新编译" /></p>
-<h2 id="-osremoveall-">剥洋葱第一层：缓存穿透与 <code>os.RemoveAll</code> 的“未遂”</h2>
+<h2 id="剥洋葱第一层缓存穿透与-osremoveall-的未遂">剥洋葱第一层：缓存穿透与 <code>os.RemoveAll</code> 的“未遂”</h2>
 <p>顺着“主题切换后旧 CSS 依旧存在”的线索，迅速审视了 <code>CopyThemeAssets</code> 中的主题切换检测代码：</p>
 <pre><code class="language-go">// 之前的代码
 themeCacheFile := filepath.Join(buildDir, &quot;.current_theme&quot;)
@@ -440,7 +440,7 @@ _ = os.WriteFile(themeCacheFile, []byte(themeName), 0644)
     _ = os.RemoveAll(filepath.Join(buildDir, DirStyles))
 }
 </code></pre>
-<h2 id="goja-js--module-is-not-defined-">剥洋葱第二层：Goja JS 引擎的 <code>module is not defined</code> 报错</h2>
+<h2 id="剥洋葱第二层goja-js-引擎的-module-is-not-defined-报错">剥洋葱第二层：Goja JS 引擎的 <code>module is not defined</code> 报错</h2>
 <p>当程序试图通过 Go 语言内嵌的 JS 引擎（Goja）去执行主题包里的 <code>style-override.js</code> 文件时，终端抛出了一个鲜红的 <code>ReferenceError: module is not defined</code> 报错信息。</p>
 <p>由于 <code>letters-theme</code> 是一个纯 CSS 主题，我们刚为它单独增加了脚本调用分支。在传统的 Node.js 中，<code>module.exports</code> 是开箱即用的模块导出语法。但在纯净的 Goja 虚拟机沙箱里，<strong>环境里根本没有定义什么是 <code>module</code></strong>。</p>
 <pre><code class="language-javascript">// style-override.js
@@ -459,7 +459,7 @@ _ = vm.Set(&quot;exports&quot;, exportsObj)
 
 // 之后再执行 JS...
 </code></pre>
-<h2 id="heading">剥洋葱第三层：精准制导的路径推测偏移</h2>
+<h2 id="剥洋葱第三层精准制导的路径推测偏移">剥洋葱第三层：精准制导的路径推测偏移</h2>
 <p>修复了前两个问题后，<code>amore</code> 等原生含有 <code>main.less</code> 的主题渲染依然未能包含 <code>style-override.js</code> 产生的自定义 CSS 变量。</p>
 <p>检查 <code>compileLess</code> 方法里应用 JS 覆盖文件的代码段：</p>
 <pre><code class="language-go">// 之前的代码
@@ -479,7 +479,7 @@ overridePath := filepath.Join(themePath, FileStyleOverride)
 <pre><code class="language-go">// 修正后的推断逻辑
 themePath := filepath.Dir(filepath.Dir(filepath.Dir(lessPath)))
 </code></pre>
-<h2 id="heading-1">剥洋葱第四层：“完美优化”背后隐蔽的缓存陷阱</h2>
+<h2 id="剥洋葱第四层完美优化背后隐蔽的缓存陷阱">剥洋葱第四层：“完美优化”背后隐蔽的缓存陷阱</h2>
 <p>经历了前面的折腾，系统已经可以正常生成带有颜色的 CSS 了。但在最后把玩产品时发现：<strong>如果在后台调整了主题的主色调（保存在 <code>config.json</code> 中），前端刷新页面，颜色竟然没有变化</strong>，必须强制重启应用才会生效！</p>
 <p>通过 <code>grep</code> 仔细排查，发现了 <code>compileLess</code> 方法为了节约编译开销，做了一个自以为完美的性能优化：</p>
 <pre><code class="language-go">// 之前的代码
@@ -513,7 +513,7 @@ if errLess == nil {
 }
 </code></pre>
 <hr />
-<h2 id="heading-2">结语：对系统的敬畏之心</h2>
+<h2 id="结语对系统的敬畏之心">结语：对系统的敬畏之心</h2>
 <p>经历了这如同“打怪升级”般跌宕起伏的四连斩，渲染引擎终于重新迸发出了应有的活力：不论是纯 CSS 还是 LESS，不论是首次安装还是热切切换，所有静态资源都如同齿轮般严丝合缝地运作。</p>
 <p>这一次的连环 Bug，其实反映出了几个极其普遍的程序开发隐患：</p>
 <ul>
@@ -1076,6 +1076,6 @@ if errLess == nil {
 
 <!-- 统计脚本推迟到页面加载完成后再运行，不和首屏大图抢带宽（原在 SEO 设置的 GA / 百度统计 ID 字段） -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1SBXPCEK36');var _hmt=_hmt||[];window.addEventListener('load',function(){setTimeout(function(){['https://www.googletagmanager.com/gtag/js?id=G-1SBXPCEK36','https://hm.baidu.com/hm.js?4b792e215f23cf68ed571462a263feb3'].forEach(function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);});},0);});</script>
-<script>console.log("\n%c ✦ Gridea Pro v1.3.1 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

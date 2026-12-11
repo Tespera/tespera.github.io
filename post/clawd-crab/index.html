@@ -33,13 +33,13 @@
     } catch (e) { }
   })();
 </script>
-  <meta name="generator" content="Gridea Pro 1.3.1">
+  <meta name="generator" content="Gridea Pro 0.0.0-dev">
   <title>Claude 里的小螃蟹，现在住在我的博客里 | 述尔</title>
   
 <meta name="description" content="Claude App 小游戏里的像素小螃蟹 Clawd，被我从安装包里的文本像素数据还原了出来，放进了博客。本文介绍它的 22 套动作、设计上的取舍、怎么把它放到你自己的网站上，以及素材的版权边界。">
 <meta name="keywords" content="述尔, Eliauk, 产品经理, Product Manager, AI, FDE, Forward Deployed Engineer, Gridea Pro, Gridea, 静态博客, Static Blog, 静态博客客户端, Static Blog Client, Vibe Coding">
 <link rel="canonical" href="https://are.ink/post/clawd-crab/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Claude 里的小螃蟹，现在住在我的博客里","url":"https://are.ink/post/clawd-crab/","description":"Claude App 小游戏里的像素小螃蟹 Clawd，被我从安装包里的文本像素数据还原了出来，放进了博客。本文介绍它的 22 套动作、设计上的取舍、怎么把它放到你自己的网站上，以及素材的版权边界。","image":"https://are.ink/post-images/clawd-crab.webp","datePublished":"2026-10-29T06:01:25+08:00","dateModified":"2026-11-28T23:46:02+08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Claude 里的小螃蟹，现在住在我的博客里","url":"https://are.ink/post/clawd-crab/","description":"Claude App 小游戏里的像素小螃蟹 Clawd，被我从安装包里的文本像素数据还原了出来，放进了博客。本文介绍它的 22 套动作、设计上的取舍、怎么把它放到你自己的网站上，以及素材的版权边界。","image":"https://are.ink/post-images/clawd-crab.webp","datePublished":"2026-10-29T06:01:25-07:00","dateModified":"2026-11-28T23:46:02-08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://are.ink","name":"述尔","position":1},{"@type":"ListItem","item":"https://are.ink/post/clawd-crab/","name":"Claude 里的小螃蟹，现在住在我的博客里","position":2}]}</script>
 <meta property="og:title" content="Claude 里的小螃蟹，现在住在我的博客里">
 <meta property="og:description" content="Claude App 小游戏里的像素小螃蟹 Clawd，被我从安装包里的文本像素数据还原了出来，放进了博客。本文介绍它的 22 套动作、设计上的取舍、怎么把它放到你自己的网站上，以及素材的版权边界。">
@@ -391,7 +391,7 @@
       
       <span class="article-meta__sep">·</span>
       
-      <time class="article-meta__item" datetime="2026-10-29T06:01:25+08:00">2026 年 10 月 29 日</time>
+      <time class="article-meta__item" datetime="2026-10-29T06:01:25-07:00">2026 年 10 月 29 日</time>
       
       <span class="article-meta__sep">·</span>
       <span class="article-meta__item">5 分钟阅读</span>
@@ -414,7 +414,7 @@
 <p>它叫 Clawd，是 Anthropic 的吉祥物。</p>
 <p><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/clawd-crab-actions.gif" alt="小螃蟹的六种动作" /></p>
 <p>这篇说说它从哪来、会做什么，以及怎么把它放到你自己的网站上。</p>
-<h2 id="-claude-app-">它从 Claude App 里来</h2>
+<h2 id="它从-claude-app-里来">它从 Claude App 里来</h2>
 <p>Claude 的桌面 App 里藏着一个横版闯关小游戏，叫 Clawd Quest：操控小螃蟹跑跳、捡东西、完成一个个小任务——比如「天空忘了醒来，去把五颗日出火花找回来」（原文：<em>The sky forgot to wake. Gather the five sunrise sparks.</em>）。</p>
 <p>它有生命值、有计分、有背景音乐，还有一个 Ultra 模式。这个游戏设计得相当用心。</p>
 <p>翻 App 的安装包时我发现，游戏里小螃蟹的动作并不是视频或图片，而是<strong>用文本编码的像素画</strong>：每个动作是一张很小的网格（比如 24×17 格），配一个三五种颜色的调色板；第一帧记下整张网格，之后每一帧只记录「哪几个格子变了色」。这样一来，25 套动作加起来只有一百多 KB，压缩后传输不到 40KB。</p>
@@ -423,7 +423,7 @@
 <li><strong>看书</strong>：双钳捧起一本蓝封面的书，眼睛垂下来一行一行扫读，读完翻页；</li>
 <li><strong>举牌</strong>：举着一块木框小牌子上下晃。牌子上的字可以配置，在我这里写的是手绘的 9×9 像素字「述尔」。</li>
 </ul>
-<h2 id="heading">它会做什么</h2>
+<h2 id="它会做什么">它会做什么</h2>
 <p><strong>自己找地方站。</strong> 每次出场，它会扫描当前屏幕里所有的横线——标题下的分隔线、文章里的 <code>&lt;hr&gt;</code>、列表的底线，以及图片、代码框的上边缘——找出线上方不压文字的那一段空白，从线下冒出来。</p>
 <p><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/clawd-crab-lines.png" alt="它能站的几种横线" /></p>
 <p><strong>按空间挑动作。</strong> 举牌、亮灯泡这类个子高的动作，只在上方空间够的地方做；当前位置放不下，它会先走到空旷的地方再做。</p>
@@ -431,7 +431,7 @@
 <p><strong>跟着线走。</strong> 页面滚动时它站在线上跟着走；图片加载导致排版变化时也会跟着挪；线滚出屏幕后才退场，下次在新的屏幕里重新找线。</p>
 <p><strong>会互动。</strong> 鼠标主动凑过去，它要么挥手，要么转身就跑，身后没地方跑就钻回线下、从另一头冒出来；连着被追几次会转晕；站着不动时眼睛跟着鼠标转；点它一下会蹦起来，有时还撒一把彩带。</p>
 <p><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/clawd-crab-interact.png" alt="鼠标互动" /></p>
-<h2 id="heading-1">设计上的考虑</h2>
+<h2 id="设计上的考虑">设计上的考虑</h2>
 <p>做这只螃蟹时，我给自己定了一条原则：<strong>它是页面的住客，不是页面的主角。</strong> 博客是拿来读的，螃蟹再可爱也不能抢正文的戏。下面这些取舍都从这条出发。</p>
 <p><strong>站在线上，而不是飘在角落。</strong> 网页上常见的看板娘、宠物挂件大多固定在屏幕一角，和内容没有关系。而文章页本来就有很多横线：分隔线、列表底线、图片和代码框的边缘。让它把这些线当地面，它就像真的住在页面里，而不是贴在玻璃上。</p>
 <p><strong>只在看得见的地方出现。</strong> 每次都在当前屏幕里找线，而不是固定在页脚——放在页脚的话，大多数人根本滚不到那里。线滚出屏幕它才退场，滚动时跟着线走，不会悬在半空。</p>
@@ -440,7 +440,7 @@
 <p><strong>互动只回应「主动」的靠近。</strong> 滚动页面时，鼠标和螃蟹的相对位置也会变，但那不是读者想逗它。所以只有鼠标真的在移动、并且朝它靠近时，它才挥手或逃跑，不会一滚动就跑掉。</p>
 <p><strong>像素要清楚。</strong> 像素画最怕被缩放糊掉，所以它按屏幕的物理像素取整倍数绘制，视网膜屏上边缘依然锐利。牌子上的字用比螃蟹细一倍的像素画，字能看清，牌子也不会比螃蟹还抢眼。</p>
 <p><strong>尊重访客的设置。</strong> 访客在系统里开启了「减少动态效果」时，它不会出现。</p>
-<h2 id="heading-2">怎么用</h2>
+<h2 id="怎么用">怎么用</h2>
 <p>代码已开源在 GitHub：<a href="https://github.com/Tespera/clawd-crab">Tespera/clawd-crab</a>。</p>
 <p><strong>任何网页，一行接入：</strong></p>
 <pre><code class="language-html">&lt;script src=&quot;https://cdn.jsdelivr.net/gh/Tespera/clawd-crab@0.1/dist/clawd-crab.iife.js&quot; data-sign=&quot;HELLO&quot; defer&gt;&lt;/script&gt;
@@ -560,7 +560,7 @@ const clawd = mountClawd({ sign: 'HELLO', exclude: ['desktop'] });
 clawd.destroy();
 </code></pre>
 <p>Electron 这类基于网页的 App 同理；原生 App 可以放在 WebView 里用。</p>
-<h2 id="heading-3">关于版权</h2>
+<h2 id="关于版权">关于版权</h2>
 <p>项目代码以 MIT 协议开源。但除了「看书」「举牌」两套是我画的，其余像素素材都来自 Claude App，Clawd 是 Anthropic 的吉祥物，这些素材的版权归 Anthropic 所有，并不在 MIT 授权范围内。放在个人博客上玩玩问题不大，商用之前请自己确认清楚。</p>
 <p>最后，如果你在这页的某条线上看到了它，试着把鼠标慢慢挪过去。</p>
 
@@ -1151,6 +1151,6 @@ clawd.destroy();
 
 <!-- 统计脚本推迟到页面加载完成后再运行，不和首屏大图抢带宽（原在 SEO 设置的 GA / 百度统计 ID 字段） -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1SBXPCEK36');var _hmt=_hmt||[];window.addEventListener('load',function(){setTimeout(function(){['https://www.googletagmanager.com/gtag/js?id=G-1SBXPCEK36','https://hm.baidu.com/hm.js?4b792e215f23cf68ed571462a263feb3'].forEach(function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);});},0);});</script>
-<script>console.log("\n%c ✦ Gridea Pro v1.3.1 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

@@ -33,13 +33,13 @@
     } catch (e) { }
   })();
 </script>
-  <meta name="generator" content="Gridea Pro 1.3.1">
+  <meta name="generator" content="Gridea Pro 0.0.0-dev">
   <title>我蒸馏了自己，并让 AI 用我的决策习惯进行决策 | 述尔</title>
   
 <meta name="description" content="用 AI 写代码，一天要拍板上百次。我把九个月的对话记录蒸馏成 11 条决策内核，让 Claude 按我的决策习惯自己做判断。本文复盘踩过的坑：规则分类会杀死动机、矛盾多半是漏了条件，以及实测效果如何。">
 <meta name="keywords" content="述尔, Eliauk, 产品经理, Product Manager, AI, FDE, Forward Deployed Engineer, Gridea Pro, Gridea, 静态博客, Static Blog, 静态博客客户端, Static Blog Client, Vibe Coding">
 <link rel="canonical" href="https://are.ink/post/distilling-myself/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"我蒸馏了自己，并让 AI 用我的决策习惯进行决策","url":"https://are.ink/post/distilling-myself/","description":"用 AI 写代码，一天要拍板上百次。我把九个月的对话记录蒸馏成 11 条决策内核，让 Claude 按我的决策习惯自己做判断。本文复盘踩过的坑：规则分类会杀死动机、矛盾多半是漏了条件，以及实测效果如何。","image":"https://are.ink/post-images/distilling-myself.webp","datePublished":"2026-09-04T12:00:00+08:00","dateModified":"2026-09-04T17:19:53+08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"我蒸馏了自己，并让 AI 用我的决策习惯进行决策","url":"https://are.ink/post/distilling-myself/","description":"用 AI 写代码，一天要拍板上百次。我把九个月的对话记录蒸馏成 11 条决策内核，让 Claude 按我的决策习惯自己做判断。本文复盘踩过的坑：规则分类会杀死动机、矛盾多半是漏了条件，以及实测效果如何。","image":"https://are.ink/post-images/distilling-myself.webp","datePublished":"2026-09-04T12:00:00-07:00","dateModified":"2026-09-04T17:19:53-07:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://are.ink","name":"述尔","position":1},{"@type":"ListItem","item":"https://are.ink/post/distilling-myself/","name":"我蒸馏了自己，并让 AI 用我的决策习惯进行决策","position":2}]}</script>
 <meta property="og:title" content="我蒸馏了自己，并让 AI 用我的决策习惯进行决策">
 <meta property="og:description" content="用 AI 写代码，一天要拍板上百次。我把九个月的对话记录蒸馏成 11 条决策内核，让 Claude 按我的决策习惯自己做判断。本文复盘踩过的坑：规则分类会杀死动机、矛盾多半是漏了条件，以及实测效果如何。">
@@ -391,7 +391,7 @@
       
       <span class="article-meta__sep">·</span>
       
-      <time class="article-meta__item" datetime="2026-09-04T12:00:00+08:00">2026 年 9 月 4 日</time>
+      <time class="article-meta__item" datetime="2026-09-04T12:00:00-07:00">2026 年 9 月 4 日</time>
       
       <span class="article-meta__sep">·</span>
       <span class="article-meta__item">13 分钟阅读</span>
@@ -429,7 +429,7 @@
 <p>一天两百个问题里如果有一百八十个根本不该到我面前，那我的注意力就该省下来给剩下的二十个。</p>
 <p>这样才不会把注意力稀释导致做出无效决策，也不会在每天下班时总感觉大脑的 token 已用尽。</p>
 <!-- more -->
-<h2 id="heading">那一百八十个问题长什么样</h2>
+<h2 id="那一百八十个问题长什么样">那一百八十个问题长什么样</h2>
 <p>先说那些问题本身。不是我的项目里特有的，是每个用 AI 写代码的人都躲不开的那几句：</p>
 <blockquote>
 <p>「这个改动会影响另外三个文件，要一起改吗？」</p>
@@ -442,7 +442,7 @@
 <p>这不是 AI 缺判断力。它把“最佳”两个字都写出来了。<strong>它缺的是知道我的判断标准，缺了这个，它就只能把每一次取舍都变成一次提问。</strong></p>
 <p>那把标准告诉它不就行了？</p>
 <p>这正是我接下来两周做的事。结果比我预想的曲折得多——第一次做出来的东西，我自己把它否了。</p>
-<h2 id="heading-1">先把九个月的记录翻出来</h2>
+<h2 id="先把九个月的记录翻出来">先把九个月的记录翻出来</h2>
 <p>我的想法很直接：我和 AI 的对话全都存着，九个月，每一次拍板都在里面。把它们翻出来，看看我在什么权衡上选了哪边，应该就能提炼出规律。</p>
 <p>翻出来的量比我以为的大：</p>
 <p>392 个完整会话，外加一个只存我历史输入过的所有 Prompt 的 json 文件，从去年十一月到今年八月，8732 条消息。合起来 340 万字符。</p>
@@ -471,7 +471,7 @@
 - 对外产出物清干净内部痕迹：开发期措辞、内部编号、临时标记
 - 措辞要简，信息要全——删的是没信息量的话，不是信息本身
 </code></pre>
-<h2 id="37-">37 条规则，每一条都对，合起来没用</h2>
+<h2 id="37-条规则每一条都对合起来没用">37 条规则，每一条都对，合起来没用</h2>
 <p>这份清单看起来很扎实。每条后面都跟着 5 到 10 次证据，横跨三四个项目，还标了哪些有反例。</p>
 <p>我读完，有种说不清、道不明的感觉。</p>
 <p>这些规则不是在各个项目的记忆或跨项目的全局记忆里面都有吗，但 AI 还是每次都问我，那这些规则有什么用？</p>
@@ -509,7 +509,7 @@
 <p>另一条切分是结构与范围：地基、机制、数据模型必须一次做对，因为以后改不动；交付范围可以先做核心闭环，历史存量数据可以不完美，因为以后补得上。</p>
 </blockquote>
 <p>注意“边界”那一段。它不是我一开始就想到的，是后面撞出来的。</p>
-<h2 id="heading-2">一个反直觉的错误：分类杀死了最强的动机</h2>
+<h2 id="一个反直觉的错误分类杀死了最强的动机">一个反直觉的错误：分类杀死了最强的动机</h2>
 <p>重做的时候，我发现第一版有一个更隐蔽的问题。</p>
 <p>「追求最佳、不将就」这个动机，在 784 条记录里有 46 条证据，跨 12 个项目——是整个语料里最强的单一动机。可是 37 条规则里，<strong>没有任何一条承载它。</strong></p>
 <p>它去哪了？</p>
@@ -532,7 +532,7 @@
 <p>这是按场景聚类的必然结果：<strong>一个动机越强、覆盖的场景越广，就越是在每个场景里被切成碎片，最后哪里都找不到它。</strong> 你以为你在提炼规律，其实你在肢解它。</p>
 <p>反过来按动机聚类，那 37 条规则全部收进了 11 条内核，一条没漏。</p>
 <p>而 K1 这条，就是那 46 条证据第一次有了自己的位置。</p>
-<h2 id="heading-3">矛盾不是矛盾，是漏了条件</h2>
+<h2 id="矛盾不是矛盾是漏了条件">矛盾不是矛盾，是漏了条件</h2>
 <p>按动机重组以后，撞车的地方就暴露出来了。</p>
 <p>有几组裁决，方向完全相反，都是我在历史项目中做过的。</p>
 <p><strong>第一组。</strong> 有时候我说“一次做彻底，别分批”，有时候我说“先小范围验证再放量”。哪个是我？</p>
@@ -569,7 +569,7 @@
 <p>不做它，这次交付算不算完？不算完 → 补完，是本分；算完 → 扩展，先说。</p>
 </blockquote>
 <p>这条改完，我才意识到那三个撞车是同一件事：<strong>每一个“矛盾”背后，都藏着一个我从没说出口的判据。</strong> 不是我前后不一，是我自己也没意识到那条线在哪。</p>
-<h2 id="heading-4">原话的两副面孔</h2>
+<h2 id="原话的两副面孔">原话的两副面孔</h2>
 <p>整个过程里，“原话”这件事扮演了两个完全相反的角色。</p>
 <p>过程中，它是闸门。</p>
 <p>八个 SubAgent 并行转录的时候，我要求每条记录必须带上我的原话，一个字不许改。转录完跑校验，核对每句原话能不能在原始对话里原样搜到。96.6% 精确命中，剩下的逐条查。查到一条：</p>
@@ -587,7 +587,7 @@
 <p><strong>证据和表达是两件事。</strong></p>
 <p><strong>证据要逐字、要可回溯、要经得起查；表达要通用、要准确、要能推导。把原话直接搬进内核，看起来最忠实，实际上把两件事都做坏了——它既不是最好的表达，又因为绑定了具体场景而失去了推导能力。</strong></p>
 <p>原话留在了一份内部溯源文件里。哪天我怀疑某条内核凭什么成立，从那里能查回去。但 AI 每天读的那份，一个字的原话都没有。</p>
-<h2 id="heading-5">最深的一条</h2>
+<h2 id="最深的一条">最深的一条</h2>
 <p>十一条内核里，有一条我一开始没想到，是它从我的行为里反推出来的。</p>
 <p>我不手敲代码，不逐行读代码。所以我的很多要求——先核实前提再往下推、先出原型再写代码、交付前自己跑一遍看真实效果、调颜色要参照真实样例取值——表面上分属不同领域，它发现这些全是同一件事的推论：</p>
 <p><strong>我看不见中间过程。</strong></p>
@@ -600,7 +600,7 @@
 <p>第二句尤其重要。它意味着<strong>连我自己对现状的描述都要核实</strong>——我的意图以我说的为准，但客观现状，它得自己去查。</p>
 <p>这条被写成了 K2。我读它的时候有点不舒服，因为它把一件我没正面承认过的事说透了：这种协作方式不是“更轻松的编程”，而是把校验的责任整个转移给了对方。我所有的要求，都是在补偿“看不见”这一个缺陷。</p>
 <p><strong>有些检查我不是不想做，是做不了。</strong> 那就得让它替我做，而且得让它知道为什么要做。</p>
-<h2 id="heading-6">那它到底有没有用？实测见分晓</h2>
+<h2 id="那它到底有没有用实测见分晓">那它到底有没有用？实测见分晓</h2>
 <p>内核写完，我想知道它到底能不能用。</p>
 <p>不是拿历史上问过的问题去套——那些它见过。</p>
 <p>我出了一道新题，四个取舍叠在一起，互相有张力。</p>
@@ -637,7 +637,7 @@
 <p>“替换过时依赖”和“结构性改动补测试”这两个场景，我九个月的对话里没发生过，所以那一层没有。</p>
 <p><strong>它是靠判据硬推出来的。</strong></p>
 <p>这正是 37 条规则做不到的事。规则库不可能穷举，但判据能推出没见过的场景。</p>
-<h2 id="heading-7">它会持续迭代进化</h2>
+<h2 id="它会持续迭代进化">它会持续迭代进化</h2>
 <p>内核不是写完就定型的。我做的时候心里清楚：九个月的对话只能反推出过去九个月里发生过的判断，往后每一个新的取舍，都可能是内核没覆盖的，或者是我自己变了。</p>
 <p>所以最后做了一个命令，叫 <code>/decisions</code>。</p>
 <p>我隔一段时间跑一次。它把上次之后的新对话再过一遍，用同一套流程筛出裁决、转成记录，然后拿每一条去对照十一条内核，分成四类：</p>
@@ -648,7 +648,7 @@
 <p>跑完出一份报告，等我看。哪条要改、往哪个内核里补一句边界，我定了它才动。不自动写——我早先试过让 AI 在每次会话结束时自动沉淀记忆，结果记了一堆没价值的东西，这次不重蹈。</p>
 <p>第一次跑的时候，增量正好是我和它争论 K11 那几天的对话。按流程，我对“我划的范围就是范围”的否定会被抓出来标成“相悖”，然后它去找条件——条件已经写进内核了，所以它应该报“已覆盖”。如果报成了相悖，说明内核的措辞还不够可推导。</p>
 <p>那本身也是有价值的信号。</p>
-<h2 id="heading-8">最后</h2>
+<h2 id="最后">最后</h2>
 <p>做完这件事，我最大的收获不是 AI 变聪明了。</p>
 <p>是我第一次把自己九个月里几百次“就这么定”背后的东西写了出来。</p>
 <p>大部分我自己也说不清——“一次做彻底还是分批”的切分线是可逆性，“要最佳还是别动”的切分线是在不在路径上，“顺手改还是别越界”的切分线是补完还是扩展。</p>
@@ -1248,6 +1248,6 @@
 
 <!-- 统计脚本推迟到页面加载完成后再运行，不和首屏大图抢带宽（原在 SEO 设置的 GA / 百度统计 ID 字段） -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1SBXPCEK36');var _hmt=_hmt||[];window.addEventListener('load',function(){setTimeout(function(){['https://www.googletagmanager.com/gtag/js?id=G-1SBXPCEK36','https://hm.baidu.com/hm.js?4b792e215f23cf68ed571462a263feb3'].forEach(function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);});},0);});</script>
-<script>console.log("\n%c ✦ Gridea Pro v1.3.1 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

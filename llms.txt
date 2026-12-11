@@ -10,7 +10,7 @@ Shu'er (述尔, are.ink) is the personal blog of Eliauk, a software product mana
 - Gridea Pro 官网：https://gridea.pro（产品介绍、使用文档、下载、主题与更新日志）
 - Gridea Pro 源码：https://github.com/Gridea-Pro/gridea-pro（Go + Wails + Vue 3，GPL-3.0）
 - 作者 GitHub：https://github.com/Tespera
-- 作者的其他开源项目（均为与 AI 协作完成）：[decision-kernel](https://github.com/Tespera/decision-kernel)（把 Claude Code 对话记录蒸馏成决策内核）、[mail-me-when-done](https://github.com/Tespera/mail-me-when-done)（AI 长任务完成后发邮件汇报）、[WeClaw](https://github.com/Tespera/weclaw)（在微信里和编程助手对话，作者接手维护）、[cswap](https://github.com/Tespera/cswap-menubar)（Claude Code 多账号菜单栏切换）、[倪海厦中医 Skill](https://github.com/Tespera/nihaisha-skill)、[Clawd 小螃蟹](https://github.com/Tespera/clawd-crab)、[GoldPrice](https://github.com/Tespera/GoldPrice)（Mac 状态栏金价）
+- 作者的其他开源项目（均为与 AI 协作完成）：[decision-kernel](https://github.com/Tespera/decision-kernel)（把 Claude Code 对话记录蒸馏成决策内核）、[mail-me-when-done](https://github.com/Tespera/mail-me-when-done)（AI 长任务完成后发邮件汇报）、[WeClaw](https://github.com/Tespera/weclaw)（在微信里和编程助手对话，作者接手维护）、[cswap](https://github.com/Tespera/cswap-menubar)（Claude Code 多账号菜单栏切换）、[MockAtlas](https://atlas.are.ink)（全球测试地址生成器，15 个国家，源码 https://github.com/Tespera/mock-atlas）、[倪海厦中医 Skill](https://github.com/Tespera/nihaisha-skill)、[Clawd 小螃蟹](https://github.com/Tespera/clawd-crab)、[GoldPrice](https://github.com/Tespera/GoldPrice)（Mac 状态栏金价）
 - 联系作者：are.ink@icloud.com
 - 订阅：https://are.ink/feed.xml
 - 站点地图：https://are.ink/sitemap.xml

@@ -33,13 +33,13 @@
     } catch (e) { }
   })();
 </script>
-  <meta name="generator" content="Gridea Pro 1.3.1">
+  <meta name="generator" content="Gridea Pro 0.0.0-dev">
   <title>从零构建 MCP 服务：让 AI 直接操作你的博客 | 述尔</title>
   
 <meta name="description" content="完整记录为 Gridea Pro 桌面博客客户端实现 MCP（Model Context Protocol）服务的过程：独立二进制还是子命令的架构取舍、复用 Service 层、危险操作二次确认，以及 mcp-go SDK 升级时踩到的三个版本陷阱。">
 <meta name="keywords" content="述尔, Eliauk, 产品经理, Product Manager, AI, FDE, Forward Deployed Engineer, Gridea Pro, Gridea, 静态博客, Static Blog, 静态博客客户端, Static Blog Client, Vibe Coding">
 <link rel="canonical" href="https://are.ink/post/building-mcp-service-for-gridea-pro/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从零构建 MCP 服务：让 AI 直接操作你的博客","url":"https://are.ink/post/building-mcp-service-for-gridea-pro/","description":"完整记录为 Gridea Pro 桌面博客客户端实现 MCP（Model Context Protocol）服务的过程：独立二进制还是子命令的架构取舍、复用 Service 层、危险操作二次确认，以及 mcp-go SDK 升级时踩到的三个版本陷阱。","image":"https://are.ink/post-images/building-mcp-service-for-gridea-pro-cover.webp","datePublished":"2026-02-13T13:58:00+08:00","dateModified":"2026-11-24T00:18:07+08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从零构建 MCP 服务：让 AI 直接操作你的博客","url":"https://are.ink/post/building-mcp-service-for-gridea-pro/","description":"完整记录为 Gridea Pro 桌面博客客户端实现 MCP（Model Context Protocol）服务的过程：独立二进制还是子命令的架构取舍、复用 Service 层、危险操作二次确认，以及 mcp-go SDK 升级时踩到的三个版本陷阱。","image":"https://are.ink/post-images/building-mcp-service-for-gridea-pro-cover.webp","datePublished":"2026-02-13T13:58:00-08:00","dateModified":"2026-11-24T00:18:07-08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://are.ink","name":"述尔","position":1},{"@type":"ListItem","item":"https://are.ink/post/building-mcp-service-for-gridea-pro/","name":"从零构建 MCP 服务：让 AI 直接操作你的博客","position":2}]}</script>
 <meta property="og:title" content="从零构建 MCP 服务：让 AI 直接操作你的博客">
 <meta property="og:description" content="完整记录为 Gridea Pro 桌面博客客户端实现 MCP（Model Context Protocol）服务的过程：独立二进制还是子命令的架构取舍、复用 Service 层、危险操作二次确认，以及 mcp-go SDK 升级时踩到的三个版本陷阱。">
@@ -391,7 +391,7 @@
       
       <span class="article-meta__sep">·</span>
       
-      <time class="article-meta__item" datetime="2026-02-13T13:58:00+08:00">2026 年 2 月 13 日</time>
+      <time class="article-meta__item" datetime="2026-02-13T13:58:00-08:00">2026 年 2 月 13 日</time>
       
       <span class="article-meta__sep">·</span>
       <span class="article-meta__item">13 分钟阅读</span>
@@ -415,7 +415,7 @@
 <p>🎯 <strong>有趣的是，你正在阅读的这篇文章，就是通过 MCP 服务由 AI 直接创建并发布的。</strong></p>
 </blockquote>
 <hr />
-<h2 id="-mcp">什么是 MCP？为什么它重要？</h2>
+<h2 id="什么是-mcp为什么它重要">什么是 MCP？为什么它重要？</h2>
 <p>MCP 是 Anthropic 推出的开放协议，全称 <strong>Model Context Protocol</strong>。简单来说，它定义了 AI 和外部工具之间的通信标准——就像 USB 统一了外设接口一样，MCP 统一了 AI 调用工具的方式。</p>
 <p>在 MCP 出现之前，每个 AI 应用都在造自己的轮子：OpenAI 有 Function Calling，LangChain 有 Agent Tools，各家互不兼容。MCP 的出现改变了这个局面：</p>
 <pre><code class="language-text">┌──────────────┐     stdio/SSE      ┌──────────────┐
@@ -435,11 +435,11 @@
 </code></pre>
 <p>对于 Gridea Pro 这样的桌面应用，MCP 意味着：<strong>你的博客客户端瞬间获得了 AI 超能力，而且不需要改动任何已有代码。</strong></p>
 <hr />
-<h2 id="-vs-">架构决策：独立二进制 vs 子命令</h2>
+<h2 id="架构决策独立二进制-vs-子命令">架构决策：独立二进制 vs 子命令</h2>
 <p>第一个需要做的决策是：MCP Server 应该怎么启动？</p>
-<h3 id="-a">方案 A：集成到主程序</h3>
+<h3 id="方案-a集成到主程序">方案 A：集成到主程序</h3>
 <p>把 MCP 功能塞进 Gridea Pro 主程序，通过 <code>gridea-pro mcp</code> 子命令启动。看起来优雅，但有个致命问题——Gridea Pro 基于 Wails 框架，主程序启动会初始化整个 GUI 环境。一个“无头”的 MCP 服务进程并不需要窗口系统。</p>
-<h3 id="-b">方案 B：独立二进制</h3>
+<h3 id="方案-b独立二进制">方案 B：独立二进制</h3>
 <p>编译一个轻量的 <code>gridea-mcp</code> 二进制。它只包含 Service 层和 MCP 协议处理，不依赖 Wails。</p>
 <pre><code class="language-bash">go build -o gridea-mcp ./backend/cmd/mcp
 </code></pre>
@@ -464,7 +464,7 @@
 }
 </code></pre>
 <hr />
-<h2 id="-service-">核心设计：复用 Service 层</h2>
+<h2 id="核心设计复用-service-层">核心设计：复用 Service 层</h2>
 <p>Gridea Pro 的后端架构是经典的分层模式：<code>Domain → Repository → Service → Facade</code>。MCP Server 直接复用 Service 层，<strong>零重复业务逻辑</strong>。</p>
 <p><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/building-mcp-service-for-gridea-pro-architecture.webp" alt="Gridea Pro MCP 架构：桌面端与独立的 gridea-mcp 二进制共用 Service 层、Repository 层和本地文件" /></p>
 <p>这意味着一个关键的设计原则：<strong>MCP 的 Tool Handler 只做协议转换，不写业务逻辑。</strong></p>
@@ -507,7 +507,7 @@ func deletePostHandler(s *service.PostService) server.ToolHandlerFunc {
 </code></pre>
 <p>这里有个有趣的发现：<code>RendererService</code> 的依赖注入用了 Setter 模式而不是构造函数注入。这在 GUI 模式下由 Wails 的 DI 容器管理，但在 MCP 模式下需要手动调用。<strong>架构的味道在这里泄露了。</strong> 如果有时间重构，应该把所有依赖都放到构造函数里。</p>
 <hr />
-<h2 id="heading">危险操作确认机制</h2>
+<h2 id="危险操作确认机制">危险操作确认机制</h2>
 <p>让 AI 操作你的博客，最怕的是什么？<strong>AI 一个手滑，把文章全删了。</strong></p>
 <p>所以我设计了一个“两步确认”机制。所有危险操作（删除、部署、修改配置）都需要 <code>confirm</code> 参数：</p>
 <pre><code class="language-go">func deletePostHandler(s *service.PostService) server.ToolHandlerFunc {
@@ -543,9 +543,9 @@ Call update_theme_config again with confirm=true to apply.
 </code></pre>
 <p>这个设计的精妙之处在于：<strong>AI 自己会“读懂”这个预览信息，然后向用户确认是否继续。</strong> 人类始终在回路中。</p>
 <hr />
-<h2 id="mcp-go-sdk-">踩坑记录：mcp-go SDK 的版本陷阱</h2>
+<h2 id="踩坑记录mcp-go-sdk-的版本陷阱">踩坑记录：mcp-go SDK 的版本陷阱</h2>
 <p>我们使用的是 <code>mark3labs/mcp-go</code> v0.8.x，这是 Go 生态最成熟的 MCP SDK。但在开发过程中踩了不少坑。</p>
-<h3 id="-1prompt--api-">坑 1：Prompt 参数 API 变化</h3>
+<h3 id="坑-1prompt-参数-api-变化">坑 1：Prompt 参数 API 变化</h3>
 <pre><code class="language-go">// ❌ 错误用法（文档过时）
 mcp.WithArgument(&quot;tone&quot;, 
     mcp.ArgumentDescription(&quot;The tone&quot;), 
@@ -556,7 +556,7 @@ mcp.WithArgument(&quot;tone&quot;,
     mcp.ArgumentDescription(&quot;The tone (default: casual)&quot;))
 </code></pre>
 <p><code>ArgumentDescription</code> 不是 <code>DefaultString</code>！这个 API 设计确实容易让人困惑。</p>
-<h3 id="-2resource-handler-">坑 2：Resource Handler 返回类型</h3>
+<h3 id="坑-2resource-handler-返回类型">坑 2：Resource Handler 返回类型</h3>
 <pre><code class="language-go">// ❌ 之前的心智模型：返回单个 ResourceContents
 return mcp.ResourceContents{...}, nil
 
@@ -569,7 +569,7 @@ return []mcp.ResourceContents{
     },
 }, nil
 </code></pre>
-<h3 id="-3tool-">坑 3：Tool 定义函数的参数传递</h3>
+<h3 id="坑-3tool-定义函数的参数传递">坑 3：Tool 定义函数的参数传递</h3>
 <p>最初的设计是把 Service 实例同时传给 Tool 定义函数和 Handler 函数：</p>
 <pre><code class="language-go">// 最初的写法
 s.mcpServer.AddTool(
@@ -583,7 +583,7 @@ s.mcpServer.AddTool(listPostsTool(), listPostsHandler(s.services.Post))
 </code></pre>
 <p><strong>教训：先写接口再写实现，不要让惯性驱动设计。</strong></p>
 <hr />
-<h2 id="prompts">Prompts：从“工具箱”到“智能工作流”</h2>
+<h2 id="prompts从工具箱到智能工作流">Prompts：从“工具箱”到“智能工作流”</h2>
 <p>MCP 不只是一个 Tool 集合。通过 <strong>Prompts</strong>，我们可以把散装的 Tools 编排成有意义的工作流。</p>
 <p>比如 <code>site_health_check</code> 这个 Prompt，它告诉 AI：</p>
 <blockquote>
@@ -599,7 +599,7 @@ s.mcpServer.AddTool(listPostsTool(), listPostsHandler(s.services.Post))
 </blockquote>
 <p>一个 Prompt，串联了 7 个 Tools，输出一份专业的诊断报告。<strong>这才是 MCP 的真正威力——不是单打独斗，而是协同作战。</strong></p>
 <hr />
-<h2 id="heading-1">最终成果</h2>
+<h2 id="最终成果">最终成果</h2>
 <table>
 <thead>
 <tr>
@@ -648,7 +648,7 @@ s.mcpServer.AddTool(listPostsTool(), listPostsHandler(s.services.Post))
 </ul>
 <p>AI 会自动调用对应的 Tools，完成整个工作流。</p>
 <hr />
-<h2 id="heading-2">写在最后</h2>
+<h2 id="写在最后">写在最后</h2>
 <p>MCP 不是银弹。它不会让你的应用变得更好——它只是让你的应用对 AI 可见、可操作、可编排。</p>
 <p>但光是这一点，就已经足够改变游戏规则了。</p>
 <p>当每个桌面应用都支持 MCP 时，AI 就不再是一个“对话框里的聊天机器人”，而是一个真正的<strong>数字助手</strong>——它能看到你的文件、理解你的数据、执行你的操作，而且在关键时刻还会停下来问你一句：&quot;确定要这样做吗？&quot;</p>
@@ -1239,6 +1239,6 @@ s.mcpServer.AddTool(listPostsTool(), listPostsHandler(s.services.Post))
 
 <!-- 统计脚本推迟到页面加载完成后再运行，不和首屏大图抢带宽（原在 SEO 设置的 GA / 百度统计 ID 字段） -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1SBXPCEK36');var _hmt=_hmt||[];window.addEventListener('load',function(){setTimeout(function(){['https://www.googletagmanager.com/gtag/js?id=G-1SBXPCEK36','https://hm.baidu.com/hm.js?4b792e215f23cf68ed571462a263feb3'].forEach(function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);});},0);});</script>
-<script>console.log("\n%c ✦ Gridea Pro v1.3.1 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

@@ -33,13 +33,13 @@
     } catch (e) { }
   })();
 </script>
-  <meta name="generator" content="Gridea Pro 1.3.1">
+  <meta name="generator" content="Gridea Pro 0.0.0-dev">
   <title>Wails 应用实战：重构 Boot 启动逻辑与原生菜单国际化最佳实践 | 述尔</title>
   
 <meta name="description" content="Gridea Pro 如何重构 Wails 桌面应用的 Boot 启动逻辑，以及原生菜单国际化的三次迭代：从后端硬编码、前后端共享 JSON，到运行时重构菜单，最后攻克 Wails 默认 Window 菜单无法汉化的问题。">
 <meta name="keywords" content="述尔, Eliauk, 产品经理, Product Manager, AI, FDE, Forward Deployed Engineer, Gridea Pro, Gridea, 静态博客, Static Blog, 静态博客客户端, Static Blog Client, Vibe Coding">
 <link rel="canonical" href="https://are.ink/post/wails-boot/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Wails 应用实战：重构 Boot 启动逻辑与原生菜单国际化最佳实践","url":"https://are.ink/post/wails-boot/","description":"Gridea Pro 如何重构 Wails 桌面应用的 Boot 启动逻辑，以及原生菜单国际化的三次迭代：从后端硬编码、前后端共享 JSON，到运行时重构菜单，最后攻克 Wails 默认 Window 菜单无法汉化的问题。","image":"https://are.ink/post-images/wails-boot-cover.webp","datePublished":"2026-02-28T14:04:39+08:00","dateModified":"2026-03-10T13:41:07+08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Wails 应用实战：重构 Boot 启动逻辑与原生菜单国际化最佳实践","url":"https://are.ink/post/wails-boot/","description":"Gridea Pro 如何重构 Wails 桌面应用的 Boot 启动逻辑，以及原生菜单国际化的三次迭代：从后端硬编码、前后端共享 JSON，到运行时重构菜单，最后攻克 Wails 默认 Window 菜单无法汉化的问题。","image":"https://are.ink/post-images/wails-boot-cover.webp","datePublished":"2026-02-28T14:04:39-08:00","dateModified":"2026-03-10T13:41:07-07:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://are.ink","name":"述尔","position":1},{"@type":"ListItem","item":"https://are.ink/post/wails-boot/","name":"Wails 应用实战：重构 Boot 启动逻辑与原生菜单国际化最佳实践","position":2}]}</script>
 <meta property="og:title" content="Wails 应用实战：重构 Boot 启动逻辑与原生菜单国际化最佳实践">
 <meta property="og:description" content="Gridea Pro 如何重构 Wails 桌面应用的 Boot 启动逻辑，以及原生菜单国际化的三次迭代：从后端硬编码、前后端共享 JSON，到运行时重构菜单，最后攻克 Wails 默认 Window 菜单无法汉化的问题。">
@@ -391,7 +391,7 @@
       
       <span class="article-meta__sep">·</span>
       
-      <time class="article-meta__item" datetime="2026-02-28T14:04:39+08:00">2026 年 2 月 28 日</time>
+      <time class="article-meta__item" datetime="2026-02-28T14:04:39-08:00">2026 年 2 月 28 日</time>
       
       <span class="article-meta__sep">·</span>
       <span class="article-meta__item">5 分钟阅读</span>
@@ -410,10 +410,10 @@
 
   <div class="article-content" id="articleContent">
     <p>在开发跨平台桌面应用时，菜单栏（Menu Bar）是用户体验的核心组成部分。Gridea Pro 作为一款基于 Wails 开发的现代化应用，近期对后端的启动逻辑（Boot）和菜单系统进行了深度重构。本文将分享这一过程中的技术决策、踩坑经验以及最终的最佳实践方案。</p>
-<h2 id="heading">背景：为什么重构？</h2>
+<h2 id="背景为什么重构">背景：为什么重构？</h2>
 <p>在早期的开发中，我们的 <code>boot.go</code> 承担了过多的职责：初始化配置、启动 Http Server、构建菜单、处理系统信号等。随着功能的增加，<code>buildMenu</code> 函数变得臃肿不堪，且菜单项不支持多语言（i18n），这与 Gridea Pro 全球化的目标不符。</p>
 <p>此外，Wails 默认的 <code>menu.WindowMenu()</code> 虽然方便，但其内部生成的 “Minimize”, “Zoom” 等标准菜单项无法被修改，导致无法汉化，这在中文环境下显得格格不入。</p>
-<h2 id="part-1-boot-">Part 1: Boot 代码的瘦身与解耦</h2>
+<h2 id="part-1-boot-代码的瘦身与解耦">Part 1: Boot 代码的瘦身与解耦</h2>
 <p>所有的重构都始于清理。我们将 <code>boot.go</code> 的职责进行了重新梳理：</p>
 <ol>
 <li><strong>Run 函数的纯粹化</strong>：<code>Run</code> 函数现在只负责核心依赖的注入（如 <code>embed.FS</code>）和生命周期的管理。</li>
@@ -436,22 +436,22 @@ func Run(assets embed.FS) {
     })
 }
 </code></pre>
-<h2 id="part-2--i18n-">Part 2: 菜单国际化 (i18n) 的三次迭代</h2>
+<h2 id="part-2-菜单国际化-i18n-的三次迭代">Part 2: 菜单国际化 (i18n) 的三次迭代</h2>
 <p>菜单的国际化是我们遇到的最大挑战。由于 Wails 的菜单是在 Go 后端构建的，而应用的语言设置存储在前端（Vue + i18n），两者之间存在天然的隔阂。</p>
-<h3 id="-av1">方案 A：后端硬编码（V1）</h3>
+<h3 id="方案-a后端硬编码v1">方案 A：后端硬编码（V1）</h3>
 <p>最早的方案是在 Go 代码中硬编码中文菜单。</p>
 <ul>
 <li><strong>优点</strong>：实现简单。</li>
 <li><strong>缺点</strong>：不支持英文环境，完全不可扩展。</li>
 </ul>
-<h3 id="-b-jsonv2---">方案 B：前后端共享 JSON（V2 - 激进尝试）</h3>
+<h3 id="方案-b前后端共享-jsonv2-激进尝试">方案 B：前后端共享 JSON（V2 - 激进尝试）</h3>
 <p>为了统一维护翻译，我们尝试了 “Single Source of Truth” 方案：</p>
 <ul>
 <li>在 <code>main.go</code> 中使用 <code>//go:embed</code> 将前端的 <code>locales/*.json</code> 嵌入到二进制中。</li>
 <li>启动时解析这些 JSON，提取 <code>nativeMenu</code> 字段。</li>
 <li><strong>遇到的问题</strong>：前端 JSON 使用 <code>camelCase</code> (如 <code>fileNewPost</code>)，而后端习惯 <code>dot.notation</code> (<code>file.newPost</code>)。我们需要维护一个复杂的映射表，且 JSON 解析在启动时有微小的性能损耗，最重要的是，这种隐式的依赖增加了架构的脆弱性。</li>
 </ul>
-<h3 id="-c--v3---">方案 C：回归本源 + 运行时重构（V3 - 最终方案）</h3>
+<h3 id="方案-c回归本源-运行时重构v3-最终方案">方案 C：回归本源 + 运行时重构（V3 - 最终方案）</h3>
 <p>最终，我们回退到了在 Go 端维护翻译 map 的方案，但加上了<strong>动态运行时切换</strong>的能力。</p>
 <p><strong>核心实现：</strong></p>
 <ol>
@@ -479,7 +479,7 @@ wailsRuntime.EventsOn(ctx, &quot;app:change-locale&quot;, func(data ...interface
     }
 })
 </code></pre>
-<h2 id="part-3--window-">Part 3: 攻克 Window 菜单的汉化难点</h2>
+<h2 id="part-3-攻克-window-菜单的汉化难点">Part 3: 攻克 Window 菜单的汉化难点</h2>
 <p>Wails 提供的 <code>menu.WindowMenu()</code> 是一个原生封装，无法修改文本。为了实现 “最小化”、“缩放” 等标准功能的国际化，我们要<strong>手动构建 Window 菜单</strong>：</p>
 <pre><code class="language-go">// 放弃 menu.WindowMenu()，手动构建：
 windowMenu := appMenu.AddSubmenu(T(&quot;window&quot;))
@@ -498,7 +498,7 @@ windowMenu.AddText(T(&quot;window.zoom&quot;), nil, func(_ *menu.CallbackData) {
 // ... 其他窗口操作
 </code></pre>
 <p>通过调用 <code>wailsRuntime.WindowMinimise</code> 等 API，我们完美复刻了原生菜单的功能，同时拥有了完全的翻译控制权。</p>
-<h2 id="heading-1">总结</h2>
+<h2 id="总结">总结</h2>
 <p>这次重构不仅解决了遗留的技术债，更建立了一套可持续扩展的菜单架构：</p>
 <ol>
 <li><strong>架构清晰</strong>：Boot 逻辑与 UI 构建分离。</li>
@@ -1072,6 +1072,6 @@ windowMenu.AddText(T(&quot;window.zoom&quot;), nil, func(_ *menu.CallbackData) {
 
 <!-- 统计脚本推迟到页面加载完成后再运行，不和首屏大图抢带宽（原在 SEO 设置的 GA / 百度统计 ID 字段） -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1SBXPCEK36');var _hmt=_hmt||[];window.addEventListener('load',function(){setTimeout(function(){['https://www.googletagmanager.com/gtag/js?id=G-1SBXPCEK36','https://hm.baidu.com/hm.js?4b792e215f23cf68ed571462a263feb3'].forEach(function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);});},0);});</script>
-<script>console.log("\n%c ✦ Gridea Pro v1.3.1 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

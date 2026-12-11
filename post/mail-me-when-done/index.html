@@ -33,13 +33,13 @@
     } catch (e) { }
   })();
 </script>
-  <meta name="generator" content="Gridea Pro 1.3.1">
+  <meta name="generator" content="Gridea Pro 0.0.0-dev">
   <title>我把 Mac 里沉睡的邮局，改造成了 Claude 的深夜汇报系统 | 述尔</title>
   
 <meta name="description" content="让 Claude Code 跑完深夜长任务后，用 macOS 自带的 Postfix 给你发一封 HTML 邮件汇报。本文讲 Postfix 中继配置、汇报技能的设计，以及如何让 Claude 自己判断何时该发邮件；完整配置已开源为 mail-me-when-done。">
 <meta name="keywords" content="述尔, Eliauk, 产品经理, Product Manager, AI, FDE, Forward Deployed Engineer, Gridea Pro, Gridea, 静态博客, Static Blog, 静态博客客户端, Static Blog Client, Vibe Coding">
 <link rel="canonical" href="https://are.ink/post/mail-me-when-done/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"我把 Mac 里沉睡的邮局，改造成了 Claude 的深夜汇报系统","url":"https://are.ink/post/mail-me-when-done/","description":"让 Claude Code 跑完深夜长任务后，用 macOS 自带的 Postfix 给你发一封 HTML 邮件汇报。本文讲 Postfix 中继配置、汇报技能的设计，以及如何让 Claude 自己判断何时该发邮件；完整配置已开源为 mail-me-when-done。","image":"https://are.ink/post-images/mail-me-when-done.webp","datePublished":"2026-08-14T12:40:00+08:00","dateModified":"2026-11-16T00:35:45+08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"我把 Mac 里沉睡的邮局，改造成了 Claude 的深夜汇报系统","url":"https://are.ink/post/mail-me-when-done/","description":"让 Claude Code 跑完深夜长任务后，用 macOS 自带的 Postfix 给你发一封 HTML 邮件汇报。本文讲 Postfix 中继配置、汇报技能的设计，以及如何让 Claude 自己判断何时该发邮件；完整配置已开源为 mail-me-when-done。","image":"https://are.ink/post-images/mail-me-when-done.webp","datePublished":"2026-08-14T12:40:00-07:00","dateModified":"2026-11-16T00:35:45-08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://are.ink","name":"述尔","position":1},{"@type":"ListItem","item":"https://are.ink/post/mail-me-when-done/","name":"我把 Mac 里沉睡的邮局，改造成了 Claude 的深夜汇报系统","position":2}]}</script>
 <meta property="og:title" content="我把 Mac 里沉睡的邮局，改造成了 Claude 的深夜汇报系统">
 <meta property="og:description" content="让 Claude Code 跑完深夜长任务后，用 macOS 自带的 Postfix 给你发一封 HTML 邮件汇报。本文讲 Postfix 中继配置、汇报技能的设计，以及如何让 Claude 自己判断何时该发邮件；完整配置已开源为 mail-me-when-done。">
@@ -391,7 +391,7 @@
       
       <span class="article-meta__sep">·</span>
       
-      <time class="article-meta__item" datetime="2026-08-14T12:40:00+08:00">2026 年 8 月 14 日</time>
+      <time class="article-meta__item" datetime="2026-08-14T12:40:00-07:00">2026 年 8 月 14 日</time>
       
       <span class="article-meta__sep">·</span>
       <span class="article-meta__item">8 分钟阅读</span>
@@ -409,7 +409,7 @@
   
 
   <div class="article-content" id="articleContent">
-    <h2 id="heading">先看效果</h2>
+    <h2 id="先看效果">先看效果</h2>
 <p>下班前给 Claude Code 留一句话：</p>
 <blockquote>
 <p>把这批测试全跑一遍，失败的修掉，做完邮件通知我。</p>
@@ -424,7 +424,7 @@ cd mail-me-when-done
 </code></pre>
 <p>向导会让你选邮箱服务商（QQ/Foxmail、163、126、Gmail、Outlook、iCloud、阿里云、自定义 SMTP 都支持）、填授权码，然后自动配置 Postfix、安装技能、发一封测试邮件。收到测试邮件就算装完了。技能装给 Claude Code 还是 Codex（ChatGPT）由向导询问，两个都装也行；其他 AI 工具（Cursor、Gemini CLI 之类）也能用——它说到底就是一份说明书加一个发送脚本，照 README 手动放进对应目录即可。</p>
 <p>下面说说这东西是怎么来的。</p>
-<h2 id="heading-1">起因是一行提示</h2>
+<h2 id="起因是一行提示">起因是一行提示</h2>
 <p>我的终端每次打开都有这么一行：</p>
 <p><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/mail-me-when-done-terminal.webp" alt="You have new mail" /></p>
 <p>挂了快一个月。它不烦人，就安安静静待在那，像旅馆前台给你留了张字条。但心里始终有个疑问：我从没在这台 Mac 上装过任何邮件服务，谁在给我的终端发邮件？</p>
@@ -441,10 +441,10 @@ cd mail-me-when-done
 <p>每台 Mac 都有。它由 launchd 按需拉起，平时不运行，有邮件要投递才醒，投完接着睡。默认只监听本机回环（<code>inet_interfaces = loopback-only</code>），不对外开放任何端口。它存在的原因是 Unix 的老传统：系统进程有话要说就发邮件——cron 出错、磁盘配额满了，都走这条路。只是到了个人电脑时代，没人再看这个信箱，它就一直闲着。</p>
 <p>知道它的存在之后，我顺嘴多问了一句：这东西有可玩性吗，能拿来做点什么有趣的事？Claude 列了几个玩法——本地开发时当“邮件黑洞”测试注册邮件、用邮件管道触发脚本……但排在第一的最实用：配一个“中继”，让本机任何脚本都能一行命令发真邮件到手机上。这是老派 Unix 服务器的标准玩法，服务器出事了给管理员发信，搬到笔记本上照样成立。</p>
 <p>“发真邮件到手机上”——看到这几个字，我想起了一个一直没解决的问题。</p>
-<h2 id="heading-2">我的问题：深夜任务是个黑箱</h2>
+<h2 id="我的问题深夜任务是个黑箱">我的问题：深夜任务是个黑箱</h2>
 <p>我经常下班前丢给 Claude Code 一个长任务，第二天早上回来开盲盒。中间这十几个小时是全黑的：做完了没有、卡在哪、做到什么程度，一概不知道。</p>
 <p>Claude Code 本身会写总结、会截图，缺的只是把这些东西送到我手机上的通道。现在通道有了。</p>
-<h2 id="-postfix-">配置 Postfix 中继</h2>
+<h2 id="配置-postfix-中继">配置 Postfix 中继</h2>
 <p>先说为什么不能让 Postfix 直接往外发。家用网络没有固定 IP，也没有 SPF/DKIM 这些发件方身份记录，直发的邮件在收件服务器眼里和垃圾邮件没有区别，基本必进垃圾箱。正确做法是让 Postfix 把信转交给正规邮件服务商的 SMTP 服务器代发，这个配置叫中继（relay）。</p>
 <p>以 QQ 邮箱为例，手动配置是四步。<code>install.sh</code> 自动做的也就是这些事，想理解原理的往下看，想直接用的跳到下一节。</p>
 <p><strong>第一步，拿授权码。</strong> 网页版 QQ 邮箱 → 设置 → 账号 → 开启 SMTP 服务，生成授权码。这是给客户端用的专用密码，不是 QQ 密码，可以随时吊销。</p>
@@ -472,7 +472,7 @@ sudo postmap hash:/etc/postfix/generic
 <p>几秒后手机震了一下。诞生于半个世纪前的 <code>mail</code> 命令，把信送进了我的 QQ 邮箱。</p>
 <p>查投递状态用 <code>mailq</code>：队列空了就是已交给 QQ 服务器；有滞留条目会写明原因，535 是授权码错误。不要指望系统日志——macOS 的统一日志默认不记录 mail 相关条目，<code>/var/log/mail.log</code> 也不存在，我在这上面浪费过时间。</p>
 <p>安全上三点，都别跳过：授权码只存在 root 600 的文件里，不要写进任何脚本；<code>inet_interfaces = loopback-only</code> 是默认值，不要改——对外开放的邮件中继在公网上几小时内就会被扫描到，拿去发垃圾邮件；macOS 大版本升级可能重置 <code>main.cf</code>，重跑一遍配置即可。</p>
-<h2 id="-claude-">让 Claude 会发报告</h2>
+<h2 id="让-claude-会发报告">让 Claude 会发报告</h2>
 <p>剩下的工作是两个文件。</p>
 <p>一个是渲染脚本 <code>send_report.py</code>。Claude 写的报告是 Markdown，要变成邮件里的富文本。邮件的 HTML 和网页的 HTML 是两回事，有三个问题必须处理：</p>
 <ol>
@@ -487,7 +487,7 @@ sudo postmap hash:/etc/postfix/generic
 <li>没验证过的结论必须标“未验证”。这封邮件没法当场追问，不能掺水。</li>
 </ul>
 <p>这两个文件加上安装脚本，就是开头那个仓库的全部内容。</p>
-<h2 id="heading-3">再进一步：连那句话都不用说</h2>
+<h2 id="再进一步连那句话都不用说">再进一步：连那句话都不用说</h2>
 <p>用了几天之后我发现自己经常忘了说“做完邮件通知我”。索性把判断也交给 Claude——在全局 <code>~/.claude/CLAUDE.md</code> 里加一条规则：</p>
 <pre><code class="language-markdown">## 长程任务自动邮件汇报
 
@@ -501,7 +501,7 @@ sudo postmap hash:/etc/postfix/generic
 </code></pre>
 <p>这条规则解决的是“该不该发”的判断问题。你真正关心的其实不是任务大小，而是<strong>你能不能看到对话里的汇报</strong>：人在屏幕前，对话里说清楚就行，邮件反而是噪音；人已经下班走了，对话里写得再详细也是白写。但 Claude 感知不到你人在不在，所以判据必须换成它能真实测量的东西——任务自主跑了多久、期间你有没有说话。跑了半小时你都没吭声，基本就是走了，该发邮件；你一直在旁边盯着改需求，那就不发。</p>
 <p>配上这条规则，整套系统才算闭环：短任务当面汇报，长任务邮件汇报，全程不用你操心通知方式。</p>
-<h2 id="heading-4">结语</h2>
+<h2 id="结语">结语</h2>
 <p>Postfix 的前身 Sendmail 诞生于 1983 年，<code>mail</code> 命令更是能追到 1970 年代的贝尔实验室。这些比我岁数还大的 Unix 基建，安安静静在每台 Mac 里躺了十几年，等来的第一份正经工作，是给一个 2026 年的 AI 当邮差。</p>
 <p>老古董和新智能之间，原来只隔一个授权码。</p>
 <p>你 Mac 里的那个邮局也睡了很多年了。要不要叫醒它试试？</p>
@@ -1095,6 +1095,6 @@ sudo postmap hash:/etc/postfix/generic
 
 <!-- 统计脚本推迟到页面加载完成后再运行，不和首屏大图抢带宽（原在 SEO 设置的 GA / 百度统计 ID 字段） -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1SBXPCEK36');var _hmt=_hmt||[];window.addEventListener('load',function(){setTimeout(function(){['https://www.googletagmanager.com/gtag/js?id=G-1SBXPCEK36','https://hm.baidu.com/hm.js?4b792e215f23cf68ed571462a263feb3'].forEach(function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);});},0);});</script>
-<script>console.log("\n%c ✦ Gridea Pro v1.3.1 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

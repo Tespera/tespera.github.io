@@ -33,13 +33,13 @@
     } catch (e) { }
   })();
 </script>
-  <meta name="generator" content="Gridea Pro 1.3.1">
+  <meta name="generator" content="Gridea Pro 0.0.0-dev">
   <title>从零实现 CDN 图床：Gridea Pro 如何让图片管理彻底自动化 | 述尔</title>
   
 <meta name="description" content="静态博客仓库被图片撑到几百 MB、海外访问又慢？本文介绍 Gridea Pro 如何把图片自动上传到 CDN 图床：路径模板、保持目录结构、智能去重、单文件失败不中断部署，以及为什么不在编辑器里实时上传。">
 <meta name="keywords" content="述尔, Eliauk, 产品经理, Product Manager, AI, FDE, Forward Deployed Engineer, Gridea Pro, Gridea, 静态博客, Static Blog, 静态博客客户端, Static Blog Client, Vibe Coding">
 <link rel="canonical" href="https://are.ink/post/gridea-pro-cdn/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从零实现 CDN 图床：Gridea Pro 如何让图片管理彻底自动化","url":"https://are.ink/post/gridea-pro-cdn/","description":"静态博客仓库被图片撑到几百 MB、海外访问又慢？本文介绍 Gridea Pro 如何把图片自动上传到 CDN 图床：路径模板、保持目录结构、智能去重、单文件失败不中断部署，以及为什么不在编辑器里实时上传。","image":"https://are.ink/post-images/gridea-pro-cdn-cover.webp","datePublished":"2026-03-12T20:00:00+08:00","dateModified":"2026-03-15T22:24:25+08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"从零实现 CDN 图床：Gridea Pro 如何让图片管理彻底自动化","url":"https://are.ink/post/gridea-pro-cdn/","description":"静态博客仓库被图片撑到几百 MB、海外访问又慢？本文介绍 Gridea Pro 如何把图片自动上传到 CDN 图床：路径模板、保持目录结构、智能去重、单文件失败不中断部署，以及为什么不在编辑器里实时上传。","image":"https://are.ink/post-images/gridea-pro-cdn-cover.webp","datePublished":"2026-03-12T20:00:00-07:00","dateModified":"2026-03-15T22:24:25-07:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://are.ink","name":"述尔","position":1},{"@type":"ListItem","item":"https://are.ink/post/gridea-pro-cdn/","name":"从零实现 CDN 图床：Gridea Pro 如何让图片管理彻底自动化","position":2}]}</script>
 <meta property="og:title" content="从零实现 CDN 图床：Gridea Pro 如何让图片管理彻底自动化">
 <meta property="og:description" content="静态博客仓库被图片撑到几百 MB、海外访问又慢？本文介绍 Gridea Pro 如何把图片自动上传到 CDN 图床：路径模板、保持目录结构、智能去重、单文件失败不中断部署，以及为什么不在编辑器里实时上传。">
@@ -391,7 +391,7 @@
       
       <span class="article-meta__sep">·</span>
       
-      <time class="article-meta__item" datetime="2026-03-12T20:00:00+08:00">2026 年 3 月 12 日</time>
+      <time class="article-meta__item" datetime="2026-03-12T20:00:00-07:00">2026 年 3 月 12 日</time>
       
       <span class="article-meta__sep">·</span>
       <span class="article-meta__item">8 分钟阅读</span>
@@ -417,7 +417,7 @@
 <p>有的。CDN 加速。</p>
 <p>这篇文章聊聊 Gridea Pro CDN 这个功能的设计思路、核心决策，以及我们对「好的图片管理体验」的理解。</p>
 <hr />
-<h2 id="-cdn">一、有没有 CDN，到底差在哪</h2>
+<h2 id="一有没有-cdn到底差在哪">一、有没有 CDN，到底差在哪</h2>
 <p>先澄清一个认知：<strong>没有 CDN，图片也是能正常显示的。</strong> 部署时图片会跟着 HTML 一起推到托管平台，访问时不会加载不出来图片，只是很慢，当然有时候也可能裂图。</p>
 <p>那 CDN 解决的是什么？</p>
 <p>两件事：</p>
@@ -434,7 +434,7 @@
 <p>但是，很麻烦，对吧？</p>
 <p><strong>这就不应该是用户操心的事。</strong></p>
 <hr />
-<h2 id="heading">二、我们想要的最终体验</h2>
+<h2 id="二我们想要的最终体验">二、我们想要的最终体验</h2>
 <p>在动手之前，我们先定义了理想的用户体验：</p>
 <blockquote>
 <p>用户只需要做一次配置（填个 Token、选个路径模式），之后每次部署时，图片自动上传到 CDN 仓库，HTML 中的路径自动替换为 CDN 地址，全程无感。</p>
@@ -449,8 +449,8 @@
 <p>同时有一个硬约束：<strong>本地预览不能受影响</strong>。预览时图片必须继续走本地路径，只有部署上线后才使用 CDN 地址。</p>
 <p>为什么这么做呢？就是为了本地预览时更快，部署到线上时自动经过 CDN 加速。</p>
 <hr />
-<h2 id="heading-1">三、设计过程中的几个关键决策</h2>
-<h3 id="heading-2">决策一：路径模板，给用户可控的灵活度</h3>
+<h2 id="三设计过程中的几个关键决策">三、设计过程中的几个关键决策</h2>
+<h3 id="决策一路径模板给用户可控的灵活度">决策一：路径模板，给用户可控的灵活度</h3>
 <p>图片上传到 CDN 仓库后放在哪？全堆在根目录显然不行，文件多了就是灾难。</p>
 <p>我们参考了 uPic、PicGo 等成熟图床工具的做法，设计了<strong>路径模板变量系统</strong>。用户可以用变量组合出自己想要的目录结构：</p>
 <table>
@@ -502,24 +502,24 @@ blog/images/{year}/{month}/{filename}{.suffix}    → blog/images/2026/03/cover.
 </code></pre>
 <p>也留了「自定义」选项，高级用户可以随意组合。</p>
 <p>这样做的好处是：对于只想快速配好的用户，选一个预设就行；对于有强迫症的用户，路径完全可控。</p>
-<h3 id="heading-3">决策二：批量上传保持原始结构——一个差点踩进去的坑</h3>
+<h3 id="决策二批量上传保持原始结构一个差点踩进去的坑">决策二：批量上传保持原始结构——一个差点踩进去的坑</h3>
 <p>最初我们的想法是：部署时批量上传也用路径模板来决定每个文件的远程路径。但仔细推演了一遍，发现有严重问题——</p>
 <p>假设模板是 <code>{year}/{month}/{filename}{.suffix}</code>。1 月份部署时图片传到了 <code>2026/01/</code> 下，CDN 地址也带上了 <code>2026/01</code> 前缀。到了 3 月份再部署，前缀变成 <code>2026/03</code>，<strong>所有旧文章里的图片链接全部失效</strong>。</p>
 <p>这是个很隐蔽的坑。如果没有提前想到，等用户用了几个月才发现旧图片打不开，那就是灾难性的体验问题。</p>
 <p><strong>最终方案</strong>：批量部署上传时，完全保持原始目录结构（<code>post-images/xx</code>、<code>images/xx</code>、<code>media/xx</code>），直接映射到 CDN 仓库根目录。路径模板只用在测试上传和未来的编辑器内单图上传场景。</p>
 <p>这样，无论何时部署，<code>/post-images/cover.png</code> 永远对应同一个 CDN 地址，路径稳定，不受时间影响。</p>
-<h3 id="heading-4">决策三：智能去重，不做无用功</h3>
+<h3 id="决策三智能去重不做无用功">决策三：智能去重，不做无用功</h3>
 <p>每次部署都会扫描所有媒体目录，但绝大多数文件上次已经上传过了。如果每次都重新上传，既浪费时间又浪费 API 配额。</p>
 <p>我们的做法是：上传前先计算本地文件的内容指纹，与远程仓库中的文件指纹比对。<strong>内容相同则跳过，内容不同或文件不存在才上传。</strong></p>
 <p>这意味着，即使你的博客有 200 张图片，如果这次只新增了 3 张，实际只会上传 3 个文件。部署速度几乎不受历史图片数量的影响。</p>
-<h3 id="heading-5">决策四：单文件失败不中断部署</h3>
+<h3 id="决策四单文件失败不中断部署">决策四：单文件失败不中断部署</h3>
 <p>部署是用户等了很久才触发的操作。如果因为一张图片上传失败（比如网络抖动）就整个中断，让用户重新来过，体验太差了。</p>
 <p>我们选择了<strong>柔性策略</strong>：单个文件上传失败只记录日志继续执行，不中断部署流程。用户可以在部署日志中看到哪些文件失败了，下次部署时会自动重试（因为去重机制检测到文件不存在，会重新上传）。</p>
-<h3 id="heading-6">决策五：有并发但克制</h3>
+<h3 id="决策五有并发但克制">决策五：有并发但克制</h3>
 <p>多个文件可以并行上传，提升速度。但并发不是越多越好——GitHub API 有速率限制，短时间内请求过密会被拒绝。</p>
 <p>我们设定了 <strong>5 并发</strong>的上限。这个数字是在速度和稳定性之间找到的平衡点：比串行快了数倍，但不至于触发限流。</p>
 <hr />
-<h2 id="heading-7">四、完整的工作流程</h2>
+<h2 id="四完整的工作流程">四、完整的工作流程</h2>
 <p>配置完成后，用户的日常写作体验是这样的：</p>
 <pre><code>1. 打开编辑器，写文章，拖入图片
    → 图片保存到本地 post-images/ 目录
@@ -542,14 +542,14 @@ blog/images/{year}/{month}/{filename}{.suffix}    → blog/images/2026/03/cover.
 <p><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/gridea-pro-cdn-flow.webp" alt="Gridea Pro CDN 图床工作流：写作、预览、部署时自动改写地址并增量上传，读者从 jsDelivr 加载图片" /></p>
 <p>全程只需要一次点击。没有手动上传，没有路径拼接，没有遗漏担忧。</p>
 <hr />
-<h2 id="heading-8">五、前端体验的细节打磨</h2>
+<h2 id="五前端体验的细节打磨">五、前端体验的细节打磨</h2>
 <p>功能做对了只是及格，体验做好了才是满分。我们在 UI 上也花了一些心思。</p>
 <p><strong>Token 输入框</strong>：默认密码遮盖，旁边有眼睛图标切换可见性。一个小细节，但在演示或录屏时能避免泄露敏感信息。</p>
 <p><strong>保存路径选择</strong>：下拉框提供 4 个预设方案，底部有「自定义」选项。选择自定义后展开输入框，下方提示支持的变量列表。既照顾新手，也给老手留空间。</p>
 <p><strong>测试上传按钮</strong>：配置完点一下，立即上传一个测试文件到 CDN 仓库，成功后 toast 显示完整的 CDN 访问 URL。<strong>先保存配置再测试</strong>，保证测试用的是最新配置。按钮只在满足条件时显示（CDN 已启用 + Token 已填写），避免无效操作。</p>
 <p><strong>提示信息</strong>：用主题色柔和呈现，简明扼要地告知用户「部署时将自动上传媒体文件」，不制造焦虑，给人信心。</p>
 <hr />
-<h2 id="heading-9">六、架构上的考量</h2>
+<h2 id="六架构上的考量">六、架构上的考量</h2>
 <p>在 Gridea Pro 的分层架构中，CDN 功能横跨了多个层次：</p>
 <ul>
 <li><strong>领域层</strong>定义了 CDN 配置的数据结构（仓库信息、Token、路径模板）</li>
@@ -560,7 +560,7 @@ blog/images/{year}/{month}/{filename}{.suffix}    → blog/images/2026/03/cover.
 </ul>
 <p>这样的分层让每个职责都清晰独立。URL 重写不关心文件怎么上传，上传服务不关心 HTML 怎么渲染，部署流程只负责编排顺序。未来如果要支持更多 CDN 提供商（比如阿里云 OSS、七牛云），只需要在上传服务层新增实现，其他层完全不用动。</p>
 <hr />
-<h2 id="heading-10">七、为什么不在编辑器里实时上传</h2>
+<h2 id="七为什么不在编辑器里实时上传">七、为什么不在编辑器里实时上传</h2>
 <p>有人可能会问：为什么不在编辑器里粘贴图片时就实时上传到 CDN？</p>
 <p>这确实是更理想的体验，PicGo 就是这么做的。但我们有意把它放到了下一阶段：</p>
 <ol>
@@ -570,7 +570,7 @@ blog/images/{year}/{month}/{filename}{.suffix}    → blog/images/2026/03/cover.
 </ol>
 <p>值得一提的是，路径模板系统的设计已经为这个场景做了预留——它可以为每个文件生成独立的远程路径，正是编辑器内单图上传需要的能力。</p>
 <hr />
-<h2 id="heading-11">八、结语</h2>
+<h2 id="八结语">八、结语</h2>
 <p>CDN 图床解决的不是「图片能不能显示」的问题，而是「图片能不能又快又省心地显示」的问题。</p>
 <p>仓库体积控制、全球加速访问、自动化上传——这三件事单拿出来都不新鲜，但把它们串成一条无感的链路，让用户只需点一次部署按钮，剩下的全自动完成，这才是我们想做到的。</p>
 <p>好的工具应该是透明的——你感受不到它的存在，但它在背后把一切都安排好了。写博客应该专注在内容上，而不是和基础设施搏斗。</p>
@@ -1138,6 +1138,6 @@ blog/images/{year}/{month}/{filename}{.suffix}    → blog/images/2026/03/cover.
 
 <!-- 统计脚本推迟到页面加载完成后再运行，不和首屏大图抢带宽（原在 SEO 设置的 GA / 百度统计 ID 字段） -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1SBXPCEK36');var _hmt=_hmt||[];window.addEventListener('load',function(){setTimeout(function(){['https://www.googletagmanager.com/gtag/js?id=G-1SBXPCEK36','https://hm.baidu.com/hm.js?4b792e215f23cf68ed571462a263feb3'].forEach(function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);});},0);});</script>
-<script>console.log("\n%c ✦ Gridea Pro v1.3.1 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

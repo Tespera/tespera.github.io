@@ -33,13 +33,13 @@
     } catch (e) { }
   })();
 </script>
-  <meta name="generator" content="Gridea Pro 1.3.1">
+  <meta name="generator" content="Gridea Pro 0.0.0-dev">
   <title>Gridea Pro Jinja2 主题开发完全指南：从踩坑到精通 | 述尔</title>
   
 <meta name="description" content="Gridea Pro Jinja2 主题开发完全指南：主题目录结构、config.json、模板可用的全部数据变量，以及 Pongo2 与 Python Jinja2 的语法差异和兼容性陷阱，帮你从零写出一个零报错的博客主题。">
 <meta name="keywords" content="述尔, Eliauk, 产品经理, Product Manager, AI, FDE, Forward Deployed Engineer, Gridea Pro, Gridea, 静态博客, Static Blog, 静态博客客户端, Static Blog Client, Vibe Coding">
 <link rel="canonical" href="https://are.ink/post/gridea-pro-jinja2-theme-dev-guide/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Gridea Pro Jinja2 主题开发完全指南：从踩坑到精通","url":"https://are.ink/post/gridea-pro-jinja2-theme-dev-guide/","description":"Gridea Pro Jinja2 主题开发完全指南：主题目录结构、config.json、模板可用的全部数据变量，以及 Pongo2 与 Python Jinja2 的语法差异和兼容性陷阱，帮你从零写出一个零报错的博客主题。","image":"https://are.ink/post-images/gridea-pro-jinja2-theme-dev-guide-cover.webp","datePublished":"2026-02-28T19:15:00+08:00","dateModified":"2026-03-10T13:41:07+08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Gridea Pro Jinja2 主题开发完全指南：从踩坑到精通","url":"https://are.ink/post/gridea-pro-jinja2-theme-dev-guide/","description":"Gridea Pro Jinja2 主题开发完全指南：主题目录结构、config.json、模板可用的全部数据变量，以及 Pongo2 与 Python Jinja2 的语法差异和兼容性陷阱，帮你从零写出一个零报错的博客主题。","image":"https://are.ink/post-images/gridea-pro-jinja2-theme-dev-guide-cover.webp","datePublished":"2026-02-28T19:15:00-08:00","dateModified":"2026-03-10T13:41:07-07:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://are.ink","name":"述尔","position":1},{"@type":"ListItem","item":"https://are.ink/post/gridea-pro-jinja2-theme-dev-guide/","name":"Gridea Pro Jinja2 主题开发完全指南：从踩坑到精通","position":2}]}</script>
 <meta property="og:title" content="Gridea Pro Jinja2 主题开发完全指南：从踩坑到精通">
 <meta property="og:description" content="Gridea Pro Jinja2 主题开发完全指南：主题目录结构、config.json、模板可用的全部数据变量，以及 Pongo2 与 Python Jinja2 的语法差异和兼容性陷阱，帮你从零写出一个零报错的博客主题。">
@@ -391,7 +391,7 @@
       
       <span class="article-meta__sep">·</span>
       
-      <time class="article-meta__item" datetime="2026-02-28T19:15:00+08:00">2026 年 2 月 28 日</time>
+      <time class="article-meta__item" datetime="2026-02-28T19:15:00-08:00">2026 年 2 月 28 日</time>
       
       <span class="article-meta__sep">·</span>
       <span class="article-meta__item">17 分钟阅读</span>
@@ -413,7 +413,7 @@
 <p>本文基于一次完整的 EJS 到 Jinja2 主题迁移实战（amore 主题），系统性地总结了所有已知的兼容性陷阱和最佳实践，帮助你从零开始写出一个零报错的 Jinja2 主题。</p>
 <!-- more -->
 <hr />
-<h2 id="heading">一、主题目录结构</h2>
+<h2 id="一主题目录结构">一、主题目录结构</h2>
 <p>一个标准的 Jinja2 主题目录结构如下：</p>
 <pre><code>themes/my-theme/
 |-- config.json              # 主题配置文件
@@ -449,7 +449,7 @@
         |-- scripts.html     # 公共脚本
         +-- reading-progress.html # 阅读进度条
 </code></pre>
-<h3 id="configjson-">config.json 配置</h3>
+<h3 id="configjson-配置">config.json 配置</h3>
 <pre><code class="language-json">{
   &quot;name&quot;: &quot;My Theme&quot;,
   &quot;version&quot;: &quot;1.0.0&quot;,
@@ -470,9 +470,9 @@
 <p><strong>关键</strong>：<code>&quot;engine&quot;: &quot;jinja2&quot;</code> 是必须的，它告诉 Gridea Pro 使用 Pongo2 引擎而非 EJS。</p>
 </blockquote>
 <hr />
-<h2 id="heading-1">二、模板数据上下文</h2>
+<h2 id="二模板数据上下文">二、模板数据上下文</h2>
 <p>Gridea Pro 会向模板注入以下数据变量，你可以在任何模板中直接使用：</p>
-<h3 id="heading-2">全局变量</h3>
+<h3 id="全局变量">全局变量</h3>
 <table>
 <thead>
 <tr>
@@ -519,7 +519,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="heading-3">文章页专有变量</h3>
+<h3 id="文章页专有变量">文章页专有变量</h3>
 <table>
 <thead>
 <tr>
@@ -576,7 +576,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="heading-4">标签页专有变量</h3>
+<h3 id="标签页专有变量">标签页专有变量</h3>
 <table>
 <thead>
 <tr>
@@ -598,7 +598,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="heading-5">分页变量</h3>
+<h3 id="分页变量">分页变量</h3>
 <table>
 <thead>
 <tr>
@@ -626,8 +626,8 @@
 </tbody>
 </table>
 <hr />
-<h2 id="pongo2-">三、Pongo2 核心语法速查</h2>
-<h3 id="31-">3.1 模板继承</h3>
+<h2 id="三pongo2-核心语法速查">三、Pongo2 核心语法速查</h2>
+<h3 id="31-模板继承">3.1 模板继承</h3>
 <p>Jinja2 最强大的特性。定义一个基础布局，子模板继承并填充内容。</p>
 <p><strong>base.html（基础布局）：</strong></p>
 <pre><code class="language-html">&lt;!DOCTYPE html&gt;
@@ -649,42 +649,42 @@
 &lt;h1&gt;欢迎&lt;/h1&gt;
 {% endblock %}
 </code></pre>
-<h3 id="32-include-">3.2 Include 组件</h3>
+<h3 id="32-include-组件">3.2 Include 组件</h3>
 <pre><code class="language-html">{% include &quot;partials/header.html&quot; %}
 {% include &quot;partials/footer.html&quot; %}
 </code></pre>
 <blockquote>
 <p><strong>注意</strong>：路径始终相对于 <code>templates/</code> 根目录，不是相对于当前文件。例如在 <code>partials/head.html</code> 中 include 同目录的 <code>global-seo.html</code>，仍然要写 <code>{% include &quot;partials/global-seo.html&quot; %}</code>。</p>
 </blockquote>
-<h3 id="33-">3.3 变量输出</h3>
+<h3 id="33-变量输出">3.3 变量输出</h3>
 <pre><code class="language-html">{{ config.siteName }}
 {{ post.title }}
 {{ post.content | safe }}
 </code></pre>
 <p><code>| safe</code> 用于输出原始 HTML 而不转义。</p>
-<h3 id="34-">3.4 条件判断</h3>
+<h3 id="34-条件判断">3.4 条件判断</h3>
 <pre><code class="language-html">{% if post %}
     &lt;h1&gt;{{ post.title }}&lt;/h1&gt;
 {% else %}
     &lt;h1&gt;默认标题&lt;/h1&gt;
 {% endif %}
 </code></pre>
-<h3 id="35-">3.5 循环</h3>
+<h3 id="35-循环">3.5 循环</h3>
 <pre><code class="language-html">{% for post in posts %}
     &lt;li&gt;{{ post.title }}&lt;/li&gt;
 {% endfor %}
 </code></pre>
 <p>循环中可使用 <code>loop.index</code>（从1开始）和 <code>loop.index0</code>（从0开始）。</p>
-<h3 id="36-set-">3.6 Set 变量</h3>
+<h3 id="36-set-变量">3.6 Set 变量</h3>
 <pre><code class="language-html">{% set cdnPrefix = config.domain %}
 {% if theme_config.cdnPrefix %}
     {% set cdnPrefix = theme_config.cdnPrefix %}
 {% endif %}
 </code></pre>
 <hr />
-<h2 id="pongo2-vs--jinja2">四、关键差异：Pongo2 vs 标准 Jinja2</h2>
+<h2 id="四关键差异pongo2-vs-标准-jinja2">四、关键差异：Pongo2 vs 标准 Jinja2</h2>
 <p>这是 <strong>最重要的章节</strong>。Pongo2 虽然号称兼容 Jinja2，但有多处语法不兼容。以下是我们在实战中踩过的每一个坑：</p>
-<h3 id="41-filter-">4.1 Filter 参数语法</h3>
+<h3 id="41-filter-参数语法">4.1 Filter 参数语法</h3>
 <p>标准 Jinja2 使用括号传参，Pongo2 使用冒号：</p>
 <pre><code>错误（标准 Jinja2 写法）：
   {{ value | default(&quot;fallback&quot;) }}
@@ -694,7 +694,7 @@
   {{ value | default:&quot;fallback&quot; }}
   {{ value | truncate:100 }}
 </code></pre>
-<h3 id="42--python-">4.2 没有 Python 三元表达式</h3>
+<h3 id="42-没有-python-三元表达式">4.2 没有 Python 三元表达式</h3>
 <p>标准 Jinja2 支持 <code>value if condition else other</code>，Pongo2 不支持：</p>
 <pre><code>错误：
   {{ post.title if post else '默认' }}
@@ -702,7 +702,7 @@
 正确：
   {% if post %}{{ post.title }}{% else %}默认{% endif %}
 </code></pre>
-<h3 id="43-">4.3 逻辑运算符</h3>
+<h3 id="43-逻辑运算符">4.3 逻辑运算符</h3>
 <pre><code>错误（JavaScript 风格）：
   {% if a &amp;&amp; b %}
   {% if typeof pagination !== 'undefined' %}
@@ -711,7 +711,7 @@
   {% if a and b %}
   {% if pagination %}
 </code></pre>
-<h3 id="44-">4.4 字符串连接</h3>
+<h3 id="44-字符串连接">4.4 字符串连接</h3>
 <p>标准 Jinja2 使用 <code>~</code> 连接字符串，Pongo2 不支持。建议直接在输出位置拼接：</p>
 <pre><code>错误：
   {% set title = post.title ~ ' | ' ~ config.siteName %}
@@ -719,22 +719,22 @@
 正确：
   &lt;title&gt;{{ post.title }} | {{ config.siteName }}&lt;/title&gt;
 </code></pre>
-<h3 id="45-">4.5 列表长度</h3>
+<h3 id="45-列表长度">4.5 列表长度</h3>
 <p>Pongo2 不支持 JavaScript 的 <code>.length</code>，使用 <code>|length</code> filter：</p>
 <pre><code>错误：{% if tags.length &gt; 0 %}
 正确：{% if tags|length &gt; 0 %}
 </code></pre>
-<h3 id="46-is-defined-">4.6 is defined 测试</h3>
+<h3 id="46-is-defined-测试">4.6 is defined 测试</h3>
 <p>Pongo2 不支持 <code>is defined</code>，直接用变量做条件判断：</p>
 <pre><code>错误：{% if commentSetting is defined %}
 正确：{% if commentSetting %}
 </code></pre>
-<h3 id="47-not-in-">4.7 not in 操作符</h3>
+<h3 id="47-not-in-操作符">4.7 not in 操作符</h3>
 <p>Pongo2 不支持 <code>x not in y</code>，需要拆开：</p>
 <pre><code>错误：{% if 'about' not in post.link %}
 正确：{% if not &quot;about&quot; in post.link %}
 </code></pre>
-<h3 id="48-date-filter-">4.8 date Filter 类型要求</h3>
+<h3 id="48-date-filter-类型要求">4.8 date Filter 类型要求</h3>
 <p>Pongo2 的 <code>date</code> filter 严格要求输入必须是 Go 的 <code>time.Time</code> 类型，不能是字符串：</p>
 <pre><code>错误（post.date 是字符串，不是 time.Time）：
   {{ post.date | date:&quot;2006-01-02&quot; }}
@@ -746,14 +746,14 @@
 正确（now 是 Gridea 注入的真正 time.Time 对象）：
   {{ now | date:&quot;2006&quot; }}
 </code></pre>
-<h3 id="49-">4.9 循环变量命名</h3>
+<h3 id="49-循环变量命名">4.9 循环变量命名</h3>
 <p>for 循环中必须显式命名循环变量：</p>
 <pre><code>错误：{% for None in posts %}
 正确：{% for post in posts %}
 </code></pre>
 <hr />
-<h2 id="heading-6">五、标签内换行符问题（已在引擎层面解决）</h2>
-<h3 id="heading-7">问题描述</h3>
+<h2 id="五标签内换行符问题已在引擎层面解决">五、标签内换行符问题（已在引擎层面解决）</h2>
+<h3 id="问题描述">问题描述</h3>
 <p>标准 Jinja2 允许在标签内换行，但 Pongo2 的 Lexer 严格禁止：</p>
 <pre><code class="language-html">&lt;!-- 这在标准 Jinja2 中合法，但在 Pongo2 中报错 --&gt;
 &lt;a href=&quot;{{ config.domain }}&quot;&gt;{{
@@ -761,13 +761,13 @@
 }}&lt;/a&gt;
 </code></pre>
 <p>会触发错误：<code>Newline not allowed within tag/variable</code></p>
-<h3 id="heading-8">解决方案</h3>
+<h3 id="解决方案">解决方案</h3>
 <p>Gridea Pro 已在引擎层面内置了 SanitizingLoader（自定义模板加载器），它在模板加载时自动清理标签内的换行符，对主题开发者完全透明。</p>
 <p>但建议保持标签内容在同一行：</p>
 <pre><code class="language-html">&lt;a href=&quot;{{ config.domain }}&quot;&gt;{{ config.siteName }}&lt;/a&gt;
 </code></pre>
 <hr />
-<h2 id="gridea-pro--filter">六、Gridea Pro 内置 Filter</h2>
+<h2 id="六gridea-pro-内置-filter">六、Gridea Pro 内置 Filter</h2>
 <p>除了 Pongo2 本身的 filter（safe, default, length, lower, upper, striptags, date 等），Gridea Pro 还提供了以下自定义 filter：</p>
 <table>
 <thead>
@@ -816,8 +816,8 @@
 </tbody>
 </table>
 <hr />
-<h2 id="heading-9">七、完整模板示例</h2>
-<h3 id="71-basehtml">7.1 base.html（根布局）</h3>
+<h2 id="七完整模板示例">七、完整模板示例</h2>
+<h3 id="71-basehtml根布局">7.1 base.html（根布局）</h3>
 <pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;zh-CN&quot;&gt;
 &lt;head&gt;
@@ -829,7 +829,7 @@
 &lt;/body&gt;
 &lt;/html&gt;
 </code></pre>
-<h3 id="72-indexhtml">7.2 index.html（首页）</h3>
+<h3 id="72-indexhtml首页">7.2 index.html（首页）</h3>
 <pre><code class="language-html">{% extends &quot;base.html&quot; %}
 {% block title %}{{ config.siteName }}{% endblock %}
 
@@ -860,7 +860,7 @@
 {% include &quot;partials/footer.html&quot; %}
 {% endblock %}
 </code></pre>
-<h3 id="73-posthtml">7.3 post.html（文章页）</h3>
+<h3 id="73-posthtml文章页">7.3 post.html（文章页）</h3>
 <pre><code class="language-html">{% extends &quot;base.html&quot; %}
 {% block title %}{{ post.title }} | {{ config.siteName }}{% endblock %}
 
@@ -888,7 +888,7 @@
 {% include &quot;partials/footer.html&quot; %}
 {% endblock %}
 </code></pre>
-<h3 id="74-partialsfooterhtml">7.4 partials/footer.html（页脚组件）</h3>
+<h3 id="74-partialsfooterhtml页脚组件">7.4 partials/footer.html（页脚组件）</h3>
 <pre><code class="language-html">&lt;footer&gt;
     &lt;nav&gt;
         {% for menu in menus %}
@@ -905,7 +905,7 @@
 &lt;/footer&gt;
 </code></pre>
 <hr />
-<h2 id="-ejs-">八、从 EJS 迁移的检查清单</h2>
+<h2 id="八从-ejs-迁移的检查清单">八、从 EJS 迁移的检查清单</h2>
 <p>如果你正在将现有 EJS 主题迁移到 Jinja2，请逐项检查：</p>
 <ul>
 <li>所有 <code>&lt;% %&gt;</code> 改为 <code>{% %}</code></li>
@@ -924,10 +924,10 @@
 <li>根布局改用 <code>{% extends %}</code> + <code>{% block %}</code></li>
 </ul>
 <hr />
-<h2 id="heading-10">九、调试技巧</h2>
-<h3 id="91-">9.1 查看渲染日志</h3>
+<h2 id="九调试技巧">九、调试技巧</h2>
+<h3 id="91-查看渲染日志">9.1 查看渲染日志</h3>
 <p>运行 <code>wails dev</code> 时，终端会输出每个模板的渲染状态。</p>
-<h3 id="92-">9.2 常见错误信息速查</h3>
+<h3 id="92-常见错误信息速查">9.2 常见错误信息速查</h3>
 <table>
 <thead>
 <tr>
@@ -970,7 +970,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="heading-11">十、总结</h2>
+<h2 id="十总结">十、总结</h2>
 <p>Gridea Pro 的 Jinja2 主题开发体验在经过优化后已经非常流畅。核心要点：</p>
 <ol>
 <li><strong>Pongo2 不等于标准 Jinja2</strong>：最大的区别是 filter 参数用冒号、不支持 Python 三元、不支持字符串连接符</li>
@@ -1575,6 +1575,6 @@
 
 <!-- 统计脚本推迟到页面加载完成后再运行，不和首屏大图抢带宽（原在 SEO 设置的 GA / 百度统计 ID 字段） -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1SBXPCEK36');var _hmt=_hmt||[];window.addEventListener('load',function(){setTimeout(function(){['https://www.googletagmanager.com/gtag/js?id=G-1SBXPCEK36','https://hm.baidu.com/hm.js?4b792e215f23cf68ed571462a263feb3'].forEach(function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);});},0);});</script>
-<script>console.log("\n%c ✦ Gridea Pro v1.3.1 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>
