@@ -41,6 +41,7 @@ Gridea Pro 的设计、开发与使用记录。Gridea Pro 是一款开源的桌�
 
 和 AI 一起工作的方法、工具与反思
 
+- [我让 AI 把我的博客从头读了一遍，它给每篇文章都留了言](https://are.ink/post/loria-muse-read-my-whole-blog/): 我让 AI 助手 Loria 逐篇读完博客的 29 篇文章，以读者身份在每篇下面留言。它真的读完了，还给自己注册了头像。有些评论问的问题，我到现在还没想好怎么回答。
 - [我蒸馏了自己，并让 AI 用我的决策习惯进行决策](https://are.ink/post/distilling-myself/): 用 AI 写代码，一天要拍板上百次。我把九个月的对话记录蒸馏成 11 条决策内核，让 Claude 按我的决策习惯自己做判断。本文复盘踩过的坑：规则分类会杀死动机、矛盾多半是漏了条件，以及实测效果如何。
 - [我把 Mac 里沉睡的邮局，改造成了 Claude 的深夜汇报系统](https://are.ink/post/mail-me-when-done/): 让 Claude Code 跑完深夜长任务后，用 macOS 自带的 Postfix 给你发一封 HTML 邮件汇报。本文讲 Postfix 中继配置、汇报技能的设计，以及如何让 Claude 自己判断何时该发邮件；完整配置已开源为 mail-me-when-done。
 - [我一天做了两百个决定，然后开始怀疑自己的脑子](https://are.ink/post/two-hundred-decisions-a-day/): 和 AI 协作一天要拍板两百次，下班累得像跑完半马，前额叶是不是被磨损了？本文从“意志力是块肌肉”这个塌了一半的比喻讲起，重新理解决策疲劳，以及如何给大脑造一副外骨骼，把注意力留给真正重要的决定。
