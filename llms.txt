@@ -25,7 +25,7 @@ Shu'er (述尔, are.ink) is the personal blog of Eliauk, a software product mana
 - [检索说明](https://agent.are.ink/.well-known/search) · 用 GET 提交 URL 编码的关键词 q，limit 可选 1 到 10，默认 5。返回 Markdown 摘录和出处。
 - [检索 MCP 示例](https://agent.are.ink/.well-known/search?q=MCP&limit=2) · [OpenAPI 接口定义](https://agent.are.ink/openapi.json) · [浏览器搜索](https://are.ink/search/?q=MCP)
 
-优先使用 agent.are.ink。文末的主站同路径仅部分线路提供动态查询。若独立搜索服务不可用，可直接读取[公开文章与闪念索引](https://are.ink/search-index.json)，按标题、标签和正文片段检索。支持 JavaScript 的浏览器也可使用[静态检索页](https://are.ink/agent-index/)。引用时请附上原文链接。
+国内外均使用上方的独立检索入口。若独立搜索服务不可用，可直接读取[公开文章与闪念索引](https://are.ink/search-index.json)，按标题、标签和正文片段检索。支持 JavaScript 的浏览器也可使用[静态检索页](https://are.ink/agent-index/)。引用时请附上原文链接。
 
 ## Gridea Pro
 
@@ -91,4 +91,4 @@ Gridea Pro 的设计、开发与使用记录。Gridea Pro 是一款开源的桌�
 
 ## Agent search
 
-- Search endpoint: `GET https://are.ink/.well-known/search?q={query}` returns Markdown excerpts with source links; query with keywords or a natural-language question instead of crawling individual pages.
+- Search endpoint: `GET https://agent.are.ink/.well-known/search?q={query}` returns Markdown excerpts with source links; query with keywords or a natural-language question instead of crawling individual pages.
