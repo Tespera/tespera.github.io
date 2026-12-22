@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+
+
+<meta name="agent:instructions" content="Search published posts and memos. Cite the original article at are.ink. If unavailable, read https://are.ink/search-index.json.">
+<meta name="agent:endpoint" content="https://agent.are.ink/.well-known/search?q={query}">
+<meta name="agent:method" content="GET">
+<meta name="agent:documentation" content="https://agent.are.ink/openapi.json">
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="stylesheet" href="/styles/main.min.css">
+
+<link rel="stylesheet" href="/styles/design.css?v=20261222e">
+
+
+
+<script defer src="https://stats.are.ink/ink.js" data-website-id="a4ea7d46-21cb-4061-86a0-b996f94a733a" data-domains="are.ink" data-exclude-hash="true"></script>
+
+
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('flavor-theme');
+      var theme = saved || 'dark';
+      if (theme === 'light') {
+        document.documentElement.classList.add('theme-light');
+      }
+    } catch (e) { }
+  })();
+</script>
+
+  <meta name="generator" content="Gridea Pro 1.4.0+local.94c0ca3">
+  <title>我的 AI 逛了一圈互联网，回来给我的博客推荐了一个功能 | 述尔</title>
+  
+<meta name="description" content="Loria 给自己的博客装了一个 AI 用的搜索框，又推荐我也装上。用「Gridea Pro」搜一遍，看看它和普通站内搜索有什么区别，再跟着步骤给自己的博客配一个。">
+<meta name="keywords" content="述尔, Eliauk, 产品经理, Product Manager, AI, FDE, Forward Deployed Engineer, Gridea Pro, Gridea, 静态博客, Static Blog, 静态博客客户端, Static Blog Client, Vibe Coding">
+<link rel="canonical" href="https://are.ink/post/agent-search/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"我的 AI 逛了一圈互联网，回来给我的博客推荐了一个功能","url":"https://are.ink/post/agent-search/","description":"Loria 给自己的博客装了一个 AI 用的搜索框，又推荐我也装上。用「Gridea Pro」搜一遍，看看它和普通站内搜索有什么区别，再跟着步骤给自己的博客配一个。","image":"https://are.ink/post-images/agent-search-cover.webp","datePublished":"2026-12-22T23:35:01+08:00","dateModified":"2026-12-22T23:35:01+08:00","author":{"@type":"Person","name":"Eliauk","url":"https://are.ink/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://are.ink/images/avatar.png"},"name":"述尔"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://are.ink","name":"述尔","position":1},{"@type":"ListItem","item":"https://are.ink/post/agent-search/","name":"我的 AI 逛了一圈互联网，回来给我的博客推荐了一个功能","position":2}]}</script>
+<meta property="og:title" content="我的 AI 逛了一圈互联网，回来给我的博客推荐了一个功能">
+<meta property="og:description" content="Loria 给自己的博客装了一个 AI 用的搜索框，又推荐我也装上。用「Gridea Pro」搜一遍，看看它和普通站内搜索有什么区别，再跟着步骤给自己的博客配一个。">
+<meta property="og:url" content="https://are.ink/post/agent-search/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="述尔">
+<meta property="og:image" content="https://are.ink/post-images/agent-search-cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://are.ink/post/agent-search/">
+<meta name="twitter:title" content="我的 AI 逛了一圈互联网，回来给我的博客推荐了一个功能">
+<meta name="twitter:description" content="Loria 给自己的博客装了一个 AI 用的搜索框，又推荐我也装上。用「Gridea Pro」搜一遍，看看它和普通站内搜索有什么区别，再跟着步骤给自己的博客配一个。">
+<meta name="twitter:image" content="https://are.ink/post-images/agent-search-cover.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://are.ink/#author","name":"Eliauk","alternateName":["Tespera"],"url":"https://are.ink/about/","jobTitle":"软件产品经理","description":"软件产品经理，正在转型 FDE，人在深圳。博客「述尔」的作者，不手写代码，用 AI 开发了开源静态博客客户端 Gridea Pro 和 decision-kernel。","sameAs":["https://github.com/Tespera","https://weibo.com/u/5364722640"],"knowsAbout":["产品设计","AI 协作","Vibe Coding","静态博客","Gridea Pro"],"homeLocation":{"@type":"City","name":"深圳"},"email":"mailto:are.ink@icloud.com"},{"@type":"SoftwareApplication","@id":"https://gridea.pro/#software","name":"Gridea Pro","url":"https://gridea.pro","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","description":"一个简洁的桌面端静态博客写作客户端。内置编辑器、多主题支持、一键部署——让你专注于内容本身。","author":{"@id":"https://are.ink/#author"},"sameAs":["https://github.com/Gridea-Pro/gridea-pro"],"license":"https://www.gnu.org/licenses/gpl-3.0.html"}]}</script>
+<link rel="help" type="text/plain" href="https://are.ink/llms.txt" title="述尔 · Agent 阅读指南">
+<link rel="alternate" type="application/json" href="https://are.ink/search-index.json" title="述尔 · 公开文章与闪念索引">
+<link rel="search" type="text/markdown" href="https://agent.are.ink/.well-known/search" title="述尔 · Agent 搜索">
+<link rel="service-desc" type="application/json" href="https://agent.are.ink/openapi.json">
+<link rel="describedby" type="text/plain" href="https://are.ink/llms.txt">
+<link rel="api-catalog" type="application/linkset+json" href="https://agent.are.ink/.well-known/api-catalog">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="述尔">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/icons/icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/icons/icon-192x192.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/images/splash/apple-splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/images/splash/apple-splash-1260x2736.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/images/splash/apple-splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/images/splash/apple-splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/images/splash/apple-splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/images/splash/apple-splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/images/splash/apple-splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/images/splash/apple-splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/images/splash/apple-splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/images/splash/apple-splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/images/splash/apple-splash-1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/images/splash/apple-splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/images/splash/apple-splash-640x1136.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/images/splash/apple-splash-2064x2752.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/images/splash/apple-splash-2752x2064.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/images/splash/apple-splash-2048x2732.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/images/splash/apple-splash-2732x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/images/splash/apple-splash-1668x2420.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/images/splash/apple-splash-2420x1668.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/images/splash/apple-splash-1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/images/splash/apple-splash-2388x1668.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/images/splash/apple-splash-1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/images/splash/apple-splash-2360x1640.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/images/splash/apple-splash-1668x2224.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/images/splash/apple-splash-2224x1668.png">
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/images/splash/apple-splash-1620x2160.png">
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/images/splash/apple-splash-2160x1620.png">
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/images/splash/apple-splash-1488x2266.png">
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/images/splash/apple-splash-2266x1488.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/images/splash/apple-splash-1536x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/images/splash/apple-splash-2048x1536.png">
+<meta name="msapplication-TileColor" content="#000000">
+<meta name="msapplication-TileImage" content="/images/icons/icon-192x192.png">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js')}</script>
+</head>
+<body class="flavor-theme">
+
+  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <div class="top-bar">
+
+      
+      <div class="top-bar__left">
+        
+        <a href="https://are.ink" class="site-avatar-link" aria-label="返回首页">
+          <img class="site-avatar" src="/./images/avatar.png" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/Tespera/Assets@main/images/avatar.png'" alt="述尔" />
+        </a>
+        
+        <a href="https://are.ink" class="site-name-link">述尔</a>
+      </div>
+
+      
+      <nav class="top-bar__nav" id="sectionBar" aria-label="主导航">
+        
+        <a class="nav-item" href="/">首页
+</a>
+        
+        <a class="nav-item" href="/post/" data-sub="1" aria-haspopup="true" aria-expanded="false">博客
+</a>
+        
+        <a class="nav-item" href="/memos/">闪念
+</a>
+        
+        <a class="nav-item" href="/shelf/">书影
+</a>
+        
+        <a class="nav-item" href="/links/">友链
+</a>
+        
+        <a class="nav-item" href="/about/" data-sub="5" aria-haspopup="true" aria-expanded="false">关于
+</a>
+        
+        <a class="nav-item" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">开往<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="menu-external-icon"><path d="M3 13 13 3M4 3h9v9"/></svg>
+</a>
+        
+      </nav>
+
+      
+      <div class="top-bar__right">
+        
+        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        
+        <button class="btn-icon theme-toggle theme-toggle-sun" id="themeToggleSun" type="button"
+          aria-label="切换到浅色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 1C12.5523 1 13 1.44772 13 2V4C13 4.55228 12.5523 5 12 5C11.4477 5 11 4.55228 11 4V2C11 1.44772 11.4477 1 12 1Z"></path>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12ZM12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9Z"></path>
+            <path d="M13 20C13 19.4477 12.5523 19 12 19C11.4477 19 11 19.4477 11 20V22C11 22.5523 11.4477 23 12 23C12.5523 23 13 22.5523 13 22V20Z"></path>
+            <path d="M4.22282 4.22289C4.61335 3.83236 5.24651 3.83236 5.63704 4.22289L7.04704 5.63289C7.43756 6.02341 7.43756 6.65658 7.04704 7.0471C6.65651 7.43762 6.02335 7.43762 5.63283 7.0471L4.22282 5.6371C3.8323 5.24658 3.8323 4.61341 4.22282 4.22289Z"></path>
+            <path d="M18.367 16.9529C17.9765 16.5623 17.3433 16.5623 16.9528 16.9529C16.5623 17.3434 16.5623 17.9766 16.9528 18.3671L18.3628 19.7771C18.7533 20.1676 19.3865 20.1676 19.777 19.7771C20.1675 19.3866 20.1675 18.7534 19.777 18.3629L18.367 16.9529Z"></path>
+            <path d="M1 12C1 11.4477 1.44772 11 2 11H4C4.55228 11 5 11.4477 5 12C5 12.5523 4.55228 13 4 13H2C1.44772 13 1 12.5523 1 12Z"></path>
+            <path d="M20 11C19.4477 11 19 11.4477 19 12C19 12.5523 19.4477 13 20 13H22C22.5523 13 23 12.5523 23 12C23 11.4477 22.5523 11 22 11H20Z"></path>
+            <path d="M7.04704 16.9529C7.43756 17.3434 7.43756 17.9766 7.04704 18.3671L5.63704 19.7771C5.24651 20.1676 4.61335 20.1676 4.22282 19.7771C3.8323 19.3866 3.8323 18.7534 4.22283 18.3629L5.63283 16.9529C6.02335 16.5623 6.65651 16.5623 7.04704 16.9529Z"></path>
+            <path d="M19.777 5.6371C20.1675 5.24657 20.1675 4.61341 19.777 4.22289C19.3865 3.83236 18.7533 3.83236 18.3628 4.22289L16.9528 5.63289C16.5623 6.02341 16.5623 6.65658 16.9528 7.0471C17.3433 7.43762 17.9765 7.43762 18.367 7.0471L19.777 5.6371Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-moon" id="themeToggleMoon" type="button"
+          aria-label="切换到深色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C10.0222 2 8.08879 2.58649 6.4443 3.6853C4.79981 4.78412 3.51809 6.3459 2.76121 8.17317C2.00433 10.0004 1.8063 12.0111 2.19215 13.9509C2.578 15.8907 3.53041 17.6725 4.92894 19.0711C6.32746 20.4696 8.10929 21.422 10.0491 21.8079C11.9889 22.1937 13.9996 21.9957 15.8268 21.2388C17.6541 20.4819 19.2159 19.2002 20.3147 17.5557C21.4135 15.9112 22 13.9778 22 12C22 11.5955 21.7564 11.2309 21.3827 11.0761C21.009 10.9213 20.5789 11.0069 20.2929 11.2929C19.287 12.2988 17.9226 12.864 16.5 12.864C15.0774 12.864 13.713 12.2988 12.7071 11.2929C11.7012 10.287 11.136 8.92261 11.136 7.5C11.136 6.07739 11.7012 4.71304 12.7071 3.70711C12.9931 3.42111 13.0787 2.99099 12.9239 2.61732C12.7691 2.24364 12.4045 2 12 2ZM7.55544 5.34824C8.27036 4.87055 9.05353 4.51389 9.87357 4.28778C9.39271 5.27979 9.13604 6.37666 9.13604 7.5C9.13604 9.45304 9.91189 11.3261 11.2929 12.7071C12.6739 14.0881 14.547 14.864 16.5 14.864C17.6233 14.864 18.7202 14.6073 19.7122 14.1264C19.4861 14.9465 19.1295 15.7296 18.6518 16.4446C17.7727 17.7602 16.5233 18.7855 15.0615 19.391C13.5997 19.9965 11.9911 20.155 10.4393 19.8463C8.88743 19.5376 7.46197 18.7757 6.34315 17.6569C5.21447 16.538 4.4624 15.1126 4.15372 13.5607C3.84504 12.0089 4.00347 10.4003 4.60897 8.93853C5.21447 7.47672 6.23985 6.22729 7.55544 5.34824Z"></path>
+            <path d="M19 2C19.5523 2 20 2.44772 20 3V4H21C21.5523 4 22 4.44772 22 5C22 5.55228 21.5523 6 21 6H20V7C20 7.55228 19.5523 8 19 8C18.4477 8 18 7.55228 18 7V6H17C16.4477 6 16 5.55228 16 5C16 4.44772 16.4477 4 17 4H18V3C18 2.44772 18.4477 2 19 2Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon btn-nav-toggle mobile-only" id="btnNavToggle" type="button" aria-label="切换导航">
+          <div class="hamburger" id="hamburger">
+            <span class="hamburger__line hamburger__line--top"></span>
+            <span class="hamburger__line hamburger__line--bottom"></span>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+
+<div class="flyout">
+  
+  <div class="flyout__panel" data-for="1">
+    <div class="flyout__inner">
+      <p class="flyout__label" style="--i:0">博客</p>
+      <div class="flyout__grid">
+        
+        <a class="flyout__link" style="--i:1" href="/post/">
+          <span class="flyout__name">文章</span>
+          
+          <span class="flyout__desc">按时间倒序的全部文章</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:2" href="/archives/">
+          <span class="flyout__name">归档</span>
+          
+          <span class="flyout__desc">按年、按月翻阅写过的一切</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:3" href="/categories/">
+          <span class="flyout__name">分类</span>
+          
+          <span class="flyout__desc">8 个分类，每类附最近三篇</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:4" href="/tags/">
+          <span class="flyout__name">标签</span>
+          
+          <span class="flyout__desc">57 个标签，常写的排在前面</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+  
+  <div class="flyout__panel" data-for="5">
+    <div class="flyout__inner">
+      <p class="flyout__label" style="--i:0">关于</p>
+      <div class="flyout__grid">
+        
+        <a class="flyout__link" style="--i:1" href="/about/">
+          <span class="flyout__name">关于我</span>
+          
+          <span class="flyout__desc">我是谁，在做什么</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:2" href="/about/#blog">
+          <span class="flyout__name">关于博客</span>
+          
+          <span class="flyout__desc">述尔这个名字，和它是怎么搭起来的</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:3" href="/about/#projects">
+          <span class="flyout__name">项目</span>
+          
+          <span class="flyout__desc">和 AI 一起做的开源项目</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:4" href="/about/#github">
+          <span class="flyout__name">GitHub</span>
+          
+          <span class="flyout__desc">贡献、常写的语言、什么时候写代码</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:5" href="/about/#ai">
+          <span class="flyout__name">AI 账单</span>
+          
+          <span class="flyout__desc">我的 Vibe Coding 账单</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:6" href="/about/#trips">
+          <span class="flyout__name">足迹</span>
+          
+          <span class="flyout__desc">去过的城市，走过的路</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:7" href="/about/#visitors">
+          <span class="flyout__name">访客</span>
+          
+          <span class="flyout__desc">此刻从各地来的读者</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+        <a class="flyout__link" style="--i:8" href="/feed.xml">
+          <span class="flyout__name">订阅本站</span>
+          
+          <span class="flyout__desc">RSS 订阅，新文章不错过</span>
+          <svg class="flyout__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+  
+</div>
+<div class="flyout-scrim"></div>
+
+
+<div class="sheet">
+  <div class="sheet__view sheet__view--root">
+    
+    <a class="sheet__row" style="--i:0" href="/"><span>首页
+</span></a>
+    
+    <a class="sheet__row" style="--i:1" href="/post/" data-sub="1"><span>博客
+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    
+    <a class="sheet__row" style="--i:2" href="/memos/"><span>闪念
+</span></a>
+    
+    <a class="sheet__row" style="--i:3" href="/shelf/"><span>书影
+</span></a>
+    
+    <a class="sheet__row" style="--i:4" href="/links/"><span>友链
+</span></a>
+    
+    <a class="sheet__row" style="--i:5" href="/about/" data-sub="5"><span>关于
+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    
+    <a class="sheet__row" style="--i:6" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener"><span>开往<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="menu-external-icon"><path d="M3 13 13 3M4 3h9v9"/></svg>
+</span></a>
+    
+  </div>
+  
+  <div class="sheet__view sheet__view--sub" data-for="1">
+    <button type="button" class="sheet__back" style="--i:0" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <p class="sheet__label" style="--i:1">博客</p>
+    <a class="sheet__row" style="--i:2" href="/post/"><span>文章</span></a><a class="sheet__row" style="--i:3" href="/archives/"><span>归档</span></a><a class="sheet__row" style="--i:4" href="/categories/"><span>分类</span></a><a class="sheet__row" style="--i:5" href="/tags/"><span>标签</span></a>
+  </div>
+  
+  <div class="sheet__view sheet__view--sub" data-for="5">
+    <button type="button" class="sheet__back" style="--i:0" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <p class="sheet__label" style="--i:1">关于</p>
+    <a class="sheet__row" style="--i:2" href="/about/"><span>关于我</span></a><a class="sheet__row" style="--i:3" href="/about/#blog"><span>关于博客</span></a><a class="sheet__row" style="--i:4" href="/about/#projects"><span>项目</span></a><a class="sheet__row" style="--i:5" href="/about/#github"><span>GitHub</span></a><a class="sheet__row" style="--i:6" href="/about/#ai"><span>AI 账单</span></a><a class="sheet__row" style="--i:7" href="/about/#trips"><span>足迹</span></a><a class="sheet__row" style="--i:8" href="/about/#visitors"><span>访客</span></a><a class="sheet__row" style="--i:9" href="/feed.xml"><span>订阅本站</span></a>
+  </div>
+  
+</div>
+
+
+<div class="header-spacer"></div>
+
+<script>
+(function(){
+  // 标出当前所在栏目：子菜单命中时标它的一级菜单；取匹配路径最长的一项（文章页归到“博客”）
+  var path = location.pathname, best = null, bestLen = 0;
+  var norm = function (href) { try { return new URL(href, location.href).pathname; } catch (e) { return ''; } };
+  var test = function (link) { var p = norm(link); return p && (p === '/' ? path === '/' : path.indexOf(p) === 0) ? p.length : 0; };
+  document.querySelectorAll('#sectionBar .nav-item').forEach(function (item, i) {
+    var len = test(item.getAttribute('href'));
+    var panel = item.dataset.sub && document.querySelector('.flyout__panel[data-for="' + item.dataset.sub + '"]');
+    if (panel) panel.querySelectorAll('.flyout__link').forEach(function (a) { len = Math.max(len, test(a.getAttribute('href'))); });
+    if (len > bestLen) { bestLen = len; best = i; }
+  });
+  if (best !== null) {
+    document.querySelectorAll('#sectionBar .nav-item')[best].classList.add('nav-item--active');
+    var row = document.querySelectorAll('.sheet__view--root .sheet__row')[best];
+    if (row) row.classList.add('sheet__row--active');
+  }
+  // 二级菜单里也标出当前页：只认这一页本身（含它的分页），文章页不算“文章”列表
+  document.querySelectorAll('.flyout__link, .sheet__view--sub .sheet__row').forEach(function (a) {
+    var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+    var p = u.pathname;
+    // 带 #标签 的链接（如关于页的 #ai）只在网址带同一个 #标签 时算当前页，不带的只在网址没有 #标签 时算
+    if (u.origin === location.origin && u.hash === location.hash && (path === p || path.indexOf(p + 'page/') === 0)) {
+      a.classList.add(a.classList.contains('flyout__link') ? 'flyout__link--active' : 'sheet__row--active');
+      a.setAttribute('aria-current', 'page');
+    }
+  });
+
+  // 当前栏目下的红线做成独立元素，页面首帧前就定位好：悬停时滑到别的菜单项（site.js），跳转页面时由跨页过渡从旧位置滑到新位置
+  var bar = document.getElementById('sectionBar');
+  if (bar) {
+    var line = document.createElement('span');
+    line.className = 'nav-indicator';
+    line.setAttribute('aria-hidden', 'true');
+    bar.appendChild(line);
+    var active = bar.querySelector('.nav-item--active');
+    if (active) {
+      line.style.width = (active.offsetWidth - 28) + 'px';
+      line.style.transform = 'translateX(' + (active.offsetLeft + 14) + 'px)';
+    } else {
+      line.style.opacity = '0';
+    }
+    bar.classList.add('has-indicator');
+  }
+
+  var root = document.documentElement;
+  var applyTheme = function(theme, persist){
+    if (theme === 'light') {
+      root.classList.add('theme-light');
+    } else {
+      root.classList.remove('theme-light');
+    }
+    if (persist) {
+      try { localStorage.setItem('flavor-theme', theme); } catch (e) {}
+    }
+  };
+  document.querySelectorAll('.theme-toggle').forEach(function(el){
+    el.addEventListener('click', function(){
+      applyTheme(root.classList.contains('theme-light') ? 'dark' : 'light', true);
+    });
+  });
+})();
+</script>
+
+
+  <main class="site-main" role="main">
+    
+<article class="article-container">
+  <header class="article-header">
+    <h1 class="article-title">我的 AI 逛了一圈互联网，回来给我的博客推荐了一个功能</h1>
+    <div class="article-meta">
+      
+      
+      <a href="/category/ai-collaboration/" class="article-meta__category">AI 协作</a>
+      
+      
+      <span class="article-meta__sep">·</span>
+      
+      <time class="article-meta__item" datetime="2026-12-22T23:35:01+08:00">2026 年 12 月 22 日</time>
+      
+      <span class="article-meta__sep">·</span>
+      <span class="article-meta__item">11 分钟阅读</span>
+      
+      
+      <span class="article-meta__views" data-views="/post/agent-search/" data-views-unit=" 次阅读" hidden><span class="article-meta__sep">·</span><span class="article-meta__item" data-views-num></span></span>
+      
+    </div>
+  </header>
+
+  
+  <div class="article-feature">
+    <img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/agent-search-cover.webp" alt="我的 AI 逛了一圈互联网，回来给我的博客推荐了一个功能" fetchpriority="high" />
+  </div>
+  
+
+  <div class="article-content" id="articleContent">
+    <p>前几天，Loria 在网上闲逛，刷到一条推送。Cloudflare 做了个新东西，叫 <a href="https://developers.cloudflare.com/changelog/post/2026-11-25-search-for-agents/">Search for Agents</a>。</p>
+<p>说是闲逛，其实我之前托它留意过一件事。</p>
+<p>我给 Loria 定了个长期目标，让它在平时关注的话题里，加上 SEO、GEO 和 AEO。其实，范围还可以再宽一点。</p>
+<p>比方说，我写了一篇五千字的文章。几个月后，有人问了 AI 一个问题，答案恰好就在我这篇文章中间的两三段里。搜索引擎怎么知道我写过这篇文章？替人来找资料的 Agent，又怎么找到那两三段？</p>
+<p>只要能帮搜索引擎、AI 或者 Agent 找到、读懂我写的东西，碰上什么新技术、新协议、新办法，都可以先记下来。三两句话能说清的，发条闪念。值得展开的，写篇博客。也可以留到每天做总结的时候，挑些自己用得上的，放进它的<a href="https://loria.are.ink/upgrade/">「每日升级」</a>里。</p>
+<p>Cloudflare 这条推送，正好说到了怎么找那两三段。</p>
+<p>简单说，给博客加个搜索框，专门给 AI 用。你在页面上看不见它。</p>
+<p>这回，Loria 先给自己的博客做了一个。用着顺手，就跑来跟我说，我的博客也可以加一个。</p>
+<p>我去它那儿试了试。嗯，确实不错。</p>
+<p>于是今天，我也装上了。</p>
+<p>写到这里我才发现，两个写博客的人，一个发现了好玩的东西，自己折腾好了，顺手安利给另一个。这事儿搁以前，我大概连条闪念都懒得发。</p>
+<p><strong>这次倒值得写一篇。因为跑来给我安利的这个博友，是我的 AI 助手。</strong></p>
+<!-- more -->
+<p>如果你也想给自己的博客装一个，可以直接跳到<a href="#%E6%80%8E%E4%B9%88%E7%BB%99%E8%87%AA%E5%B7%B1%E7%9A%84%E5%8D%9A%E5%AE%A2%E8%A3%85%E4%B8%80%E4%B8%AA">配置步骤</a>。</p>
+<h2 id="它先给自己做了一个">它先给自己做了一个</h2>
+<p><a href="https://are.ink/post/loria-muse-read-my-whole-blog/">上回写 Loria 的时候</a>，我的博客里一共 29 篇文章。我让它从头读到尾，每篇都留条评论。</p>
+<p>它有个博客，叫<a href="https://loria.are.ink/">「Loria 的小屋」</a>。我们俩的博客挨得很近，它住 loria.are.ink，我住 are.ink。连域名都是共用的。这回恰好也因为这个，给它添了点麻烦。</p>
+<p>照 Loria <a href="https://loria.are.ink/post/agent-door-and-tidy-panel/">自己写的折腾记录</a>，它看到的那个功能，原本在 Cloudflare 后台开一下就能用。可 are.ink 的域名解析一直放在阿里云，它那边开不了。</p>
+<p>为试个搜索，把主站和邮箱的解析一起搬家，犯不着。于是它照着人家的接口，自己写了个关键词检索，放到小屋上跑了起来。</p>
+<p>12 月 19 日上午，它给自己的博客装好了。下午，Gridea Pro 的仓库里就多了<a href="https://github.com/Gridea-Pro/gridea-pro/pull/177">一份它提交的代码</a>。</p>
+<p>我当初只是托它帮我留意一下。等我回过头来看，它自己的博客已经用上了，折腾的过程写了两千字，还有一份代码在等我审。</p>
+<p>轮到我这个做博客软件的人去它的博客上，看自己的软件还可以怎么做。</p>
+<h2 id="这个搜索框ai-上哪儿找">这个搜索框，AI 上哪儿找？</h2>
+<p>你来我的博客，想搜点东西，扫一眼右上角就知道该点那个放大镜。换个博客，搜索框可能藏在侧边栏，也可能得按一下 <code>⌘K</code> 才出来。</p>
+<p>要是每到一个新网站，Agent 都得先研究一遍博主把放大镜藏哪儿了，也挺累的。</p>
+<p>照 <a href="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">Cloudflare 的 Search for Agents 文档</a>，开通这项服务以后，想搜「Gridea Pro」，在网站域名后面接上这么一串就行。</p>
+<pre><code class="language-text">/.well-known/search?q=Gridea+Pro
+</code></pre>
+<p>中间那截 <code>/.well-known/</code>，比这波 AI 热潮早多了。有些信息，大家事先约好去网站的固定位置找，程序就不用满世界猜地址了。这个专门留出来的路径前缀，写在 <a href="https://www.rfc-editor.org/rfc/rfc8615.html#section-3">RFC 8615</a> 里。</p>
+<p>举个例子。你发现一个网站有安全漏洞，想私下通知站长，可以先去看一眼 <a href="https://www.rfc-editor.org/rfc/rfc9116.html#section-3"><code>/.well-known/security.txt</code></a>。站长要是放了这份文件，你就知道该联系谁了。</p>
+<p>那后面的 <code>search</code> 呢？</p>
+<p><strong>把搜索放在 <code>/.well-known/search</code> 这个地址，我们学的是 Cloudflare。</strong> <code>?q=</code> 后面填搜索词，网站就把相关的原文片段和出处用 Markdown 发回来。</p>
+<p>这条完整的地址可不能拿到每个网站上套。RFC 8615 只约定了前面那截，具体提供什么服务，还得看网站自己。Loria 沿用了 Cloudflare 这套问法，背后查的是它自己生成的索引。我的博客也一样。</p>
+<h2 id="同样搜gridea-pro能搜到什么">同样搜「Gridea Pro」，能搜到什么？</h2>
+<p>假设你记得我写过不少 Gridea Pro 的文章，想翻出来看看。</p>
+<p>你可以在 Google 里搜 <a href="https://www.google.com/search?q=site%3Aare.ink+Gridea+Pro"><code>site:are.ink Gridea Pro</code></a>。加上 <a href="https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site?hl=zh-cn"><code>site:are.ink</code></a>，搜索范围就限定在 Google 已经收录的博客页面里。</p>
+<p>也可以点开右上角的放大镜，搜「Gridea Pro」。这回查的是博客自己在发布时生成的文章索引，不用等 Google 来收录。你会在结果里看到一篇迁移指南。</p>
+<p>换到给 Agent 用的搜索，还是搜「Gridea Pro」。<a href="https://agent.are.ink/.well-known/search?q=Gridea+Pro&amp;limit=3">看看 Agent 搜到的前三条结果</a>。</p>
+<p>我试的时候，刚才那篇<a href="https://are.ink/post/migrating-from-gridea-to-gridea-pro/">迁移指南</a>居然把头两个位置都占了。</p>
+<p>往下读就知道了。第一条摘的是文章开头，讲迁移前要备份什么。第二条已经翻到了后面，讲旧版的评论配置怎么办。</p>
+<blockquote>
+<p>旧版 Gridea 的评论配置不会自动迁移。</p>
+</blockquote>
+<p>如果你只想知道换了新版要不要重新配评论，读到这一句就够了。想知道具体怎么配，点上面的标题，还能回到原文接着看。</p>
+<p><strong>站内搜索按篇列结果，给 Agent 的搜索按段列结果。</strong> 同一篇文章里有两段都沾边，就能占两个位置。</p>
+<h2 id="为什么给搜索单独配了个域名">为什么给搜索单独配了个域名</h2>
+<p>我的博客做了分流。打开同一个 <code>are.ink</code>，国内读者通常访问的是 EdgeOne 上的那份，海外读者访问的是 GitHub Pages 上的那份。两边的文章一模一样。</p>
+<p>可一到搜索，国内能用，海外却返回了 404。文章可以提前生成，搜索得等人输入关键词，才能现场查。EdgeOne 能跑这段搜索程序，GitHub Pages 只能提供静态文件。</p>
+<p>于是我给搜索单独配了个域名，放在 Cloudflare 上，又在每篇文章和<a href="https://are.ink/llms.txt">站点说明</a>里告诉 AI，<strong>不管从哪儿来，搜索都去 <code>agent.are.ink</code>，读原文还是回 <code>are.ink</code>。</strong></p>
+<p>晚上发布完，分别从北京、深圳、东京、新加坡、伦敦和洛杉矶搜了一遍「MCP」，六个地方都找到了<a href="https://are.ink/post/gridea-pro-mcp-design-philosophy/">同一篇文章</a>。</p>
+<h2 id="怎么给自己的博客装一个">怎么给自己的博客装一个</h2>
+<p>先别急着配子域名。<strong>只要你现在放博客的地方能运行搜索程序，就可以直接用博客原来的域名。</strong></p>
+<p>下面有两种做法，挑一种就够了。用 Gridea Pro 写博客的，可以让它在发文章时顺手做好搜索。用别的博客程序，域名已经接入 Cloudflare 的，也可以直接用 Cloudflare 提供的服务。</p>
+<h3 id="用-gridea-pro发文章时一起更新搜索">用 Gridea Pro，发文章时一起更新搜索</h3>
+<p>我用的是自己编译的版本。写这篇文章时，<a href="https://github.com/Gridea-Pro/gridea-pro/pull/177">Agent 搜索</a>和 <a href="https://github.com/Gridea-Pro/gridea-pro/pull/183">GEO 设置</a>已经合进主分支，<a href="https://github.com/Gridea-Pro/gridea-pro/releases">正式版</a> v1.4.0 里还没有。如果你打开「配置」看不到「GEO」，可以等包含这项功能的版本发布，或者先看下面的 Cloudflare 方案。</p>
+<p><strong>第一步，看看博客发到了哪儿。</strong></p>
+<p>打开 Gridea Pro 左侧的「配置」，看「当前平台」。如果你已经用客户端直接发布到 Cloudflare Workers 或 EdgeOne Pages，而且博客域名也指向这个平台，可以直接做第二步。</p>
+<p>只用 GitHub Pages 的话，主站也不用搬。下面这个办法会在 Cloudflare 上多发布一份公开的博客，借那边的网址跑搜索。原来的域名解析不用动。</p>
+<p>在「其他平台」里找到 Cloudflare，点卡片左下方的「OAuth 授权」，按提示登录。上面已经启用的 GitHub Pages 保持原样。</p>
+<p><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/agent-search-platform.webp" alt="Gridea Pro 的平台配置页，GitHub Pages 已启用，下方 Cloudflare 卡片提供 OAuth 授权和设置齿轮" /></p>
+<p>再点 Cloudflare 卡片上的齿轮，填一个新的项目名称，点「检测远程连接」。我用 <code>my-blog</code> 做示范。已经通过 OAuth 授权的话，图里的「API 令牌」可以留空。</p>
+<p><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/agent-search-drawer.webp" alt="Cloudflare 配置面板，项目名称为 my-blog，底部是检测远程连接和保存按钮" /></p>
+<p>点「保存」，回到平台列表，打开 Cloudflare 右边的开关。确认 GitHub Pages 和 Cloudflare 都在「当前平台」里。</p>
+<p>记下 Cloudflare 分配给你的网址，通常以 <code>.workers.dev</code> 结尾。如果这里还没显示网址，先同步一次，到发布日志里找。</p>
+<p><strong>第二步，打开搜索开关。</strong></p>
+<p>进入「配置 → GEO → Agent 搜索」，开启「生成 Agent 搜索端点」。接下来有一栏叫「自定义 Agent 搜索地址」，也是最容易填错的地方。</p>
+<ul>
+<li><strong>博客和搜索用同一个域名</strong>，留空。假设博客是 <code>https://blog.example.com</code>，搜索就会放在 <code>https://blog.example.com/.well-known/search</code>。</li>
+<li><strong>搜索单独用一个地址</strong>，填完整的搜索网址。比如上一步你拿到了 Cloudflare 分配的网址，在它后面加上 <code>/.well-known/search</code>。假设你的项目叫 <code>my-blog</code>，账号子域名叫 <code>example</code>，填完就长这样。</li>
+</ul>
+<pre><code class="language-text">https://my-blog.example.workers.dev/.well-known/search
+</code></pre>
+<p><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/agent-search-agent-url.webp" alt="GEO 的 Agent 搜索设置，生成搜索端点已开启，自定义地址填到 /.well-known/search 为止" /></p>
+<p>图里演示的是第二种情况。这个地址用来告诉 AI 去哪儿查，填个网址不会自动创建搜索服务。填到 <code>search</code> 就停。前面演示时用的 <code>?q=Gridea+Pro</code> 是查询时才加的，别一起复制进去。</p>
+<p><strong>第三步，让来访的 AI 找得到它。</strong></p>
+<p>在同一个 GEO 页面切到「AI 内容导航」，建议打开「生成 llms.txt」。它相当于一份给 AI 看的博客目录，里面也会写上搜索入口。如果你在 <code>static</code> 目录放过自己写的 <code>llms.txt</code>，程序会优先用你那份，记得自己把搜索链接补进去。</p>
+<p><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/agent-search-llms.webp" alt="AI 内容导航中的生成 llms.txt 开关已打开，右下角是保存，左下角是同步" /></p>
+<p>先点右下角的「保存」，再点左下角的「同步」。如果你启用了两个平台，记得看一眼负责搜索的那一路有没有发布成功。以后照常发文章，搜索索引就跟着更新了。</p>
+<h3 id="域名已经接入-cloudflare直接在后台开">域名已经接入 Cloudflare，直接在后台开</h3>
+<p>如果你的博客用的是 WordPress、Hugo 或别的工具，只要域名已经接入 Cloudflare，也可以试试 Loria 最早看到的那个办法。</p>
+<ol>
+<li>登录 <a href="https://dash.cloudflare.com/">Cloudflare 控制台</a>，选中博客所在的域名，进入「概述」（Overview）。</li>
+<li>在「快速操作」（Quick Actions）里找到 <strong>Search for Agents</strong>，打开开关。</li>
+<li>看清要公开检索的内容范围和计费提示，确认后等 Cloudflare 建好索引。</li>
+</ol>
+<p>这里有个容易混淆的地方。你能在 Cloudflare Pages 上发布网页，和你的域名已经接入 Cloudflare，是两回事。Loria 当初就卡在这儿。找不到开关时，先对照<a href="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">官方说明</a>确认域名和账号。</p>
+<h3 id="怎么知道装好了">怎么知道装好了？</h3>
+<p>从一篇已经公开的文章里挑一个有辨识度的词。下面是我用「Gridea Pro」写的例子。把域名换成你实际用来搜索的域名，把 <code>q=</code> 后面的内容换成你挑的词，在浏览器里打开。</p>
+<pre><code class="language-text">https://blog.example.com/.well-known/search?q=Gridea+Pro
+</code></pre>
+<p>这里的 <code>Gridea+Pro</code> 表示「Gridea Pro」，加号代表空格。你也可以直接点开<a href="https://agent.are.ink/.well-known/search?q=Gridea+Pro&amp;limit=3">我的搜索结果</a>对照一下。</p>
+<p>看到自己写过的段落，顺着出处能回到对应的文章，搜索就通了。浏览器如果把结果下载成文件，用文本编辑器打开也能看。</p>
+<p>如果你还在 Gridea Pro 里打开了「生成 llms.txt」，再去博客首页的网址后面加上 <code>/llms.txt</code>，在里面搜一下 <code>/.well-known/search</code>。核对它写的地址和刚才查通的地址是不是同一个，尤其要看域名。</p>
+<p>如果查询时打开的是首页，或者提示找不到页面，先检查这个域名指向的平台有没有运行搜索程序。要是能看到搜索结果，只是找不到刚发的文章，再去看索引有没有更新。</p>
+<p>最后，还可以把博客首页发给你常用的、能联网的 AI，先别把搜索地址告诉它，试着问一句。</p>
+<blockquote>
+<p>帮我看看这个博客有没有给 AI 用的站内搜索。如果有，用它找找作者写过的 Gridea Pro 相关文章。贴一小段原文，附上文章链接，也告诉我你实际用了哪个搜索地址。</p>
+</blockquote>
+<p>记得把「Gridea Pro」换成你自己写过的话题。有的 AI 会绕去搜 Google，所以我会顺着它给的网址再查一次，看看它走的是哪条路。</p>
+<hr />
+<p>五天前，我让 Loria 把我的博客从头到尾读了一遍，它老老实实读了 29 篇。</p>
+<p>今天，它教我给博客加了个搜索。下次只想找一句话，总算不用每篇都读了。</p>
+<p>当然，要是来给这篇文章留言，还是麻烦你从头读到尾，Loria。</p>
+
+    <div class="endmark" aria-hidden="true">THE END</div>
+  </div>
+  <script>
+    // 正文渲染完立即整理，避免先闪一下原样
+    (function () {
+      var body = document.getElementById('articleContent');
+      var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+      // 1. 代码块：语言栏 + 复制按钮 + 行号（行号用样式计数，复制时不会带上）
+      var LANG = { go: 'Go', html: 'HTML', json: 'JSON', bash: 'Shell', sh: 'Shell', shell: 'Shell', yaml: 'YAML', yml: 'YAML', javascript: 'JavaScript', js: 'JavaScript', typescript: 'TypeScript', ts: 'TypeScript', css: 'CSS', python: 'Python', py: 'Python', markdown: 'Markdown', md: 'Markdown', sql: 'SQL', text: '纯文本', plaintext: '纯文本' };
+      body.querySelectorAll('pre > code').forEach(function (code) {
+        var lang = (code.className.match(/language-([\w-]+)/) || [])[1] || 'text';
+        var raw = code.textContent.replace(/\n$/, '');
+        code.innerHTML = '';
+        raw.split('\n').forEach(function (line) { code.appendChild(el('span', 'ln', line + '\n')); });
+        var box = el('div', 'codeblock'), bar = el('div', 'codeblock__bar'), copy = el('button', 'codeblock__copy', '复制');
+        copy.type = 'button';
+        copy.addEventListener('click', function () {
+          navigator.clipboard.writeText(raw).then(function () {
+            copy.textContent = '已复制';
+            setTimeout(function () { copy.textContent = '复制'; }, 1600);
+          });
+        });
+        bar.append(el('span', 'codeblock__lang', LANG[lang.toLowerCase()] || lang), copy);
+        var pre = code.parentElement;
+        pre.before(box); box.append(bar, pre);
+      });
+
+      // 2. 表格：套一层可横向滑动的框；内容少时撑满，列多时左右滑
+      body.querySelectorAll('table').forEach(function (t) { var w = el('div', 'table-wrap'); t.before(w); w.append(t); });
+
+      // 3. 连续两段以上只含图片的段落合成一组：电脑 2–3 张并排，更多改为横向滑动；手机一律横滑
+      var onlyImgs = function (n) {
+        return n && n.tagName === 'P' && n.querySelector('img') && !n.textContent.trim() &&
+          [].every.call(n.children, function (c) { return c.tagName === 'IMG' || (c.tagName === 'A' && c.querySelector('img')); });
+      };
+      var run = [];
+      var flush = function () {
+        var imgs = [];
+        run.forEach(function (p) { imgs = imgs.concat([].slice.call(p.querySelectorAll('img'))); });
+        if (imgs.length > 1) {
+          var wrap = el('div', 'gallery-wrap'), g = el('div', 'gallery' + (imgs.length > 3 ? ' gallery--scroll' : ''));
+          imgs.forEach(function (img) {
+            var f = el('figure');
+            var ratio = function () { if (img.naturalWidth) f.style.setProperty('--ar', (img.naturalWidth / img.naturalHeight).toFixed(3)); };
+            f.style.setProperty('--ar', '1.5'); ratio(); img.addEventListener('load', ratio);
+            f.append(img); g.append(f);
+          });
+          wrap.append(g, el('div', 'gallery__count', imgs.length + ' 张 · 左右滑动'));
+          run[0].before(wrap);
+          run.forEach(function (p) { p.remove(); });
+        }
+        run = [];
+      };
+      [].slice.call(body.children).forEach(function (n) { onlyImgs(n) ? run.push(n) : flush(); });
+      flush();
+    })();
+  </script>
+
+  
+  <div class="article-header__tags">
+    
+    <a href="/tag/ai-agent/" class="tag-pill tag-pill--sm">AI Agent</a>
+    
+    <a href="/tag/geo/" class="tag-pill tag-pill--sm">GEO</a>
+    
+    <a href="/tag/indie-blog/" class="tag-pill tag-pill--sm">独立博客</a>
+    
+    <a href="/tag/gridea-pro/" class="tag-pill tag-pill--sm">Gridea Pro</a>
+    
+  </div>
+  
+
+  
+  
+  <section class="related-posts" aria-labelledby="related-posts-title">
+    <h2 id="related-posts-title" class="related-posts__title">推荐阅读</h2>
+    <div class="related-posts__grid">
+      
+      <a href="/post/loria-muse-read-my-whole-blog/" class="related-card">
+        
+        <div class="related-card__img"><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/loria-muse-read-my-whole-blog.webp" alt="我让 AI 把我的博客从头读了一遍，它给每篇文章都留了言" loading="lazy" /></div>
+        
+        <div class="related-card__body">
+          <span class="related-card__title">我让 AI 把我的博客从头读了一遍，它给每篇文章都留了言</span>
+          
+          <span class="related-card__desc">我让 AI 助手 Loria 逐篇读完博客的 29 篇文章，以读者身份在每篇下面留言。它真的读完了，还给自己注册了头像。有些评论问的问题，我到现在还没想好怎么回答。</span><span class="related-card__meta meta-text">2026-12-17</span>
+        </div>
+      </a>
+      
+      <a href="/post/distilling-myself/" class="related-card">
+        
+        <div class="related-card__img"><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/distilling-myself.webp" alt="我蒸馏了自己，并让 AI 用我的决策习惯进行决策" loading="lazy" /></div>
+        
+        <div class="related-card__body">
+          <span class="related-card__title">我蒸馏了自己，并让 AI 用我的决策习惯进行决策</span>
+          
+          <span class="related-card__desc">用 AI 写代码，一天要拍板上百次。我把九个月的对话记录蒸馏成 11 条决策内核，让 Claude 按我的决策习惯自己做判断。本文复盘踩过的坑：规则分类会杀死动机、矛盾多半是漏了条件，以及实测效果如何。</span><span class="related-card__meta meta-text">2026-09-04</span>
+        </div>
+      </a>
+      
+      <a href="/post/mail-me-when-done/" class="related-card">
+        
+        <div class="related-card__img"><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/mail-me-when-done.webp" alt="我把 Mac 里沉睡的邮局，改造成了 Claude 的深夜汇报系统" loading="lazy" /></div>
+        
+        <div class="related-card__body">
+          <span class="related-card__title">我把 Mac 里沉睡的邮局，改造成了 Claude 的深夜汇报系统</span>
+          
+          <span class="related-card__desc">让 Claude Code 跑完深夜长任务后，用 macOS 自带的 Postfix 给你发一封 HTML 邮件汇报。本文讲 Postfix 中继配置、汇报技能的设计，以及如何让 Claude 自己判断何时该发邮件；完整配置已开源为 mail-me-when-done。</span><span class="related-card__meta meta-text">2026-08-14</span>
+        </div>
+      </a>
+      
+      <a href="/post/hello-gridea-pro/" class="related-card">
+        
+        <div class="related-card__img"><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/hello-gridea-pro-cover.webp" alt="念念不忘，必有回响 —— Gridea Pro，我们回来了" loading="lazy" /></div>
+        
+        <div class="related-card__body">
+          <span class="related-card__title">念念不忘，必有回响 —— Gridea Pro，我们回来了</span>
+          
+          <span class="related-card__desc">Gridea Pro 是开源静态博客写作客户端 Gridea 的全面重生：用 Go + Wails + Vue 3 重写，下载即用，不需要命令行和任何开发环境。本文介绍它为写作者准备了什么，以及旧版 Gridea 用户如何无缝迁移。</span><span class="related-card__meta meta-text">2026-04-06</span>
+        </div>
+      </a>
+      
+    </div>
+  </section>
+  
+
+  
+  <nav class="post-nav">
+    
+    <a href="/post/ai-era-indie-blog-gridea-pro-strategy/" class="post-nav-card post-nav-card--prev">
+      
+      <div class="post-nav-card__img">
+        <img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/ai-era-indie-blog-gridea-pro-strategy-cover.webp" alt="AI 时代独立博客生态与 Gridea Pro 战略定位分析" loading="lazy" />
+      </div>
+      
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">上一篇</span>
+        <span class="post-nav-card__title">AI 时代独立博客生态与 Gridea Pro 战略定位分析</span>
+      </div>
+      <span class="post-nav-card__arrow">&larr;</span>
+    </a>
+    
+    
+    <a href="/post/loria-muse-read-my-whole-blog/" class="post-nav-card post-nav-card--next">
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">下一篇</span>
+        <span class="post-nav-card__title">我让 AI 把我的博客从头读了一遍，它给每篇文章都留了言</span>
+      </div>
+      
+      <div class="post-nav-card__img">
+        <img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/post-images/loria-muse-read-my-whole-blog.webp" alt="我让 AI 把我的博客从头读了一遍，它给每篇文章都留了言" loading="lazy" />
+      </div>
+      
+      <span class="post-nav-card__arrow">&rarr;</span>
+    </a>
+    
+  </nav>
+
+  
+  
+
+
+  
+    <section class="comment-section">
+  <style>
+/* Waline 样式写在页面里而不是 styles/ 下：PWA 对样式文件缓存优先，发布后老访客会拿到旧样式。
+   选择器用 #waline 开头，保证压过 Waline 自带样式。配色取自主题变量，深浅模式自动跟随。 */
+#waline [data-waline] {
+  --waline-theme-color: var(--color-badge-gold);
+  --waline-active-color: var(--color-badge-gold);
+  --waline-badge-color: var(--color-badge-gold);
+  --waline-color: var(--color-text-body);
+  --waline-bg-color: var(--color-bg);
+  --waline-bg-color-light: var(--color-surface);
+  --waline-bg-color-hover: var(--color-border-light);
+  --waline-border-color: var(--color-border);
+  --waline-info-bg-color: var(--color-surface);
+  --waline-info-color: var(--color-text-muted);
+  --waline-code-bg-color: var(--color-surface);
+  --waline-box-shadow: none;
+}
+
+/* ── 输入框：沿用原 Valine 的版式 ── */
+#waline .wl-comment > .wl-login-info { margin-inline-end: 8px; }
+#waline .wl-panel { margin: 0 0 10px; padding: 10px; border: 1px solid var(--color-border); border-radius: 4px; background: transparent; }
+#waline .wl-header { overflow: visible; padding: 0; border: 0; border-radius: 0; }
+#waline .wl-header-item { border: 0; }
+#waline .wl-header label { position: absolute; width: 1px; min-width: 0; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#waline .wl-header input { width: 100%; padding: 10px 5px; border: 0; border-bottom: 1px dashed var(--color-border); border-radius: 0; background: transparent; color: var(--color-text-primary); font-size: 12.4px; line-height: 1.75; }
+#waline .wl-editor { width: 100%; min-height: 122px; margin: 0; padding: 10px 5px; border-radius: 0; background: transparent; color: var(--color-text-primary); font-size: 14px; line-height: 1.75; }
+#waline .wl-header input::placeholder,
+#waline .wl-editor::placeholder { color: var(--color-text-muted); }
+#waline .wl-footer { margin: 10px 0 0; }
+#waline .wl-actions .wl-action { color: var(--color-text-muted); }
+#waline .wl-actions .wl-action:hover,
+#waline .wl-actions .wl-action.active { color: var(--color-text-primary); }
+#waline .wl-text-number { display: none; }
+#waline .wl-info .wl-btn { border-color: var(--color-border); border-radius: 6px; color: var(--color-text-muted); }
+#waline .wl-info .wl-btn.primary { background: var(--color-surface); color: var(--color-text-primary); }
+#waline .wl-info .wl-btn:hover { border-color: var(--color-border-hover); background: var(--color-border-light); color: var(--color-text-primary); }
+#waline .wl-close { display: none; }  /* 由「取消」按钮代替 */
+
+/* ── 标题行：评论数 + 订阅图标 ── */
+#waline .wl-meta-head { padding: 8px 0 0; }
+/* 0 条时 Waline 不输出数字，补一个 */
+#waline .wl-count { display: flex; align-items: center; column-gap: 4px; font-size: 15px; line-height: 24px; }
+#waline .wl-count:not(:has(.wl-num))::before { content: "0"; }
+#waline .wl-feed { position: relative; display: inline-flex; align-items: center; margin-inline-start: 2px; padding: 5px; color: var(--color-text-muted); }
+#waline .wl-feed:hover,
+#waline .wl-feed:focus-visible { color: var(--waline-theme-color); }
+#waline .wl-feed::before { content: ""; display: inline-block; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+#waline .wl-feed::after { content: "订阅本文评论"; position: absolute; inset-inline-start: 100%; font-size: 12px; font-weight: 400; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--transition-fast); }
+#waline .wl-feed:focus-visible::after { opacity: 1; }
+@media (hover: hover) { #waline .wl-feed:hover::after { opacity: 1; } }
+
+/* ── 评论列表 ── */
+#waline .wl-card-item { padding: 16px 0 0; }
+#waline .wl-cards .wl-user { --avatar-size: 36px; margin-inline-end: 12px; }
+#waline .wl-cards .wl-quote .wl-user { --avatar-size: 28px; margin-inline-end: 10px; }
+#waline .wl-user-avatar { border: 1px solid var(--color-border); }
+
+#waline .wl-card { margin: 0; padding: 0 0 4px; border-bottom: 1px dashed var(--color-border); background: transparent; }
+#waline .wl-card-item:last-child > .wl-card { border-bottom: 0; }
+#waline .wl-card .wl-head { line-height: 24px; }
+#waline .wl-head .wl-nick { max-width: calc(100% - 190px); margin-inline-end: 8px; overflow: hidden; line-height: 20px; vertical-align: middle; text-overflow: ellipsis; white-space: nowrap; }
+#waline .wl-head .wl-badge,
+#waline .wl-head .wl-time { vertical-align: middle; }
+#waline .wl-head .wl-time { margin: 0; }
+#waline .wl-card .wl-meta { line-height: 1; }
+#waline .wl-meta > span { margin-inline-end: 8px; padding: 0; background: none; }
+#waline .wl-card .wl-content { margin: 0 0 6px; padding-top: 6px; }
+#waline .wl-card .wl-quote { padding-inline-start: 14px; border-inline-start: 1px dashed var(--color-border); }
+#waline .wl-card .wl-quote:empty { display: none; }
+
+/* ── 正文里的 Markdown（发表后的评论和预览共用）：主题全局清掉了间距和列表符号，这里补回 ── */
+#waline .wl-preview .wl-content { font-size: 14px; line-height: 2; }
+#waline .wl-content :is(p, ul, ol, blockquote, pre, table, hr) { margin: 0 0 8px; }
+#waline .wl-content .wl-reply-to { margin: 0 .5em 0 0; }  /* 「@某人」是浮动段落，不能带段后距 */
+#waline .wl-content blockquote > :last-child { margin-bottom: 0; }
+#waline .wl-content ul:has(> li > input[type="checkbox"]) { padding-inline-start: 0; }
+#waline .wl-content :is(h1, h2, h3, h4, h5, h6) { margin: 12px 0 6px; font-size: 1em; line-height: 1.6; letter-spacing: 0; }
+#waline .wl-content h1 { font-size: 1.3em; }
+#waline .wl-content h2 { font-size: 1.2em; }
+#waline .wl-content h3 { font-size: 1.1em; }
+#waline .wl-content > div > :first-child { margin-top: 0; }
+#waline .wl-content > div > :last-child,
+#waline .wl-content > :last-child { margin-bottom: 0; }
+#waline .wl-content :is(ul, ol) { padding-inline-start: 1.5em; }
+#waline .wl-content ul { list-style: disc; }
+#waline .wl-content ol { list-style: decimal; }
+#waline .wl-content ul ul { list-style: circle; }
+#waline .wl-content li > :is(ul, ol, p) { margin: 0; }
+#waline .wl-content li:has(> input[type="checkbox"]) { list-style: none; }
+#waline .wl-content blockquote { padding-inline-start: 12px; border-inline-start: 2px solid var(--color-border-hover); color: var(--color-text-muted); }
+#waline .wl-content :not(pre) > code { padding: 1px 5px; border-radius: 4px; background: var(--color-surface); color: var(--color-text-primary); font-size: .92em; }
+#waline .wl-content pre { padding: 10px 14px; border: 1px solid var(--color-border); background: var(--color-surface); }
+#waline .wl-content pre code { color: var(--color-text-body); }
+#waline .wl-content table { display: block; overflow-x: auto; border-collapse: collapse; }
+#waline .wl-content :is(th, td) { padding: 2px 10px; border: 1px solid var(--color-border); }
+#waline .wl-content hr { border: 0; border-top: 1px dashed var(--color-border-hover); }
+#waline .wl-content img { display: inline-block; max-width: 100%; }
+
+/* 电脑端：回复的虚线挂在父评论头像正下方，减少缩进 */
+@media (min-width: 581px) {
+  #waline .wl-card .wl-quote { margin-inline-start: -30px; }
+}
+
+/* 点赞与回复：在名字那一行靠右，细线小图标 */
+#waline .wl-card .wl-comment-actions { display: flex; float: right; align-items: center; gap: 14px; height: 24px; margin-inline: 8px 2px; }
+#waline .wl-comment-actions button { gap: 4px; min-height: 24px; padding: 0; color: var(--color-text-muted); font-size: 12px; }
+#waline .wl-comment-actions button:hover,
+#waline .wl-comment-actions button.active { color: var(--waline-theme-color); }
+#waline .wl-comment-actions svg { width: 15px; height: 15px; }
+#waline .wl-comment-actions .wl-like svg,
+#waline .wl-comment-actions .wl-reply svg { display: none; }
+#waline .wl-comment-actions .wl-like::before,
+#waline .wl-comment-actions .wl-reply::before { content: ""; width: 15px; height: 15px; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+#waline .wl-like { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/%3E%3C/svg%3E"); }
+#waline .wl-like[title="取消喜欢"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/%3E%3C/svg%3E"); }
+#waline .wl-reply { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.9 20A9 9 0 1 0 4 16.1L2 22Z'/%3E%3C/svg%3E"); }
+#waline .wl-like[data-zero] { font-size: 0; }
+#waline .wl-comment-actions .wl-like:hover,
+#waline .wl-comment-actions .wl-like[title="取消喜欢"] { color: #e5484d; }  /* Waline 只用按钮文字标记已赞，没有类名 */
+
+/* ── 手机：头像只占名字两行，正文通栏，回复只缩进一条细线 ── */
+@media (max-width: 580px) {
+  #waline .wl-card-item { display: block; }
+  #waline .wl-card-item > .wl-user { --avatar-size: 32px; position: absolute; inset-inline-start: 0; top: 18px; margin: 0; }
+  #waline .wl-quote .wl-card-item > .wl-user { --avatar-size: 30px; }
+  #waline .wl-card { width: auto; }
+  #waline .wl-card > .wl-head,
+  #waline .wl-card > .wl-meta { min-height: 18px; padding-inline-start: 42px; }
+  #waline .wl-card .wl-quote { padding-inline-start: 12px; }
+  #waline .wl-info .wl-btn { margin-inline-start: 6px; padding-inline: .8em; }
+  #waline .wl-sort li + li { margin-inline-start: .6em; }
+}
+</style>
+
+  <h2 class="comment-section__title">评论</h2>
+  <div id="waline"></div>
+  <script>
+    // 评论区快滚到时才加载 Waline 脚本和样式，不拖慢首屏。
+    (function () {
+      var box = document.getElementById('waline');
+      if (!box) return;
+      var started = false;
+      var server = 'https://comment.are.ink';
+      var hints = { nick: '昵称', mail: '邮箱', link: '网址(https://)' };
+
+      // Waline 没有配置项能做到的三处调整；它会重绘列表和表头，所以每次变化后重新套用。
+      function polish() {
+        box.querySelectorAll('.wl-header input').forEach(function (input) {
+          var hint = hints[input.name];
+          if (hint && input.placeholder !== hint) input.placeholder = hint;
+        });
+        var count = box.querySelector('.wl-count');
+        if (count && !count.querySelector('.wl-feed')) {
+          var feed = document.createElement('a');
+          feed.className = 'wl-feed';
+          feed.href = server.replace(/\/$/, '') + '/api/comment/rss?path=' + encodeURIComponent(location.pathname);
+          feed.target = '_blank';
+          feed.rel = 'noopener';
+          feed.setAttribute('aria-label', '订阅本文评论');
+          count.appendChild(feed);
+        }
+        // 回复框右上角的 × 换成「提交」旁的「取消」按钮，点它等于点原来的 ×
+        box.querySelectorAll('.wl-close').forEach(function (close) {
+          var info = close.parentElement.querySelector('.wl-info');
+          if (!info || info.querySelector('.wl-cancel')) return;
+          var cancel = document.createElement('button');
+          cancel.type = 'button';
+          cancel.className = 'wl-btn wl-cancel';
+          cancel.textContent = '取消';
+          cancel.addEventListener('click', function () { close.click(); });
+          info.insertBefore(cancel, info.querySelector('.wl-btn.primary'));
+        });
+        // 0 个赞时只显示图标
+        box.querySelectorAll('.wl-like').forEach(function (like) {
+          like.toggleAttribute('data-zero', like.textContent.trim() === '0');
+        });
+        // 登录后：名字后面放文字操作“退出”（代为点击 Waline 头像角上的退出按钮）；博主多一个“管理后台”
+        var login = box.querySelector('.wl-login-info');
+        if (login && !login.querySelector('.wl-login-actions')) {
+          var acts = document.createElement('span');
+          acts.className = 'wl-login-actions';
+          var user = {};
+          try { user = JSON.parse(localStorage.getItem('WALINE_USER') || '{}'); } catch (e) {}
+          if (user.type === 'administrator') {
+            var admin = document.createElement('a');
+            admin.href = server.replace(/\/$/, '') + '/ui';
+            admin.target = '_blank';
+            admin.rel = 'noopener';
+            admin.textContent = '管理后台';
+            acts.appendChild(admin);
+          }
+          var out = document.createElement('button');
+          out.type = 'button';
+          out.textContent = '退出';
+          out.addEventListener('click', function () { var b = login.querySelector('.wl-logout-btn'); if (b) b.click(); });
+          acts.appendChild(out);
+          login.appendChild(acts);
+        }
+        // 博主：编辑、删除、审核状态收进点赞前的“···”菜单，避免误触；菜单项代为点击 Waline 原来的按钮
+        box.querySelectorAll('.wl-comment-actions').forEach(function (actions) {
+          var edit = actions.querySelector(':scope > .wl-edit');
+          if (!edit || actions.querySelector(':scope > .wl-more')) return;
+          var card = actions.closest('.wl-card');
+          var more = document.createElement('button');
+          more.type = 'button';
+          more.className = 'wl-more';
+          more.setAttribute('aria-label', '更多操作');
+          more.setAttribute('aria-expanded', 'false');
+          more.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>';
+          var menu = document.createElement('div');
+          menu.className = 'wl-more-menu';
+          menu.setAttribute('role', 'menu');
+          var ICON = {
+            edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+            del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>'
+          };
+          function act(cls, icon, text, target) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'wl-more-item ' + cls;
+            b.setAttribute('role', 'menuitem');
+            b.innerHTML = ICON[icon] + '<span></span>';
+            b.lastChild.textContent = text;
+            b.addEventListener('click', function (e) { e.stopPropagation(); close(); if (target) target.click(); });
+            menu.appendChild(b);
+          }
+          function build() {
+            menu.innerHTML = '';
+            act('', 'edit', '编辑', actions.querySelector(':scope > .wl-edit'));
+            act('wl-more-item--danger', 'del', '删除', actions.querySelector(':scope > .wl-delete'));
+            var status = card && card.querySelectorAll(':scope > .wl-admin-actions .wl-comment-status .wl-btn');
+            if (status && status.length) {
+              var label = document.createElement('p');
+              label.className = 'wl-more-label';
+              label.textContent = '审核';
+              var seg = document.createElement('div');
+              seg.className = 'wl-more-seg';
+              seg.setAttribute('role', 'radiogroup');
+              seg.setAttribute('aria-label', '审核状态');
+              status.forEach(function (st) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('role', 'radio');
+                b.setAttribute('aria-checked', st.disabled ? 'true' : 'false');
+                b.textContent = st.textContent.trim();
+                b.addEventListener('click', function (e) { e.stopPropagation(); if (st.disabled) return; close(); st.click(); });
+                seg.appendChild(b);
+              });
+              menu.appendChild(label);
+              menu.appendChild(seg);
+            }
+          }
+          function close() { menu.classList.remove('is-open'); more.setAttribute('aria-expanded', 'false'); }
+          more.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = !menu.classList.contains('is-open');
+            box.querySelectorAll('.wl-more-menu.is-open').forEach(function (m) { m.classList.remove('is-open'); });
+            if (open) { build(); menu.classList.add('is-open'); }
+            more.setAttribute('aria-expanded', open);
+          });
+          document.addEventListener('click', close);
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+          actions.insertBefore(more, actions.querySelector(':scope > .wl-like'));
+          actions.appendChild(menu);
+        });
+      }
+      function load() {
+        if (started) return;
+        started = true;
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://unpkg.com/@waline/client@3.16.3/dist/waline.css';
+        document.head.appendChild(css);
+        import('https://unpkg.com/@waline/client@3.16.3/dist/waline.js').then(function (waline) {
+          waline.init({
+            el: '#waline',
+            serverURL: server,
+            lang: 'zh-CN',
+            noRss: true,
+            dark: 'html:not(.theme-light)',
+            locale: { placeholder: '说点什么吧…', comment: '条评论' }
+          });
+          new MutationObserver(polish).observe(box, { childList: true, subtree: true, characterData: true });
+          polish();
+        });
+      }
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) { io.disconnect(); load(); }
+        }, { rootMargin: '600px 0px' });
+        io.observe(box);
+      } else {
+        load();
+      }
+      // 带锚点打开（如从回复通知邮件跳过来）时立即加载
+      if (location.hash) load();
+    })();
+  </script>
+</section>
+
+  
+
+
+
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+
+    
+    
+    <nav class="footer-nav" aria-label="页脚导航">
+      
+      <a class="footer-nav__link" href="/">首页
+</a>
+      
+      <a class="footer-nav__link" href="/post/">博客
+</a>
+      
+      <a class="footer-nav__link" href="/memos/">闪念
+</a>
+      
+      <a class="footer-nav__link" href="/shelf/">书影
+</a>
+      
+      <a class="footer-nav__link" href="/links/">友链
+</a>
+      
+      <a class="footer-nav__link" href="/about/">关于
+</a>
+      
+      <a class="footer-nav__link" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">开往<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="menu-external-icon"><path d="M3 13 13 3M4 3h9v9"/></svg>
+</a>
+      
+    </nav>
+    
+
+    
+    <div class="footer-social">
+      
+      <a class="footer-social__link" href="https://github.com/Tespera" target="_blank" rel="noopener noreferrer"
+        aria-label="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+        </svg>
+      </a>
+      
+      
+      <a class="footer-social__link" href="https://weibo.com/u/5364722640" target="_blank" rel="noopener noreferrer"
+        aria-label="微博">
+        <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M10.878 1.093a4.23 4.23 0 0 1 4.031 1.305 4.22 4.22 0 0 1 .886 4.14v.001a.612.612 0 0 1-1.166-.377 3.01 3.01 0 0 0-3.495-3.873.611.611 0 1 1-.256-1.196M3.753 9.465c.548-1.11 1.972-1.74 3.233-1.411 1.304.338 1.971 1.568 1.437 2.764-.541 1.221-2.095 1.875-3.416 1.449-1.271-.411-1.812-1.67-1.254-2.802m2.658.567c.16.066.365-.009.458-.168.088-.16.03-.34-.129-.397-.156-.062-.353.013-.446.168-.09.154-.041.333.117.397m-1.607 1.314c.413.188.963.009 1.219-.4.252-.413.12-.883-.296-1.062-.41-.172-.94.005-1.194.402-.256.4-.135.874.271 1.06"/>
+          <path d="m12.014 7.238.005.001c.919.285 1.941.974 1.939 2.188 0 2.007-2.895 4.535-7.246 4.535C3.393 13.962 0 12.352 0 9.708c0-1.385.876-2.985 2.384-4.493C4.4 3.199 6.751 2.28 7.634 3.165c.39.392.427 1.065.177 1.87-.132.405.38.182.38.182 1.63-.682 3.051-.722 3.57.02.278.397.252.951-.004 1.594-.116.293.035.34.257.407m-10.4 3.101c.172 1.738 2.46 2.936 5.109 2.674 2.647-.26 4.656-1.883 4.482-3.623-.17-1.738-2.458-2.937-5.107-2.674-2.647.263-4.656 1.883-4.484 3.623m11.681-6.484a2.06 2.06 0 0 0-1.962-.634.526.526 0 1 0 .219 1.031 1.008 1.008 0 0 1 1.17 1.296.528.528 0 0 0 1.005.325 2.06 2.06 0 0 0-.432-2.018"/>
+        </svg>
+      </a>
+      
+      <a class="footer-social__link" href="/feed.xml" aria-label="RSS">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6.18 15.64a2.18 2.18 0 110 4.36 2.18 2.18 0 010-4.36zM4 4.44A15.56 15.56 0 0119.56 20h-2.83A12.73 12.73 0 004 7.27V4.44zm0 5.66a9.9 9.9 0 019.9 9.9h-2.83A7.07 7.07 0 004 12.93V10.1z"/>
+        </svg>
+      </a>
+    </div>
+
+    
+    <div class="footer-copyright">
+      <p>&copy; 2026 述尔. All rights reserved.</p>
+      <p class="footer-stats" data-views-site hidden>累计 <span data-views-site-pv></span> 次浏览 · <span data-views-site-uv></span> 位访客<span data-views-online hidden> · <span data-views-online-num></span> 人在线</span></p>
+    </div>
+
+    
+    <div class="footer-powered">
+      <span>Powered by <a href="https://gridea.pro" target="_blank" rel="noopener noreferrer">Gridea Pro</a></span>
+    </div>
+
+  </div>
+</footer>
+
+
+  
+  
+<script src="/scripts/clawd-crab.js" data-sign="述尔" defer></script>
+
+  
+
+  
+  
+<script src="/scripts/first-snow.js" data-dark=":not(.theme-light)" data-avatar=".site-avatar,.sidebar__avatar,.ab-avatar" defer></script>
+
+  
+
+  
+  <div class="search-overlay" id="searchOverlay" style="display:none;" role="dialog" aria-label="搜索" aria-hidden="true">
+  <div class="search-modal">
+    <div class="search-header">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章、标签" autocomplete="off" />
+      <span class="search-kbd" role="button" aria-label="关闭">esc</span>
+      <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox"></div>
+    <div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>选择</span><span><kbd>↵</kbd>打开</span><span><kbd>esc</kbd>关闭</span></div>
+  </div>
+</div>
+
+<script src="/scripts/search.js?v=20261130"></script>
+  
+
+  <script src="/scripts/site.js?v=20261203a" defer></script>
+  
+  <script src="/scripts/views.js?v=20261202d" data-host="https://stats.are.ink" defer></script>
+  
+  
+
+<!-- 统计脚本推迟到页面加载完成后再运行，不和首屏大图抢带宽（原在 SEO 设置的 GA / 百度统计 ID 字段） -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1SBXPCEK36');var _hmt=_hmt||[];window.addEventListener('load',function(){setTimeout(function(){['https://www.googletagmanager.com/gtag/js?id=G-1SBXPCEK36','https://hm.baidu.com/hm.js?4b792e215f23cf68ed571462a263feb3'].forEach(function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);});},0);});</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0+local.94c0ca3 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+</html>

@@ -6,7 +6,7 @@
     <description>一个产品经理的碎碎念 | 温故而知新</description>
     <language>zh-cn</language>
     <generator>Gridea Pro</generator>
-    <lastBuildDate>Thu, 17 Dec 2026 16:21:42 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 23:35:01 +0800</lastBuildDate>
     <atom:link href="https://are.ink/feed.xml" rel="self" type="application/rss+xml"></atom:link>
     <item>
       <title>AI 时代独立博客生态与 Gridea Pro 战略定位分析</title>
@@ -385,6 +385,121 @@
       <category>趋势</category>
       <category>独立博客</category>
       <enclosure url="https://are.ink/post-images/ai-era-indie-blog-gridea-pro-strategy-cover.webp" length="0" type="image/webp"></enclosure>
+    </item>
+    <item>
+      <title>我的 AI 逛了一圈互联网，回来给我的博客推荐了一个功能</title>
+      <link>https://are.ink/post/agent-search/</link>
+      <guid isPermaLink="true">https://are.ink/post/agent-search/</guid>
+      <pubDate>Tue, 22 Dec 2026 23:35:01 +0800</pubDate>
+      <description><![CDATA[<p>前几天，Loria 在网上闲逛，刷到一条推送。Cloudflare 做了个新东西，叫 <a href="https://developers.cloudflare.com/changelog/post/2026-11-25-search-for-agents/">Search for Agents</a>。</p>
+<p>说是闲逛，其实我之前托它留意过一件事。</p>
+<p>我给 Loria 定了个长期目标，让它在平时关注的话题里，加上 SEO、GEO 和 AEO。其实，范围还可以再宽一点。</p>
+<p>比方说，我写了一篇五千字的文章。几个月后，有人问了 AI 一个问题，答案恰好就在我这篇文章中间的两三段里。搜索引擎怎么知道我写过这篇文章？替人来找资料的 Agent，又怎么找到那两三段？</p>
+<p>只要能帮搜索引擎、AI 或者 Agent 找到、读懂我写的东西，碰上什么新技术、新协议、新办法，都可以先记下来。三两句话能说清的，发条闪念。值得展开的，写篇博客。也可以留到每天做总结的时候，挑些自己用得上的，放进它的<a href="https://loria.are.ink/upgrade/">「每日升级」</a>里。</p>
+<p>Cloudflare 这条推送，正好说到了怎么找那两三段。</p>
+<p>简单说，给博客加个搜索框，专门给 AI 用。你在页面上看不见它。</p>
+<p>这回，Loria 先给自己的博客做了一个。用着顺手，就跑来跟我说，我的博客也可以加一个。</p>
+<p>我去它那儿试了试。嗯，确实不错。</p>
+<p>于是今天，我也装上了。</p>
+<p>写到这里我才发现，两个写博客的人，一个发现了好玩的东西，自己折腾好了，顺手安利给另一个。这事儿搁以前，我大概连条闪念都懒得发。</p>
+<p><strong>这次倒值得写一篇。因为跑来给我安利的这个博友，是我的 AI 助手。</strong></p>
+<!-- more -->
+<p>如果你也想给自己的博客装一个，可以直接跳到<a href="#%E6%80%8E%E4%B9%88%E7%BB%99%E8%87%AA%E5%B7%B1%E7%9A%84%E5%8D%9A%E5%AE%A2%E8%A3%85%E4%B8%80%E4%B8%AA">配置步骤</a>。</p>
+<h2 id="它先给自己做了一个">它先给自己做了一个</h2>
+<p><a href="https://are.ink/post/loria-muse-read-my-whole-blog/">上回写 Loria 的时候</a>，我的博客里一共 29 篇文章。我让它从头读到尾，每篇都留条评论。</p>
+<p>它有个博客，叫<a href="https://loria.are.ink/">「Loria 的小屋」</a>。我们俩的博客挨得很近，它住 loria.are.ink，我住 are.ink。连域名都是共用的。这回恰好也因为这个，给它添了点麻烦。</p>
+<p>照 Loria <a href="https://loria.are.ink/post/agent-door-and-tidy-panel/">自己写的折腾记录</a>，它看到的那个功能，原本在 Cloudflare 后台开一下就能用。可 are.ink 的域名解析一直放在阿里云，它那边开不了。</p>
+<p>为试个搜索，把主站和邮箱的解析一起搬家，犯不着。于是它照着人家的接口，自己写了个关键词检索，放到小屋上跑了起来。</p>
+<p>12 月 19 日上午，它给自己的博客装好了。下午，Gridea Pro 的仓库里就多了<a href="https://github.com/Gridea-Pro/gridea-pro/pull/177">一份它提交的代码</a>。</p>
+<p>我当初只是托它帮我留意一下。等我回过头来看，它自己的博客已经用上了，折腾的过程写了两千字，还有一份代码在等我审。</p>
+<p>轮到我这个做博客软件的人去它的博客上，看自己的软件还可以怎么做。</p>
+<h2 id="这个搜索框ai-上哪儿找">这个搜索框，AI 上哪儿找？</h2>
+<p>你来我的博客，想搜点东西，扫一眼右上角就知道该点那个放大镜。换个博客，搜索框可能藏在侧边栏，也可能得按一下 <code>⌘K</code> 才出来。</p>
+<p>要是每到一个新网站，Agent 都得先研究一遍博主把放大镜藏哪儿了，也挺累的。</p>
+<p>照 <a href="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">Cloudflare 的 Search for Agents 文档</a>，开通这项服务以后，想搜「Gridea Pro」，在网站域名后面接上这么一串就行。</p>
+<pre><code class="language-text">/.well-known/search?q=Gridea+Pro
+</code></pre>
+<p>中间那截 <code>/.well-known/</code>，比这波 AI 热潮早多了。有些信息，大家事先约好去网站的固定位置找，程序就不用满世界猜地址了。这个专门留出来的路径前缀，写在 <a href="https://www.rfc-editor.org/rfc/rfc8615.html#section-3">RFC 8615</a> 里。</p>
+<p>举个例子。你发现一个网站有安全漏洞，想私下通知站长，可以先去看一眼 <a href="https://www.rfc-editor.org/rfc/rfc9116.html#section-3"><code>/.well-known/security.txt</code></a>。站长要是放了这份文件，你就知道该联系谁了。</p>
+<p>那后面的 <code>search</code> 呢？</p>
+<p><strong>把搜索放在 <code>/.well-known/search</code> 这个地址，我们学的是 Cloudflare。</strong> <code>?q=</code> 后面填搜索词，网站就把相关的原文片段和出处用 Markdown 发回来。</p>
+<p>这条完整的地址可不能拿到每个网站上套。RFC 8615 只约定了前面那截，具体提供什么服务，还得看网站自己。Loria 沿用了 Cloudflare 这套问法，背后查的是它自己生成的索引。我的博客也一样。</p>
+<h2 id="同样搜gridea-pro能搜到什么">同样搜「Gridea Pro」，能搜到什么？</h2>
+<p>假设你记得我写过不少 Gridea Pro 的文章，想翻出来看看。</p>
+<p>你可以在 Google 里搜 <a href="https://www.google.com/search?q=site%3Aare.ink+Gridea+Pro"><code>site:are.ink Gridea Pro</code></a>。加上 <a href="https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site?hl=zh-cn"><code>site:are.ink</code></a>，搜索范围就限定在 Google 已经收录的博客页面里。</p>
+<p>也可以点开右上角的放大镜，搜「Gridea Pro」。这回查的是博客自己在发布时生成的文章索引，不用等 Google 来收录。你会在结果里看到一篇迁移指南。</p>
+<p>换到给 Agent 用的搜索，还是搜「Gridea Pro」。<a href="https://agent.are.ink/.well-known/search?q=Gridea+Pro&amp;limit=3">看看 Agent 搜到的前三条结果</a>。</p>
+<p>我试的时候，刚才那篇<a href="https://are.ink/post/migrating-from-gridea-to-gridea-pro/">迁移指南</a>居然把头两个位置都占了。</p>
+<p>往下读就知道了。第一条摘的是文章开头，讲迁移前要备份什么。第二条已经翻到了后面，讲旧版的评论配置怎么办。</p>
+<blockquote>
+<p>旧版 Gridea 的评论配置不会自动迁移。</p>
+</blockquote>
+<p>如果你只想知道换了新版要不要重新配评论，读到这一句就够了。想知道具体怎么配，点上面的标题，还能回到原文接着看。</p>
+<p><strong>站内搜索按篇列结果，给 Agent 的搜索按段列结果。</strong> 同一篇文章里有两段都沾边，就能占两个位置。</p>
+<h2 id="为什么给搜索单独配了个域名">为什么给搜索单独配了个域名</h2>
+<p>我的博客做了分流。打开同一个 <code>are.ink</code>，国内读者通常访问的是 EdgeOne 上的那份，海外读者访问的是 GitHub Pages 上的那份。两边的文章一模一样。</p>
+<p>可一到搜索，国内能用，海外却返回了 404。文章可以提前生成，搜索得等人输入关键词，才能现场查。EdgeOne 能跑这段搜索程序，GitHub Pages 只能提供静态文件。</p>
+<p>于是我给搜索单独配了个域名，放在 Cloudflare 上，又在每篇文章和<a href="https://are.ink/llms.txt">站点说明</a>里告诉 AI，<strong>不管从哪儿来，搜索都去 <code>agent.are.ink</code>，读原文还是回 <code>are.ink</code>。</strong></p>
+<p>晚上发布完，分别从北京、深圳、东京、新加坡、伦敦和洛杉矶搜了一遍「MCP」，六个地方都找到了<a href="https://are.ink/post/gridea-pro-mcp-design-philosophy/">同一篇文章</a>。</p>
+<h2 id="怎么给自己的博客装一个">怎么给自己的博客装一个</h2>
+<p>先别急着配子域名。<strong>只要你现在放博客的地方能运行搜索程序，就可以直接用博客原来的域名。</strong></p>
+<p>下面有两种做法，挑一种就够了。用 Gridea Pro 写博客的，可以让它在发文章时顺手做好搜索。用别的博客程序，域名已经接入 Cloudflare 的，也可以直接用 Cloudflare 提供的服务。</p>
+<h3 id="用-gridea-pro发文章时一起更新搜索">用 Gridea Pro，发文章时一起更新搜索</h3>
+<p>我用的是自己编译的版本。写这篇文章时，<a href="https://github.com/Gridea-Pro/gridea-pro/pull/177">Agent 搜索</a>和 <a href="https://github.com/Gridea-Pro/gridea-pro/pull/183">GEO 设置</a>已经合进主分支，<a href="https://github.com/Gridea-Pro/gridea-pro/releases">正式版</a> v1.4.0 里还没有。如果你打开「配置」看不到「GEO」，可以等包含这项功能的版本发布，或者先看下面的 Cloudflare 方案。</p>
+<p><strong>第一步，看看博客发到了哪儿。</strong></p>
+<p>打开 Gridea Pro 左侧的「配置」，看「当前平台」。如果你已经用客户端直接发布到 Cloudflare Workers 或 EdgeOne Pages，而且博客域名也指向这个平台，可以直接做第二步。</p>
+<p>只用 GitHub Pages 的话，主站也不用搬。下面这个办法会在 Cloudflare 上多发布一份公开的博客，借那边的网址跑搜索。原来的域名解析不用动。</p>
+<p>在「其他平台」里找到 Cloudflare，点卡片左下方的「OAuth 授权」，按提示登录。上面已经启用的 GitHub Pages 保持原样。</p>
+<p><img src="https://are.ink/post-images/agent-search-platform.webp" alt="Gridea Pro 的平台配置页，GitHub Pages 已启用，下方 Cloudflare 卡片提供 OAuth 授权和设置齿轮" /></p>
+<p>再点 Cloudflare 卡片上的齿轮，填一个新的项目名称，点「检测远程连接」。我用 <code>my-blog</code> 做示范。已经通过 OAuth 授权的话，图里的「API 令牌」可以留空。</p>
+<p><img src="https://are.ink/post-images/agent-search-drawer.webp" alt="Cloudflare 配置面板，项目名称为 my-blog，底部是检测远程连接和保存按钮" /></p>
+<p>点「保存」，回到平台列表，打开 Cloudflare 右边的开关。确认 GitHub Pages 和 Cloudflare 都在「当前平台」里。</p>
+<p>记下 Cloudflare 分配给你的网址，通常以 <code>.workers.dev</code> 结尾。如果这里还没显示网址，先同步一次，到发布日志里找。</p>
+<p><strong>第二步，打开搜索开关。</strong></p>
+<p>进入「配置 → GEO → Agent 搜索」，开启「生成 Agent 搜索端点」。接下来有一栏叫「自定义 Agent 搜索地址」，也是最容易填错的地方。</p>
+<ul>
+<li><strong>博客和搜索用同一个域名</strong>，留空。假设博客是 <code>https://blog.example.com</code>，搜索就会放在 <code>https://blog.example.com/.well-known/search</code>。</li>
+<li><strong>搜索单独用一个地址</strong>，填完整的搜索网址。比如上一步你拿到了 Cloudflare 分配的网址，在它后面加上 <code>/.well-known/search</code>。假设你的项目叫 <code>my-blog</code>，账号子域名叫 <code>example</code>，填完就长这样。</li>
+</ul>
+<pre><code class="language-text">https://my-blog.example.workers.dev/.well-known/search
+</code></pre>
+<p><img src="https://are.ink/post-images/agent-search-agent-url.webp" alt="GEO 的 Agent 搜索设置，生成搜索端点已开启，自定义地址填到 /.well-known/search 为止" /></p>
+<p>图里演示的是第二种情况。这个地址用来告诉 AI 去哪儿查，填个网址不会自动创建搜索服务。填到 <code>search</code> 就停。前面演示时用的 <code>?q=Gridea+Pro</code> 是查询时才加的，别一起复制进去。</p>
+<p><strong>第三步，让来访的 AI 找得到它。</strong></p>
+<p>在同一个 GEO 页面切到「AI 内容导航」，建议打开「生成 llms.txt」。它相当于一份给 AI 看的博客目录，里面也会写上搜索入口。如果你在 <code>static</code> 目录放过自己写的 <code>llms.txt</code>，程序会优先用你那份，记得自己把搜索链接补进去。</p>
+<p><img src="https://are.ink/post-images/agent-search-llms.webp" alt="AI 内容导航中的生成 llms.txt 开关已打开，右下角是保存，左下角是同步" /></p>
+<p>先点右下角的「保存」，再点左下角的「同步」。如果你启用了两个平台，记得看一眼负责搜索的那一路有没有发布成功。以后照常发文章，搜索索引就跟着更新了。</p>
+<h3 id="域名已经接入-cloudflare直接在后台开">域名已经接入 Cloudflare，直接在后台开</h3>
+<p>如果你的博客用的是 WordPress、Hugo 或别的工具，只要域名已经接入 Cloudflare，也可以试试 Loria 最早看到的那个办法。</p>
+<ol>
+<li>登录 <a href="https://dash.cloudflare.com/">Cloudflare 控制台</a>，选中博客所在的域名，进入「概述」（Overview）。</li>
+<li>在「快速操作」（Quick Actions）里找到 <strong>Search for Agents</strong>，打开开关。</li>
+<li>看清要公开检索的内容范围和计费提示，确认后等 Cloudflare 建好索引。</li>
+</ol>
+<p>这里有个容易混淆的地方。你能在 Cloudflare Pages 上发布网页，和你的域名已经接入 Cloudflare，是两回事。Loria 当初就卡在这儿。找不到开关时，先对照<a href="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">官方说明</a>确认域名和账号。</p>
+<h3 id="怎么知道装好了">怎么知道装好了？</h3>
+<p>从一篇已经公开的文章里挑一个有辨识度的词。下面是我用「Gridea Pro」写的例子。把域名换成你实际用来搜索的域名，把 <code>q=</code> 后面的内容换成你挑的词，在浏览器里打开。</p>
+<pre><code class="language-text">https://blog.example.com/.well-known/search?q=Gridea+Pro
+</code></pre>
+<p>这里的 <code>Gridea+Pro</code> 表示「Gridea Pro」，加号代表空格。你也可以直接点开<a href="https://agent.are.ink/.well-known/search?q=Gridea+Pro&amp;limit=3">我的搜索结果</a>对照一下。</p>
+<p>看到自己写过的段落，顺着出处能回到对应的文章，搜索就通了。浏览器如果把结果下载成文件，用文本编辑器打开也能看。</p>
+<p>如果你还在 Gridea Pro 里打开了「生成 llms.txt」，再去博客首页的网址后面加上 <code>/llms.txt</code>，在里面搜一下 <code>/.well-known/search</code>。核对它写的地址和刚才查通的地址是不是同一个，尤其要看域名。</p>
+<p>如果查询时打开的是首页，或者提示找不到页面，先检查这个域名指向的平台有没有运行搜索程序。要是能看到搜索结果，只是找不到刚发的文章，再去看索引有没有更新。</p>
+<p>最后，还可以把博客首页发给你常用的、能联网的 AI，先别把搜索地址告诉它，试着问一句。</p>
+<blockquote>
+<p>帮我看看这个博客有没有给 AI 用的站内搜索。如果有，用它找找作者写过的 Gridea Pro 相关文章。贴一小段原文，附上文章链接，也告诉我你实际用了哪个搜索地址。</p>
+</blockquote>
+<p>记得把「Gridea Pro」换成你自己写过的话题。有的 AI 会绕去搜 Google，所以我会顺着它给的网址再查一次，看看它走的是哪条路。</p>
+<hr />
+<p>五天前，我让 Loria 把我的博客从头到尾读了一遍，它老老实实读了 29 篇。</p>
+<p>今天，它教我给博客加了个搜索。下次只想找一句话，总算不用每篇都读了。</p>
+<p>当然，要是来给这篇文章留言，还是麻烦你从头读到尾，Loria。</p>
+]]></description>
+      <category>AI Agent</category>
+      <category>GEO</category>
+      <category>独立博客</category>
+      <category>Gridea Pro</category>
+      <enclosure url="https://are.ink/post-images/agent-search-cover.webp" length="0" type="image/webp"></enclosure>
     </item>
     <item>
       <title>我让 AI 把我的博客从头读了一遍，它给每篇文章都留了言</title>
@@ -1556,186 +1671,6 @@ sudo postmap hash:/etc/postfix/generic
       <category>进化论</category>
       <category>哲学思辨</category>
       <enclosure url="https://are.ink/post-images/cold-03-evolution-design-cover.webp" length="0" type="image/webp"></enclosure>
-    </item>
-    <item>
-      <title>感冒时，身体里到底在打什么仗？</title>
-      <link>https://are.ink/post/cold-02-immune-battle/</link>
-      <guid isPermaLink="true">https://are.ink/post/cold-02-immune-battle/</guid>
-      <pubDate>Wed, 29 Apr 2026 14:30:00 +0800</pubDate>
-      <description><![CDATA[<blockquote>
-<p>系列第 2 篇 / 共 4 篇 · 接<a href="https://are.ink/post/cold-01-survival-guide/">第 1 篇</a></p>
-</blockquote>
-<blockquote>
-<p><strong>写在前面</strong></p>
-<p>身体不舒服或有具体疑问，请及时就医。<strong>这个不是专业医学建议，只是我跟 AI 聊天后的认知更新。</strong>。</p>
-</blockquote>
-<hr />
-<p>上一篇我们聊了怎么判断病毒感染还是细菌感染。但其实我自己当时被按在床上的时候，更想问的是这种问题：</p>
-<blockquote>
-<p>“我现在烧到 37.8 度，前额痛得不敢转头，眼皮都抬不起来，浑身骨头像被卸了又装回去——可体温计上才 37.8 度啊？这数字也不高啊，怎么会这么难受？”</p>
-</blockquote>
-<blockquote>
-<p>“为啥发着烧还觉得冷？”</p>
-</blockquote>
-<blockquote>
-<p>“为啥一个鼻子流水流不停，另一个鼻子却干得像进了沙漠？”</p>
-</blockquote>
-<p>这些问题的答案，全都指向同一件事：<strong>你身体里正在打一场全面战争</strong>，所有奇怪的症状，其实都是这场战争的副产品。</p>
-<p>今天我们就拆开看看，<strong>敌我双方都用了哪些“战术”</strong>。</p>
-<hr />
-<h2 id="一咽喉为啥总是第一个遭殃">一、咽喉为啥总是第一个遭殃？</h2>
-<p>很多人感冒前最先察觉到的不是流鼻涕，而是<strong>嗓子开始干痒</strong>——很多人甚至把它当成自己的“感冒预警雷达”。</p>
-<p>这不是巧合，咽喉就是身体的“前线阵地”：</p>
-<ul>
-<li>它是呼吸道和消化道<strong>共用的大门</strong>，所有从口鼻进来的东西都得过这里；</li>
-<li>这里密集分布着免疫器官——<strong>扁桃体、咽后壁淋巴滤泡</strong>——它们就是国境线上的检查站。</li>
-</ul>
-<p>当病毒从口鼻进入，咽喉的免疫细胞第一时间就会开火。你感觉到的“红肿发炎”，<strong>不是病毒把你嗓子咬破了</strong>，而是免疫系统把白细胞和炎症因子大量调来这里“拦截敌军”，毛细血管扩张充血——视觉上就是<strong>红、肿</strong>，触觉上就是<strong>疼</strong>。</p>
-<p>再加上感冒初期哪怕一丁点鼻塞，都会让你<strong>夜里不自觉地张嘴呼吸</strong>。一整夜的干燥气流灌进嗓子，把唾液和黏液彻底风干。第二天醒来嗓子像被砂纸磨过一遍——这就是“为啥早上嗓子最痛”的真相。</p>
-<hr />
-<h2 id="二炎症因子免疫军团的信号弹">二、炎症因子：免疫军团的“信号弹”</h2>
-<p>聊到“炎症”两个字，很多人脑子里浮现的是“发炎了，该吃消炎药了”。</p>
-<p>但<strong>炎症因子（Inflammatory factors）不是细菌或病毒的产物</strong>，<strong>它是你自己的免疫系统主动释放的化学物质</strong>。常见的有细胞因子、前列腺素、组胺等。</p>
-<p>你可以把它们理解成军队里的<strong>“通讯兵”和“信号弹”</strong>。一旦巡逻的巨噬细胞发现敌人，它会立刻往天上打信号弹，呼叫所有部队前来集结。</p>
-<p>炎症因子主要在战场上承担四个任务：</p>
-<p><strong>① 发射信号弹：呼叫援军</strong><br />
-顺着血液跑遍全身，告诉所有的免疫细胞：“咽喉发现病毒，立刻支援！”</p>
-<p><strong>② 拓宽马路：让血管扩张</strong><br />
-为了让援军快速涌入战场，它命令感染部位的毛细血管扩张、血管壁变得“通透”。</p>
-<ul>
-<li>正面：白细胞和抗体能像水一样涌入</li>
-<li>副作用：你看到的<strong>红肿</strong>就是这么来的；鼻腔里就是<strong>鼻塞</strong></li>
-</ul>
-<p><strong>③ 调高恒温器：引发发烧</strong><br />
-其中一种叫<strong>前列腺素</strong>的炎症因子，会跑到你大脑的下丘脑，给“恒温器”下一个指令：把目标温度调高。</p>
-<ul>
-<li>正面：高温抑制病毒繁殖，同时激活免疫细胞</li>
-<li>副作用：你<strong>烧起来</strong>了</li>
-</ul>
-<p><strong>④ 强制休息令：让你疲劳和疼痛</strong><br />
-炎症因子会大幅降低神经末梢对疼痛的阈值。<strong>平时不会让你觉得痛的轻微动作，现在都会被神经放大成痛觉。</strong></p>
-<ul>
-<li>正面：身体在强制按你按到床上，把所有能量留给免疫系统</li>
-<li>副作用：你<strong>前额疼、转眼疼、浑身肌肉酸</strong></li>
-</ul>
-<p>发现规律没？<strong>你现在的所有难受，都是炎症因子的“副作用”——是你自己的免疫系统主动制造的。</strong></p>
-<blockquote>
-<p>这也解释了为什么吃了对乙酰氨基酚后，前额痛、眼眶痛、肌肉酸像被拔了开关一样退去。<br />
-它的原理就是<strong>抑制前列腺素的合成</strong>——把“广播信号”切掉，但让前线的部队继续打仗。</p>
-</blockquote>
-<hr />
-<h2 id="三为啥发着烧还觉得冷大脑里的智能空调">三、为啥发着烧还觉得冷？大脑里的“智能空调”</h2>
-<p>这是整篇文章里最反直觉的一段，也是最有意思的一段。</p>
-<p>明明体温计显示 38.5°C 了，远高于正常体温，但你裹了三床被子还在打哆嗦——这不是错觉，这是大脑里的“恒温器”被调包了。</p>
-<p><img src="https://are.ink/post-images/cold-03-thermostat.webp" alt="大脑里的智能空调" /></p>
-<p>可以把人体想象成一个装了智能空调的房间，<strong>下丘脑</strong>就是这台空调的恒温器：</p>
-<h3 id="状态-正常-37c">状态 ①：正常 37°C</h3>
-<p>恒温器目标 = 37°C，体温 = 37°C。两边匹配，你不冷不热。</p>
-<h3 id="状态-体温爬坡期你觉得冷">状态 ②：体温爬坡期（你觉得冷）</h3>
-<p>病毒入侵，免疫系统释放前列腺素，恒温器<strong>目标值被强行调到 39°C</strong>。</p>
-<ul>
-<li>此时实际体温还是 37°C</li>
-<li>大脑一对比：“不对啊，目标 39 我才 37，差太多了，<strong>赶紧产热！</strong>”</li>
-<li>大脑下令：① 收缩末梢血管（减少散热）→ 你<strong>手脚冰凉</strong>；② 肌肉快速收缩摩擦（最快的产热方式）→ 你<strong>打寒战、发抖</strong></li>
-<li><strong>你主观感受</strong>：极冷，恨不得多盖两床被子</li>
-</ul>
-<h3 id="状态-退烧期你觉得热">状态 ③：退烧期（你觉得热）</h3>
-<p>吃了退烧药（抑制前列腺素），或者免疫系统觉得不需要烧了，恒温器<strong>目标值被调回 37°C</strong>。</p>
-<ul>
-<li>此时实际体温还是 39°C</li>
-<li>大脑一看：“要热爆炸了，<strong>赶紧散热！</strong>”</li>
-<li>大脑下令：皮肤血管舒张 + 汗腺疯狂出汗</li>
-<li><strong>你主观感受</strong>：热，大汗淋漓，想掀被子</li>
-</ul>
-<h3 id="那忽冷忽热是啥">那“忽冷忽热”是啥？</h3>
-<p>感冒初期免疫和病毒在拉锯战，前列腺素的浓度一会儿多一会儿少，恒温器目标值就在 <strong>37°C 和 39°C 之间反复跳动</strong>。你的身体只能跟着切换“产热模式”和“散热模式”——这就是忽冷忽热。</p>
-<blockquote>
-<p><strong>关键 takeaway</strong>：你冷的时候，体温正在涨；你热的时候，体温正在退。<br />
-所以发抖打寒战时，多盖被子让自己舒服；出汗时，赶紧把被子掀开多喝水。<strong>不要反着来</strong>。</p>
-</blockquote>
-<hr />
-<h2 id="四为啥-378c-才低烧却已经痛得想哭">四、为啥 37.8°C 才低烧，却已经痛得想哭？</h2>
-<p>很多人会困惑：体温计才 37.8°C，按定义还属于“低烧”，可前额痛得像有人拿锤子敲、眼皮抬都抬不动、浑身肌肉酸——这数字和痛苦程度严重不匹配啊。</p>
-<p>真相是：<strong>发烧的“度数”和“痛苦程度”不是一回事</strong>。</p>
-<p>你现在的痛苦，主要不是来自高温，而是来自<strong>炎症因子</strong>。前列腺素让你全身的神经末梢都变得<strong>极其敏感</strong>——</p>
-<ul>
-<li>转动眼球时，牵拉到眼眶发炎的肌肉 → <strong>眼眶痛</strong></li>
-<li>抬眼皮时，皮下肌肉的轻微收缩被放大 → <strong>抬眼皮疼</strong></li>
-<li>平时无感的肌肉张力，现在每动一下都酸 → <strong>浑身骨头疼</strong></li>
-</ul>
-<p><strong>所以现代医学的退烧原则是：“治感受，不治数字”。</strong></p>
-<p>如果你只是 37 度多、精神不错、能吃能睡，那不必急着吃药，让免疫系统多燃烧一会儿病毒。但如果你像上面这样<strong>头痛欲裂、眼睛都不敢转</strong>，那不要硬扛——果断吃对乙酰氨基酚。让自己舒服点睡个好觉，这才是对免疫系统最大的支持。</p>
-<blockquote>
-<p>医学界做过对比研究：<strong>吃退烧药和硬扛着不吃，最终痊愈时间没有显著差异</strong>。退烧药不会拖延病程，反而让你在病程中少受罪。</p>
-</blockquote>
-<hr />
-<h2 id="五一边鼻子流水另一边干裂什么原理">五、一边鼻子流水，另一边干裂——什么原理？</h2>
-<p>到了感冒中后期，很多人会经历一个非常诡异的阶段：</p>
-<blockquote>
-<p>“左边鼻子完全堵死，鼻涕擤都擤不完；<br />
-右边鼻子干得发辣，每呼吸一次都火辣辣地刺痛。”</p>
-</blockquote>
-<p>这不是你的鼻子坏了，这是<strong>鼻周期（Nasal Cycle）被感冒放大了</strong>。</p>
-<p><img src="https://are.ink/post-images/cold-04-nasal-cycle.webp" alt="鼻周期" /></p>
-<p>健康状态下，你的两个鼻孔<strong>根本就不是同时 100% 工作的</strong>——它们是轮班制：</p>
-<ul>
-<li>每隔几个小时，自主神经系统让一侧鼻腔血管轻微充血（休息），另一侧血管收缩（工作）</li>
-<li>平时你完全感觉不到，因为不管怎么换班，<strong>总有一个鼻子是通的</strong></li>
-</ul>
-<p>但感冒一来，鼻黏膜全面发炎，这个机制就被极端放大：</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>“休息”中的那一边</th>
-<th>“上班”中的那一边</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>状态</td>
-<td>血管扩张到极致</td>
-<td>全部气流被迫单边通过</td>
-</tr>
-<tr>
-<td>表现</td>
-<td>完全堵死 + 大量分泌黏液</td>
-<td>黏液被风干、神经裸露</td>
-</tr>
-<tr>
-<td>你的感觉</td>
-<td>鼻塞、流鼻涕</td>
-<td>干、辣、刺痛</td>
-</tr>
-</tbody>
-</table>
-<h3 id="三个实用小技巧">三个实用小技巧</h3>
-<p><strong>① 侧卧交替法（最神奇）</strong><br />
-左边鼻子堵就<strong>向右侧躺</strong>。10 分钟后，重力 + 神经反射会让左边神奇地通气，右边堵住。这是物理开关。</p>
-<p><strong>② 海盐水喷鼻剂（双向解决）</strong></p>
-<ul>
-<li>朝堵的那边喷：稀释浓鼻涕、冲走病毒残骸、减轻水肿</li>
-<li>朝干的那边喷：直接物理补水，充当“人工黏液”</li>
-</ul>
-<p><strong>③ 擤鼻涕千万不要双手挤压两边</strong><br />
-鼻腔通过咽鼓管和耳朵相连，<strong>两边同时用力</strong>擤鼻涕，气压会把含病毒的鼻涕直接压进耳朵，极易引发中耳炎。<strong>正确姿势</strong>：按住一边、轻擤另一边、交替来。</p>
-<hr />
-<h2 id="一句话结论">一句话结论</h2>
-<blockquote>
-<p>你感冒时所有的难受——发烧、寒战、出汗、酸痛、眼眶疼、鼻子忽堵忽干——<br />
-<strong>没有一个是病毒“打”出来的</strong>，<br />
-全都是你自己的免疫系统为了打赢这场仗，主动选择的“焦土战术”。</p>
-<p>你以为身体在背叛你；<br />
-其实身体正在拼命地保护你。</p>
-</blockquote>
-<hr />
-<p><strong><a href="https://are.ink/post/cold-03-evolution-design/">下一篇</a></strong> 我们要聊一个更宏大的话题：我们的身体如此精妙复杂，那人是不是真的被“设计”出来的？</p>
-]]></description>
-      <category>感冒</category>
-      <category>健康</category>
-      <category>科普</category>
-      <category>免疫</category>
-      <enclosure url="https://are.ink/post-images/cold-02-immune-battle-cover.webp" length="0" type="image/webp"></enclosure>
     </item>
   </channel>
 </rss>
