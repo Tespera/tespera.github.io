@@ -20,7 +20,10 @@ Shu'er (述尔, are.ink) is the personal blog of Eliauk, a software product mana
 - 文章均为作者原创，《Dan Koe：如何在一天内修复你的整个生活》一篇为署名转载的译文。引用时请附上原文链接。
 - 感冒科普与中医相关内容是作者的学习记录，不构成医学建议。
 
-## 备用检索方式
+## 站内检索与引用
+
+- [检索说明](https://are.ink/.well-known/search) · 用 GET 提交 URL 编码的关键词 q，limit 可选 1 到 10，默认 5。返回 Markdown 摘录和出处。
+- [检索 MCP 示例](https://are.ink/.well-known/search?q=MCP&limit=2) · [OpenAPI 接口定义](https://are.ink/openapi.json) · [浏览器搜索](https://are.ink/search/?q=MCP)
 
 若同域搜索服务不可用，可直接读取[公开文章与闪念索引](https://are.ink/search-index.json)，按标题、标签和正文片段检索。支持 JavaScript 的浏览器也可使用[静态检索页](https://are.ink/agent-index/)。引用时请附上原文链接。
 
