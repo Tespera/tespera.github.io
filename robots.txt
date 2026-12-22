@@ -2,3 +2,7 @@ User-agent: *
 Allow: /
 
 Sitemap: https://are.ink/sitemap.xml
+
+# Agent guide: https://are.ink/llms.txt
+# Agent search: https://are.ink/.well-known/search?q={query}
+# Agent index: https://are.ink/search-index.json

@@ -922,8 +922,9 @@ a.poster:hover .shelf-cover { transform: translateY(-5px); box-shadow: 0 0 0 1px
 .error-page__title { font-size: var(--fs-h2); letter-spacing: .04em; }
 .error-page__desc { margin-top: var(--s-3); font-size: var(--fs-ui); color: var(--text-3); }
 .site-footer { margin-top: var(--s-9); padding: var(--s-7) 0; }
-.footer-nav { gap: var(--s-1) var(--s-5); margin-bottom: var(--s-4); }
+.footer-nav { gap: var(--s-1) clamp(var(--s-3), 16vw - 38px, var(--s-5)); margin-bottom: var(--s-4); }
 .footer-nav__link { display: inline-flex; align-items: center; min-height: 32px; font-size: var(--fs-meta); color: var(--text-3); }
+.menu-external-icon, .sheet__row .menu-external-icon { width: .77em; height: .77em; margin-left: .17em; vertical-align: middle; transform: translateY(-36%); color: inherit; }
 .footer-social { gap: var(--s-2); margin-bottom: var(--s-3); }
 .footer-social__link { display: grid; place-items: center; width: 36px; height: 36px; color: var(--text-3); }
 .footer-social__link svg { width: 17px; height: 17px; }

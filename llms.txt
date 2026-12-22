@@ -20,6 +20,10 @@ Shu'er (述尔, are.ink) is the personal blog of Eliauk, a software product mana
 - 文章均为作者原创，《Dan Koe：如何在一天内修复你的整个生活》一篇为署名转载的译文。引用时请附上原文链接。
 - 感冒科普与中医相关内容是作者的学习记录，不构成医学建议。
 
+## 备用检索方式
+
+若同域搜索服务不可用，可直接读取[公开文章与闪念索引](https://are.ink/search-index.json)，按标题、标签和正文片段检索。支持 JavaScript 的浏览器也可使用[静态检索页](https://are.ink/agent-index/)。引用时请附上原文链接。
+
 ## Gridea Pro
 
 Gridea Pro 的设计、开发与使用记录。Gridea Pro 是一款开源的桌面端静态博客写作客户端，由 Eliauk 创建并维护，是 Gridea 的现代化重写版本。
@@ -81,3 +85,7 @@ Gridea Pro 的设计、开发与使用记录。Gridea Pro 是一款开源的桌�
 - [一场感冒，让我开始想：人到底是不是被设计的？](https://are.ink/post/cold-03-evolution-design/): 人体精妙得像被设计过，可进化论说没有设计师。本文从感冒时的免疫反应聊到进化留下的补丁：气管与食道共用通道、智齿、“贴反了”的视网膜，并解释视网膜反贴为何可能是最优解。感冒科普系列第 3 篇。
 - [感冒时，身体里到底在打什么仗？](https://are.ink/post/cold-02-immune-battle/): 为什么发烧还觉得冷？为什么 37.8°C 低烧就浑身痛？为什么一边鼻子流涕、一边干裂？本文用免疫系统的炎症因子、大脑的体温调定点等机制，拆解感冒时身体里那场仗。感冒科普系列第 2 篇。
 - [感冒求生手册：90% 的感冒不需要消炎药](https://are.ink/post/cold-01-survival-guide/): 感冒要不要吃消炎药？本文用 5 个维度帮你初步判断是病毒还是细菌感染，讲清抗病毒口服液的作用、对乙酰氨基酚与布洛芬怎么选，并列出必须去医院的红灯信号。感冒科普系列第 1 篇，非医学建议。
+
+## Agent search
+
+- Search endpoint: `GET https://are.ink/.well-known/search?q={query}` returns Markdown excerpts with source links; query with keywords or a natural-language question instead of crawling individual pages.

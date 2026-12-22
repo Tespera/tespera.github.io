@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
-<link rel="stylesheet" href="/styles/design.css?v=20261204c">
+<link rel="stylesheet" href="/styles/design.css?v=20261222b">
 
 
 
@@ -33,12 +33,17 @@
     } catch (e) { }
   })();
 </script>
-  <meta name="generator" content="Gridea Pro 1.4.0">
+
+  <meta name="generator" content="Gridea Pro 1.4.0+local.9dcbebd">
   <title>#Jinja2 | 述尔</title>
   
 <meta name="description" content="述尔中标签「Jinja2」下的 1 篇文章：《Gridea Pro Jinja2 主题开发完全指南：从踩坑到精通》 — Gridea Pro Jinja2 主题开发完全指南：主题目录结构、config.json、模板可用的全部数据变量，以…">
 <meta name="keywords" content="述尔, Eliauk, 产品经理, Product Manager, AI, FDE, Forward Deployed Engineer, Gridea Pro, Gridea, 静态博客, Static Blog, 静态博客客户端, Static Blog Client, Vibe Coding">
 <link rel="canonical" href="https://are.ink/tag/jinja2/">
+<meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.">
+<meta name="agent:endpoint" content="https://are.ink/.well-known/search?q={query}">
+<meta name="agent:method" content="GET">
+<meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"述尔","url":"https://are.ink","description":"述尔（are.ink）是产品经理 Eliauk 的个人博客。述尔，取“说给你听”之意。记录 AI 时代的思考与心得；正在转型 FDE，也是开源静态博客客户端 Gridea Pro 的作者。","potentialAction":{"@type":"SearchAction","query-input":"required name=search_term_string","target":"https://are.ink/search?q={search_term_string}"}}</script>
 <meta property="og:title" content="述尔">
 <meta property="og:description" content="述尔中标签「Jinja2」下的 1 篇文章：《Gridea Pro Jinja2 主题开发完全指南：从踩坑到精通》 — Gridea Pro Jinja2 主题开发完全指南：主题目录结构、config.json、模板可用的全部数据变量，以…">
@@ -52,6 +57,8 @@
 <meta name="twitter:description" content="述尔中标签「Jinja2」下的 1 篇文章：《Gridea Pro Jinja2 主题开发完全指南：从踩坑到精通》 — Gridea Pro Jinja2 主题开发完全指南：主题目录结构、config.json、模板可用的全部数据变量，以…">
 <meta name="twitter:image" content="https://are.ink/images/theme/avatar.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://are.ink/#author","name":"Eliauk","alternateName":["Tespera"],"url":"https://are.ink/about/","jobTitle":"软件产品经理","description":"软件产品经理，正在转型 FDE，人在深圳。博客「述尔」的作者，不手写代码，用 AI 开发了开源静态博客客户端 Gridea Pro 和 decision-kernel。","sameAs":["https://github.com/Tespera","https://weibo.com/u/5364722640"],"knowsAbout":["产品设计","AI 协作","Vibe Coding","静态博客","Gridea Pro"],"homeLocation":{"@type":"City","name":"深圳"},"email":"mailto:are.ink@icloud.com"},{"@type":"SoftwareApplication","@id":"https://gridea.pro/#software","name":"Gridea Pro","url":"https://gridea.pro","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","description":"一个简洁的桌面端静态博客写作客户端。内置编辑器、多主题支持、一键部署——让你专注于内容本身。","author":{"@id":"https://are.ink/#author"},"sameAs":["https://github.com/Gridea-Pro/gridea-pro"],"license":"https://www.gnu.org/licenses/gpl-3.0.html"}]}</script>
+<link rel="help" type="text/plain" href="https://are.ink/llms.txt" title="述尔 · Agent 阅读指南">
+<link rel="alternate" type="application/json" href="https://are.ink/search-index.json" title="述尔 · 公开文章与闪念索引">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -114,17 +121,26 @@
       
       <nav class="top-bar__nav" id="sectionBar" aria-label="主导航">
         
-        <a class="nav-item" href="/">首页</a>
+        <a class="nav-item" href="/">首页
+</a>
         
-        <a class="nav-item" href="/post/" data-sub="1" aria-haspopup="true" aria-expanded="false">博客</a>
+        <a class="nav-item" href="/post/" data-sub="1" aria-haspopup="true" aria-expanded="false">博客
+</a>
         
-        <a class="nav-item" href="/memos/">闪念</a>
+        <a class="nav-item" href="/memos/">闪念
+</a>
         
-        <a class="nav-item" href="/shelf/">书影</a>
+        <a class="nav-item" href="/shelf/">书影
+</a>
         
-        <a class="nav-item" href="/links/">友链</a>
+        <a class="nav-item" href="/links/">友链
+</a>
         
-        <a class="nav-item" href="/about/" data-sub="5" aria-haspopup="true" aria-expanded="false">关于</a>
+        <a class="nav-item" href="/about/" data-sub="5" aria-haspopup="true" aria-expanded="false">关于
+</a>
+        
+        <a class="nav-item" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">开往<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="menu-external-icon"><path d="M2.5 13.5 13.5 2.5M4 2.5h9.5V12"/></svg>
+</a>
         
       </nav>
 
@@ -282,17 +298,26 @@
 <div class="sheet">
   <div class="sheet__view sheet__view--root">
     
-    <a class="sheet__row" style="--i:0" href="/"><span>首页</span></a>
+    <a class="sheet__row" style="--i:0" href="/"><span>首页
+</span></a>
     
-    <a class="sheet__row" style="--i:1" href="/post/" data-sub="1"><span>博客</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="sheet__row" style="--i:1" href="/post/" data-sub="1"><span>博客
+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     
-    <a class="sheet__row" style="--i:2" href="/memos/"><span>闪念</span></a>
+    <a class="sheet__row" style="--i:2" href="/memos/"><span>闪念
+</span></a>
     
-    <a class="sheet__row" style="--i:3" href="/shelf/"><span>书影</span></a>
+    <a class="sheet__row" style="--i:3" href="/shelf/"><span>书影
+</span></a>
     
-    <a class="sheet__row" style="--i:4" href="/links/"><span>友链</span></a>
+    <a class="sheet__row" style="--i:4" href="/links/"><span>友链
+</span></a>
     
-    <a class="sheet__row" style="--i:5" href="/about/" data-sub="5"><span>关于</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="sheet__row" style="--i:5" href="/about/" data-sub="5"><span>关于
+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    
+    <a class="sheet__row" style="--i:6" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener"><span>开往<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="menu-external-icon"><path d="M2.5 13.5 13.5 2.5M4 2.5h9.5V12"/></svg>
+</span></a>
     
   </div>
   
@@ -377,6 +402,7 @@
 })();
 </script>
 
+
   <main class="site-main" role="main">
     
 <div class="container page--narrow">
@@ -426,17 +452,26 @@
     
     <nav class="footer-nav" aria-label="页脚导航">
       
-      <a class="footer-nav__link" href="/">首页</a>
+      <a class="footer-nav__link" href="/">首页
+</a>
       
-      <a class="footer-nav__link" href="/post/">博客</a>
+      <a class="footer-nav__link" href="/post/">博客
+</a>
       
-      <a class="footer-nav__link" href="/memos/">闪念</a>
+      <a class="footer-nav__link" href="/memos/">闪念
+</a>
       
-      <a class="footer-nav__link" href="/shelf/">书影</a>
+      <a class="footer-nav__link" href="/shelf/">书影
+</a>
       
-      <a class="footer-nav__link" href="/links/">友链</a>
+      <a class="footer-nav__link" href="/links/">友链
+</a>
       
-      <a class="footer-nav__link" href="/about/">关于</a>
+      <a class="footer-nav__link" href="/about/">关于
+</a>
+      
+      <a class="footer-nav__link" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">开往<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="menu-external-icon"><path d="M2.5 13.5 13.5 2.5M4 2.5h9.5V12"/></svg>
+</a>
       
     </nav>
     
@@ -485,6 +520,7 @@
 
   </div>
 </footer>
+
 
   
   
@@ -537,6 +573,6 @@
 
 <!-- 统计脚本推迟到页面加载完成后再运行，不和首屏大图抢带宽（原在 SEO 设置的 GA / 百度统计 ID 字段） -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1SBXPCEK36');var _hmt=_hmt||[];window.addEventListener('load',function(){setTimeout(function(){['https://www.googletagmanager.com/gtag/js?id=G-1SBXPCEK36','https://hm.baidu.com/hm.js?4b792e215f23cf68ed571462a263feb3'].forEach(function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);});},0);});</script>
-<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0+local.9dcbebd %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>

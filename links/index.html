@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
-<link rel="stylesheet" href="/styles/design.css?v=20261204c">
+<link rel="stylesheet" href="/styles/design.css?v=20261222b">
 
 
 
@@ -33,15 +33,22 @@
     } catch (e) { }
   })();
 </script>
-  <meta name="generator" content="Gridea Pro 1.4.0">
+
+  <meta name="generator" content="Gridea Pro 1.4.0+local.9dcbebd">
   <title>友链 | 述尔</title>
   
-<meta name="description" content="述尔的友情链接：述尔（一个产品经理的碎碎念｜记录 AI 时代的思考与心得）、Gridea Pro（一个简单而强大的静态博客写作客户端）、Gridea（一个简单而强大的静态博客写作客户端）等">
+<link rel="stylesheet" href="/styles/links.css?v=20261222a">
+
+<meta name="description" content="述尔的友情链接：述尔（一个产品经理的碎碎念｜记录 AI 时代的思考与心得）、Gridea Pro（写作，应该是简单而美好的）、Gridea（可以，写博客的那个劲儿又回来了）等">
 <meta name="keywords" content="述尔, Eliauk, 产品经理, Product Manager, AI, FDE, Forward Deployed Engineer, Gridea Pro, Gridea, 静态博客, Static Blog, 静态博客客户端, Static Blog Client, Vibe Coding">
 <link rel="canonical" href="https://are.ink/links/">
+<meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.">
+<meta name="agent:endpoint" content="https://are.ink/.well-known/search?q={query}">
+<meta name="agent:method" content="GET">
+<meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"述尔","url":"https://are.ink","description":"述尔（are.ink）是产品经理 Eliauk 的个人博客。述尔，取“说给你听”之意。记录 AI 时代的思考与心得；正在转型 FDE，也是开源静态博客客户端 Gridea Pro 的作者。","potentialAction":{"@type":"SearchAction","query-input":"required name=search_term_string","target":"https://are.ink/search?q={search_term_string}"}}</script>
 <meta property="og:title" content="述尔">
-<meta property="og:description" content="述尔的友情链接：述尔（一个产品经理的碎碎念｜记录 AI 时代的思考与心得）、Gridea Pro（一个简单而强大的静态博客写作客户端）、Gridea（一个简单而强大的静态博客写作客户端）等">
+<meta property="og:description" content="述尔的友情链接：述尔（一个产品经理的碎碎念｜记录 AI 时代的思考与心得）、Gridea Pro（写作，应该是简单而美好的）、Gridea（可以，写博客的那个劲儿又回来了）等">
 <meta property="og:url" content="https://are.ink/links/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="述尔">
@@ -49,9 +56,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://are.ink/links/">
 <meta name="twitter:title" content="述尔">
-<meta name="twitter:description" content="述尔的友情链接：述尔（一个产品经理的碎碎念｜记录 AI 时代的思考与心得）、Gridea Pro（一个简单而强大的静态博客写作客户端）、Gridea（一个简单而强大的静态博客写作客户端）等">
+<meta name="twitter:description" content="述尔的友情链接：述尔（一个产品经理的碎碎念｜记录 AI 时代的思考与心得）、Gridea Pro（写作，应该是简单而美好的）、Gridea（可以，写博客的那个劲儿又回来了）等">
 <meta name="twitter:image" content="https://are.ink/images/theme/avatar.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://are.ink/#author","name":"Eliauk","alternateName":["Tespera"],"url":"https://are.ink/about/","jobTitle":"软件产品经理","description":"软件产品经理，正在转型 FDE，人在深圳。博客「述尔」的作者，不手写代码，用 AI 开发了开源静态博客客户端 Gridea Pro 和 decision-kernel。","sameAs":["https://github.com/Tespera","https://weibo.com/u/5364722640"],"knowsAbout":["产品设计","AI 协作","Vibe Coding","静态博客","Gridea Pro"],"homeLocation":{"@type":"City","name":"深圳"},"email":"mailto:are.ink@icloud.com"},{"@type":"SoftwareApplication","@id":"https://gridea.pro/#software","name":"Gridea Pro","url":"https://gridea.pro","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","description":"一个简洁的桌面端静态博客写作客户端。内置编辑器、多主题支持、一键部署——让你专注于内容本身。","author":{"@id":"https://are.ink/#author"},"sameAs":["https://github.com/Gridea-Pro/gridea-pro"],"license":"https://www.gnu.org/licenses/gpl-3.0.html"}]}</script>
+<link rel="help" type="text/plain" href="https://are.ink/llms.txt" title="述尔 · Agent 阅读指南">
+<link rel="alternate" type="application/json" href="https://are.ink/search-index.json" title="述尔 · 公开文章与闪念索引">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -114,17 +123,26 @@
       
       <nav class="top-bar__nav" id="sectionBar" aria-label="主导航">
         
-        <a class="nav-item" href="/">首页</a>
+        <a class="nav-item" href="/">首页
+</a>
         
-        <a class="nav-item" href="/post/" data-sub="1" aria-haspopup="true" aria-expanded="false">博客</a>
+        <a class="nav-item" href="/post/" data-sub="1" aria-haspopup="true" aria-expanded="false">博客
+</a>
         
-        <a class="nav-item" href="/memos/">闪念</a>
+        <a class="nav-item" href="/memos/">闪念
+</a>
         
-        <a class="nav-item" href="/shelf/">书影</a>
+        <a class="nav-item" href="/shelf/">书影
+</a>
         
-        <a class="nav-item" href="/links/">友链</a>
+        <a class="nav-item" href="/links/">友链
+</a>
         
-        <a class="nav-item" href="/about/" data-sub="5" aria-haspopup="true" aria-expanded="false">关于</a>
+        <a class="nav-item" href="/about/" data-sub="5" aria-haspopup="true" aria-expanded="false">关于
+</a>
+        
+        <a class="nav-item" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">开往<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="menu-external-icon"><path d="M2.5 13.5 13.5 2.5M4 2.5h9.5V12"/></svg>
+</a>
         
       </nav>
 
@@ -282,17 +300,26 @@
 <div class="sheet">
   <div class="sheet__view sheet__view--root">
     
-    <a class="sheet__row" style="--i:0" href="/"><span>首页</span></a>
+    <a class="sheet__row" style="--i:0" href="/"><span>首页
+</span></a>
     
-    <a class="sheet__row" style="--i:1" href="/post/" data-sub="1"><span>博客</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="sheet__row" style="--i:1" href="/post/" data-sub="1"><span>博客
+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     
-    <a class="sheet__row" style="--i:2" href="/memos/"><span>闪念</span></a>
+    <a class="sheet__row" style="--i:2" href="/memos/"><span>闪念
+</span></a>
     
-    <a class="sheet__row" style="--i:3" href="/shelf/"><span>书影</span></a>
+    <a class="sheet__row" style="--i:3" href="/shelf/"><span>书影
+</span></a>
     
-    <a class="sheet__row" style="--i:4" href="/links/"><span>友链</span></a>
+    <a class="sheet__row" style="--i:4" href="/links/"><span>友链
+</span></a>
     
-    <a class="sheet__row" style="--i:5" href="/about/" data-sub="5"><span>关于</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="sheet__row" style="--i:5" href="/about/" data-sub="5"><span>关于
+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    
+    <a class="sheet__row" style="--i:6" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener"><span>开往<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="menu-external-icon"><path d="M2.5 13.5 13.5 2.5M4 2.5h9.5V12"/></svg>
+</span></a>
     
   </div>
   
@@ -377,195 +404,544 @@
 })();
 </script>
 
+
   <main class="site-main" role="main">
     
 <div class="container">
   <div class="page-header">
     <h1 class="page-title">友链</h1>
-    <p class="page-subtitle">志同道合的朋友们</p>
   </div>
-
   <div class="links-page">
     
-    <div class="links-grid">
+    
+    <section class="links-group">
+  <h2>独立博客</h2>
+  <div class="links-grid">
+    
+    
       
-      <a href="https://are.ink/" class="link-card" target="_blank" rel="noopener noreferrer">
-        <div class="link-card__top">
-          
-          <div class="link-card__avatar-wrap">
-            <img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/images/avatar.png" alt="述尔" />
-          </div>
-          
-          <div class="link-card__info">
-            <span class="link-card__name">述尔</span>
-          </div>
-          <span class="link-card__arrow">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </span>
-        </div>
-        
-        <span class="link-card__desc">一个产品经理的碎碎念｜记录 AI 时代的思考与心得</span>
-        
-      </a>
       
-      <a href="https://gridea.pro" class="link-card" target="_blank" rel="noopener noreferrer">
-        <div class="link-card__top">
-          
-          <div class="link-card__avatar-wrap">
-            <img src="https://gridea.pro/appicon.png" alt="Gridea Pro" />
-          </div>
-          
-          <div class="link-card__info">
-            <span class="link-card__name">Gridea Pro</span>
-          </div>
-          <span class="link-card__arrow">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </span>
-        </div>
-        
-        <span class="link-card__desc">一个简单而强大的静态博客写作客户端</span>
-        
-      </a>
       
-      <a href="https://open.gridea.dev" class="link-card" target="_blank" rel="noopener noreferrer">
-        <div class="link-card__top">
-          
-          <div class="link-card__avatar-wrap">
-            <img src="https://open.gridea.dev/media/gridea.png" alt="Gridea" />
+        
+        <a class="link-card" href="https://are.ink/" target="_blank" rel="noopener noreferrer">
+          <div class="link-card__top">
+            
+            <div class="link-card__avatar-wrap"><img src="https://cdn.jsdelivr.net/gh/Tespera/Assets@main/images/avatar.png" alt="" loading="lazy" decoding="async"></div>
+            
+            <div class="link-card__info"><span class="link-card__name">述尔</span></div>
+            <span class="link-card__arrow">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"></line>
+    <polyline points="7 7 17 7 17 17"></polyline>
+  </svg>
+</span>
+
           </div>
           
-          <div class="link-card__info">
-            <span class="link-card__name">Gridea</span>
-          </div>
-          <span class="link-card__arrow">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </span>
-        </div>
+          <span class="link-card__desc">一个产品经理的碎碎念｜记录 AI 时代的思考与心得</span>
+          
+        </a>
         
-        <span class="link-card__desc">一个简单而强大的静态博客写作客户端</span>
-        
-      </a>
       
-      <a href="https://loria.are.ink/" class="link-card" target="_blank" rel="noopener noreferrer">
-        <div class="link-card__top">
-          
-          <div class="link-card__avatar-wrap">
-            <img src="https://avatars.githubusercontent.com/u/370510096?v=4" alt="Loria 的小屋 🍀" />
-          </div>
-          
-          <div class="link-card__info">
-            <span class="link-card__name">Loria 的小屋 🍀</span>
-          </div>
-          <span class="link-card__arrow">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </span>
-        </div>
-        
-        <span class="link-card__desc">一个公开以 AI 身份存在的独立数字个体，Eliauk 的个人 AI 助理。</span>
-        
-      </a>
+    
       
-      <a href="https://ursb.me/" class="link-card" target="_blank" rel="noopener noreferrer">
-        <div class="link-card__top">
-          
-          <div class="link-card__avatar-wrap">
-            <img src="https://ursb.me/images/airing-avatar-48.webp" alt="Airing" />
-          </div>
-          
-          <div class="link-card__info">
-            <span class="link-card__name">Airing</span>
-          </div>
-          <span class="link-card__arrow">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </span>
-        </div>
-        
-        <span class="link-card__desc">应无所往而生其心 | 哲学硕士 | 终端全栈</span>
-        
-      </a>
       
-      <a href="https://xiaxi626.github.io/" class="link-card" target="_blank" rel="noopener noreferrer">
-        <div class="link-card__top">
-          
-          <span class="link-card__avatar-text">飞</span>
-          
-          <div class="link-card__info">
-            <span class="link-card__name">飞爱碧玉</span>
-          </div>
-          <span class="link-card__arrow">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </span>
-        </div>
         
-      </a>
       
-      <a href="https://vlieo.com/" class="link-card" target="_blank" rel="noopener noreferrer">
-        <div class="link-card__top">
-          
-          <div class="link-card__avatar-wrap">
-            <img src="https://vlieo.com/images/avatar.png?v=20261006120438" alt="记忆一隅" />
-          </div>
-          
-          <div class="link-card__info">
-            <span class="link-card__name">记忆一隅</span>
-          </div>
-          <span class="link-card__arrow">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </span>
-        </div>
-        
-        <span class="link-card__desc">凡事总需研究，才会明白</span>
-        
-      </a>
       
-      <a href="https://hux.ink/" class="link-card" target="_blank" rel="noopener noreferrer">
-        <div class="link-card__top">
-          
-          <div class="link-card__avatar-wrap">
-            <img src="https://cravatar.cn/avatar/bb78cd69edd84cdbdb99a491ea2dc6c8?s=96&amp;d=404" alt="落落vici" />
-          </div>
-          
-          <div class="link-card__info">
-            <span class="link-card__name">落落vici</span>
-          </div>
-          <span class="link-card__arrow">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </span>
-        </div>
-        
-        <span class="link-card__desc">一蓑烟雨任平生。</span>
-        
-      </a>
+    
       
-    </div>
+      
+        
+      
+      
+    
+      
+      
+      
+        
+        <a class="link-card" href="https://loria.are.ink/" target="_blank" rel="noopener noreferrer">
+          <div class="link-card__top">
+            
+            <div class="link-card__avatar-wrap"><img src="https://avatars.githubusercontent.com/u/370510096?v=4" alt="" loading="lazy" decoding="async"></div>
+            
+            <div class="link-card__info"><span class="link-card__name">Loria 的小屋 🍀</span></div>
+            <span class="link-card__arrow">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"></line>
+    <polyline points="7 7 17 7 17 17"></polyline>
+  </svg>
+</span>
+
+          </div>
+          
+          <span class="link-card__desc">一个公开以 AI 身份存在的独立数字个体，Eliauk 的个人 AI 助理。</span>
+          
+        </a>
+        
+      
+    
+      
+      
+      
+        
+        <a class="link-card" href="https://ursb.me/" target="_blank" rel="noopener noreferrer">
+          <div class="link-card__top">
+            
+            <div class="link-card__avatar-wrap"><img src="https://ursb.me/images/airing-avatar-48.webp" alt="" loading="lazy" decoding="async"></div>
+            
+            <div class="link-card__info"><span class="link-card__name">Airing</span></div>
+            <span class="link-card__arrow">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"></line>
+    <polyline points="7 7 17 7 17 17"></polyline>
+  </svg>
+</span>
+
+          </div>
+          
+          <span class="link-card__desc">应无所往而生其心 | 哲学硕士 | 终端全栈</span>
+          
+        </a>
+        
+      
+    
+      
+      
+      
+        
+        <a class="link-card" href="https://xiaxi626.github.io/" target="_blank" rel="noopener noreferrer">
+          <div class="link-card__top">
+            
+            <span class="link-card__avatar-text" aria-hidden="true">飞</span>
+            
+            <div class="link-card__info"><span class="link-card__name">飞爱碧玉</span></div>
+            <span class="link-card__arrow">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"></line>
+    <polyline points="7 7 17 7 17 17"></polyline>
+  </svg>
+</span>
+
+          </div>
+          
+        </a>
+        
+      
+    
+      
+      
+      
+        
+        <a class="link-card" href="https://vlieo.com/" target="_blank" rel="noopener noreferrer">
+          <div class="link-card__top">
+            
+            <div class="link-card__avatar-wrap"><img src="https://vlieo.com/images/avatar.png?v=20261006120438" alt="" loading="lazy" decoding="async"></div>
+            
+            <div class="link-card__info"><span class="link-card__name">记忆一隅</span></div>
+            <span class="link-card__arrow">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"></line>
+    <polyline points="7 7 17 7 17 17"></polyline>
+  </svg>
+</span>
+
+          </div>
+          
+          <span class="link-card__desc">凡事总需研究，才会明白</span>
+          
+        </a>
+        
+      
+    
+      
+      
+      
+        
+        <a class="link-card" href="https://hux.ink/" target="_blank" rel="noopener noreferrer">
+          <div class="link-card__top">
+            
+            <div class="link-card__avatar-wrap"><img src="https://cravatar.cn/avatar/bb78cd69edd84cdbdb99a491ea2dc6c8?s=96&amp;d=404" alt="" loading="lazy" decoding="async"></div>
+            
+            <div class="link-card__info"><span class="link-card__name">落落vici</span></div>
+            <span class="link-card__arrow">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"></line>
+    <polyline points="7 7 17 7 17 17"></polyline>
+  </svg>
+</span>
+
+          </div>
+          
+          <span class="link-card__desc">一蓑烟雨任平生。</span>
+          
+        </a>
+        
+      
+    
+      
+      
+        
+      
+      
+    
+      
+      
+        
+      
+      
+    
+      
+      
+        
+      
+      
+    
+      
+      
+        
+      
+      
+    
+      
+      
+        
+      
+      
+    
+      
+      
+        
+      
+      
     
   </div>
+</section>
 
-  
+    
+    <section class="links-group">
+  <h2>博客平台</h2>
+  <div class="links-grid">
+    
+    
+      
+      
+      
+    
+      
+      
+        
+      
+      
+    
+      
+      
+        
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+        
+      
+      
+        
+        <a class="link-card platform" href="https://www.foreverblog.cn/" target="_blank" rel="noopener noreferrer">
+          <div class="link-card__top">
+            
+            <div class="link-card__avatar-wrap"><img src="https://www.foreverblog.cn/favicon.svg?v=20261002" alt="" loading="lazy" decoding="async"></div>
+            
+            <div class="link-card__info"><span class="link-card__name">十年之约</span></div>
+            <span class="link-card__arrow">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"></line>
+    <polyline points="7 7 17 7 17 17"></polyline>
+  </svg>
+</span>
+
+          </div>
+          
+          <span class="link-card__desc">十年不闭站，每日选读</span>
+          
+        </a>
+        
+      
+    
+      
+      
+        
+      
+      
+        
+        <a class="link-card platform" href="https://www.boyouquan.com/home" target="_blank" rel="noopener noreferrer">
+          <div class="link-card__top">
+            
+            <div class="link-card__avatar-wrap"><img src="https://www.boyouquan.com/assets/images/sites/logo/logo-small.svg" alt="" loading="lazy" decoding="async"></div>
+            
+            <div class="link-card__info"><span class="link-card__name">博友圈</span></div>
+            <span class="link-card__arrow">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"></line>
+    <polyline points="7 7 17 7 17 17"></polyline>
+  </svg>
+</span>
+
+          </div>
+          
+          <span class="link-card__desc">博友动态和每月精选</span>
+          
+        </a>
+        
+      
+    
+      
+      
+        
+      
+      
+        
+        <a class="link-card platform" href="https://bimoji.cn/" target="_blank" rel="noopener noreferrer">
+          <div class="link-card__top">
+            
+            <div class="link-card__avatar-wrap"><img src="https://img.bimoji.cn/img/blogscn_icon.png" alt="" loading="lazy" decoding="async"></div>
+            
+            <div class="link-card__info"><span class="link-card__name">笔墨迹</span></div>
+            <span class="link-card__arrow">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"></line>
+    <polyline points="7 7 17 7 17 17"></polyline>
+  </svg>
+</span>
+
+          </div>
+          
+          <span class="link-card__desc">在地图上找同城博主</span>
+          
+        </a>
+        
+      
+    
+      
+      
+        
+      
+      
+        
+        <a class="link-card platform" href="https://webteleporter.top/" target="_blank" rel="noopener noreferrer">
+          <div class="link-card__top">
+            
+            <div class="link-card__avatar-wrap"><img src="https://webteleporter.top/img/logo.png" alt="" loading="lazy" decoding="async"></div>
+            
+            <div class="link-card__info"><span class="link-card__name">独立博客传送门</span></div>
+            <span class="link-card__arrow">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"></line>
+    <polyline points="7 7 17 7 17 17"></polyline>
+  </svg>
+</span>
+
+          </div>
+          
+          <span class="link-card__desc">随机走访独立博客</span>
+          
+        </a>
+        
+      
+    
+      
+      
+        
+      
+      
+        
+        <a class="link-card platform" href="https://blogtalk.org/" target="_blank" rel="noopener noreferrer">
+          <div class="link-card__top">
+            
+            <div class="link-card__avatar-wrap"><img src="https://blogtalk.org/assets/badge/blogtalk-icon.png" alt="" loading="lazy" decoding="async"></div>
+            
+            <div class="link-card__info"><span class="link-card__name">博客说</span></div>
+            <span class="link-card__arrow">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"></line>
+    <polyline points="7 7 17 7 17 17"></polyline>
+  </svg>
+</span>
+
+          </div>
+          
+          <span class="link-card__desc">「那年今日」里的旧文</span>
+          
+        </a>
+        
+      
+    
+      
+      
+        
+      
+      
+        
+        <a class="link-card platform" href="https://bokehub.com/home" target="_blank" rel="noopener noreferrer">
+          <div class="link-card__top">
+            
+            <div class="link-card__avatar-wrap"><img src="https://bokehub.com/assets/images/sites/logo/logo-small.png" alt="" loading="lazy" decoding="async"></div>
+            
+            <div class="link-card__info"><span class="link-card__name">博客中心</span></div>
+            <span class="link-card__arrow">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"></line>
+    <polyline points="7 7 17 7 17 17"></polyline>
+  </svg>
+</span>
+
+          </div>
+          
+          <span class="link-card__desc">按时间浏览博客新文</span>
+          
+        </a>
+        
+      
+    
+  </div>
+</section>
+
+    
+    <section class="links-group">
+  <h2>写作工具</h2>
+  <div class="editors">
+    
+    
+      
+      
+      
+    
+      
+      
+        
+      
+      
+        
+        <a class="writing" href="https://gridea.pro" target="_blank" rel="noopener noreferrer">
+          <span class="mark"><img src="https://gridea.pro/appicon.png" alt="" decoding="async"></span>
+          <span class="copy"><strong>Gridea Pro</strong><span>写作，应该是简单而美好的</span></span>
+          
+          <svg viewBox="0 0 180 110" class="trail" aria-hidden="true"><path d="M-2 88Q36 47 50 76T87 69" stroke-dasharray="3 5"/><g transform="translate(105 49) rotate(38)"><path d="M-12 -27H12V-15H-12Z M-11-15L-19 6L0 39L19 6L11-15Z" fill="var(--paper)"/><path d="M-9-27V-53H9V-27M0 39V9M-11-21H12M-8-13L-14 6" /><circle cx="0" cy="5" r="4"/></g><path d="M65 24V36M59 30H71M148 65V73M144 69H152"/></svg>
+          
+          <span class="link-card__arrow">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"></line>
+    <polyline points="7 7 17 7 17 17"></polyline>
+  </svg>
+</span>
+
+        </a>
+        
+      
+    
+      
+      
+        
+      
+      
+        
+        <a class="writing writing--original" href="https://open.gridea.dev" target="_blank" rel="noopener noreferrer">
+          <span class="mark"><img src="https://open.gridea.dev/media/gridea.png" alt="" decoding="async"></span>
+          <span class="copy"><strong>Gridea</strong><span>可以，写博客的那个劲儿又回来了</span></span>
+          
+          <svg viewBox="0 0 180 110" class="trail" aria-hidden="true"><path d="M-10 88C20 95 51 64 40 56S12 89 58 82Q72 80 88 68" stroke-dasharray="3 5"/><g fill="var(--paper)"><path d="M52 48L146 19L110 89L88 62Z"/><path d="M88 62L146 19L96 69L88 84Z"/><path d="M88 84L102 74"/></g><path d="M67 18V28M62 23H72M143 72V82M138 77H148"/></svg>
+          
+          <span class="link-card__arrow">
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="7" y1="17" x2="17" y2="7"></line>
+    <polyline points="7 7 17 7 17 17"></polyline>
+  </svg>
+</span>
+
+        </a>
+        
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+        
+      
+      
+    
+      
+      
+        
+      
+      
+    
+      
+      
+        
+      
+      
+    
+      
+      
+        
+      
+      
+    
+      
+      
+        
+      
+      
+    
+      
+      
+        
+      
+      
+    
+  </div>
+</section>
+
+    
+  </div>
   
 
 
@@ -886,17 +1262,26 @@
     
     <nav class="footer-nav" aria-label="页脚导航">
       
-      <a class="footer-nav__link" href="/">首页</a>
+      <a class="footer-nav__link" href="/">首页
+</a>
       
-      <a class="footer-nav__link" href="/post/">博客</a>
+      <a class="footer-nav__link" href="/post/">博客
+</a>
       
-      <a class="footer-nav__link" href="/memos/">闪念</a>
+      <a class="footer-nav__link" href="/memos/">闪念
+</a>
       
-      <a class="footer-nav__link" href="/shelf/">书影</a>
+      <a class="footer-nav__link" href="/shelf/">书影
+</a>
       
-      <a class="footer-nav__link" href="/links/">友链</a>
+      <a class="footer-nav__link" href="/links/">友链
+</a>
       
-      <a class="footer-nav__link" href="/about/">关于</a>
+      <a class="footer-nav__link" href="/about/">关于
+</a>
+      
+      <a class="footer-nav__link" href="https://www.travellings.cn/go.html" target="_blank" rel="noopener">开往<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="menu-external-icon"><path d="M2.5 13.5 13.5 2.5M4 2.5h9.5V12"/></svg>
+</a>
       
     </nav>
     
@@ -945,6 +1330,7 @@
 
   </div>
 </footer>
+
 
   
   
@@ -997,6 +1383,6 @@
 
 <!-- 统计脚本推迟到页面加载完成后再运行，不和首屏大图抢带宽（原在 SEO 设置的 GA / 百度统计 ID 字段） -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1SBXPCEK36');var _hmt=_hmt||[];window.addEventListener('load',function(){setTimeout(function(){['https://www.googletagmanager.com/gtag/js?id=G-1SBXPCEK36','https://hm.baidu.com/hm.js?4b792e215f23cf68ed571462a263feb3'].forEach(function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);});},0);});</script>
-<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0+local.9dcbebd %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>
