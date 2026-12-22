@@ -2,12 +2,12 @@
   "openapi": "3.1.0",
   "info": {
     "title": "述尔 · 公开文章和闪念检索",
-    "description": "从公开内容提取 Markdown 片段。引用时请保留原文链接与原文署名。若当前线路只有静态站点，请读取 https://are.ink/search-index.json 并检索 documents 中的 title、tags 和 chunks。",
+    "description": "检索述尔的公开文章和闪念。引用时请保留原文链接与署名。若无法访问检索服务，可直接读取 https://are.ink/search-index.json 并在本地检索。",
     "version": "1.0.0"
   },
   "servers": [
     {
-      "url": "https://are.ink"
+      "url": "https://agent.are.ink"
     }
   ],
   "security": [],
@@ -36,7 +36,7 @@
               "maximum": 10,
               "default": 5
             },
-            "description": "建议指定 1 到 10 条，超出范围会被限制在区间内。"
+            "description": "返回片段数量，取值 1 到 10。"
           }
         ],
         "responses": {
@@ -51,16 +51,13 @@
             }
           },
           "400": {
-            "description": "JSON 格式或查询字段类型无效"
+            "description": "关键词、返回数量或请求正文格式不正确"
           },
           "413": {
             "description": "请求体超过 8192 字节"
           },
           "503": {
             "description": "检索索引暂不可用"
-          },
-          "404": {
-            "description": "当前线路可能为静态镜像。可读取 /search-index.json。"
           }
         },
         "summary": "检索述尔的公开文章和闪念"
@@ -78,7 +75,7 @@
               "maximum": 10,
               "default": 5
             },
-            "description": "建议指定 1 到 10 条，超出范围会被限制在区间内。"
+            "description": "返回片段数量，取值 1 到 10。"
           }
         ],
         "requestBody": {
@@ -118,16 +115,13 @@
             }
           },
           "400": {
-            "description": "JSON 格式或查询字段类型无效"
+            "description": "关键词、返回数量或请求正文格式不正确"
           },
           "413": {
             "description": "请求体超过 8192 字节"
           },
           "503": {
             "description": "检索索引暂不可用"
-          },
-          "404": {
-            "description": "当前线路可能为静态镜像。可读取 /search-index.json。"
           }
         },
         "summary": "检索述尔的公开文章和闪念"

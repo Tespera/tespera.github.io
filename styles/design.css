@@ -1001,19 +1001,43 @@ a.poster:hover .shelf-cover { transform: translateY(-5px); box-shadow: 0 0 0 1px
   .hot-grid .post-card--compact:nth-child(2n) { padding-right: 0; }
 }
 
-/* ── 首页头图入场（hero-js 由 index.html 头图处的脚本设置，is-ready 由原图 onload 设置） ──
-   页面一出来头图位置就是预览图（约 16KB，写在页面里），和原图一起缓缓缩放落定；
-   原图下载并解码完再淡入盖上预览图；文字随页面出现、依次上浮。下方的封面和侧栏不等头图，各自加载完就显示 */
-.hero-media { position: absolute; inset: 0; animation: hero-settle 1.6s cubic-bezier(.2, .7, .2, 1) both; }
-@keyframes hero-settle { from { transform: scale(1.06); } }
-.hero-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero-js .hero-image { opacity: 0; transition: opacity .6s ease; }
-.hero-js .hero-image.is-ready { opacity: 1; }
-.hero-js .hero-content > * { animation: hero-rise .7s cubic-bezier(.2, .7, .2, 1) both; }
-.hero-js .hero-title { animation-delay: .05s; }
-.hero-js .hero-subtitle { animation-delay: .15s; }
-.hero-js .hero-cta { animation-delay: .25s; }
-@keyframes hero-rise { from { opacity: 0; transform: translateY(10px); } }
-@media (prefers-reduced-motion: reduce) {
-  .hero-media, .hero-js .hero-content > * { animation: none; }
+/* 标题预留空行，回删到最后一个字时保持推荐和按钮位置不变。 */
+.hero-media { position:absolute; inset:0; }
+.hero-section [hidden] { display:none !important; }
+.hero-section { isolation:isolate; }
+.hero-section .hero-title { display:block; white-space:normal; max-height:none; line-break:strict; text-wrap:balance; }
+.hero-title::before { content:"\200b"; }
+.hero-title.has-caret::after {
+  content:""; display:inline-block; height:.95em; width:2px; margin-left:.08em;
+  vertical-align:-.085em; background:rgba(255,255,255,.92); border-radius:1px;
+  animation:hero-caret 1.06s step-end infinite;
+}
+.hero-title.is-typing::after, .hero-section .hero-cta__icon { animation:none; }
+@keyframes hero-caret { 57% { opacity:0; } }
+.hero-section .hero-subtitle { max-width:min(39em,95%); text-wrap:balance; line-height:1.65; }
+.hero-story { min-height:calc(var(--fs-item) * 1.65 + var(--s-5) + 22px); }
+.hero-controls {
+  position:absolute; left:50%; bottom:calc(var(--s-7) - 5px); z-index:3; transform:translateX(-50%);
+  width:100%; max-width:var(--max-width); padding-inline:var(--gutter); display:flex;
+  justify-content:flex-end; pointer-events:none;
+}
+.hero-controls button {
+  display:flex; align-items:center; justify-content:center; height:34px; width:31px; flex:none;
+  padding:0; border:0; background:transparent; color:#fff; cursor:pointer; pointer-events:auto;
+}
+.hero-controls button:focus-visible { outline:2px solid #fff; outline-offset:-3px; }
+.hero-nav { max-width:min(52%,210px); position:relative; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; pointer-events:auto; }
+.hero-nav::-webkit-scrollbar { display:none; }
+.hero-nav button::before { content:""; height:2px; width:24px; background:#ffffff60; border-radius:2px; }
+.hero-nav button[aria-pressed=true]::before {
+  background:linear-gradient(to right,#ff3546 calc(var(--progress,0) * 100%),white 0);
+}
+.hero-play::before { content:""; width:8px; height:10px; border-inline:2px solid; opacity:.85; }
+.hero-play.is-paused::before { width:0; height:0; border:6px solid transparent; border-left:9px solid; border-right:0; }
+@media (max-width:740px) {
+  .hero-section .hero-title { font-size:clamp(22px,6.4vw,31px); line-height:1.28; }
+  .hero-section .hero-subtitle { min-height:3.3em; }
+  .hero-story { min-height:calc(var(--fs-item) * 3.3 + var(--s-5) + 22px); }
+  .hero-controls { bottom:calc(var(--s-5) - 5px); }
+  .hero-nav { gap:0; }
 }
