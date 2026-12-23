@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一份文件的旅程 · 文件预览交互演示</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--ink:#152e38;--sub:#546975;--bg:#fff;--paper:#f4f8f9;--border:#d4e0e4;--dots:#d4e3e7;--line:#a7bcc5;--blue:#085eba;--soft:#e8f2ff;--hot:#f17335;--action:#075bb7;--done:#097869;--mint:#e3f6ef}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#eef5fa;--sub:#a6bdca;--bg:#16232c;--paper:#101a21;--border:#364851;--dots:#253640;--line:#496371;--blue:#88c1ff;--soft:#193854;--hot:#ff9459;--action:#1468c2;--done:#73dfc2;--mint:#173d37}}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);display:grid;align-items:center;min-height:100svh}
+main{margin:auto;width:min(100%,840px);min-width:0;background:var(--bg);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+button{font:inherit;color:inherit;border:1px solid transparent;cursor:pointer;background:none;border-radius:8px;touch-action:manipulation}
+button:hover{background:var(--soft);color:var(--blue)}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:1px}
+header,.actions,.head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:16px 20px 12px}
+header strong{font-size:17px;letter-spacing:.02em}
+header span,.count{font-size:12px;color:var(--sub)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 20px 14px}
+.tabs button{border-color:var(--border);height:42px;font-weight:550;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.tabs [aria-pressed=true]{background:var(--soft);color:var(--blue);border-color:var(--blue)}
+.tabs small{font-size:11px;font-family:ui-monospace,monospace;letter-spacing:.01em;opacity:.85}
+.graph{height:202px;position:relative;background:radial-gradient(var(--dots) .9px,transparent 1px) 0 0/13px 13px,var(--paper);border-block:1px solid var(--border)}
+.graph>svg{width:100%;height:100%;display:block;position:absolute;inset:0;overflow:visible}
+.link,.track,.flow{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.track{stroke:var(--blue);stroke-width:2.5}
+.flow{stroke:var(--hot);stroke-width:5;stroke-dasharray:7 93;animation:send 1.65s linear infinite}
+.paused .flow{animation-play-state:paused}
+@keyframes send{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+.node{position:absolute;transform:translate(-50%,-50%);width:clamp(84px,22%,142px);height:68px;display:flex;gap:3px;align-items:center;justify-content:center;flex-direction:column;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-weight:550;font-size:13px;box-shadow:0 2px 2px #122d4220}
+.node svg{width:25px;height:25px;stroke:var(--sub);fill:none;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round}
+.node.lit{background:var(--soft);color:var(--blue);border-color:var(--blue)}.node.lit svg{stroke:currentColor}
+.node.target{background:var(--action);color:white;border-color:var(--action)}
+.node.idle{box-shadow:none;background:var(--paper);color:var(--sub);border-style:dashed}
+.meta{display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px 0;border-bottom:1px solid var(--border)}
+.meta>div{text-align:center;line-height:1.45;font-variant-numeric:tabular-nums}
+.meta>div+div{border-left:1px solid var(--border)}
+.meta small{color:var(--sub);display:block;font-size:12px}
+.meta b{display:block;font-size:14px;font-weight:600;margin-top:2px}
+.panel{padding:14px 20px 16px}
+h2{margin:0;font-size:16px}.head small{font:12px ui-monospace,monospace;color:var(--blue)}
+p{margin:6px 0 11px;min-height:42px;color:var(--sub);line-height:1.55}
+.ticks{display:flex;gap:4px;margin-bottom:12px}
+.ticks span{height:3px;flex:1;border-radius:3px;background:var(--border)}
+.ticks .past{background:var(--blue)}
+.actions button{padding:8px 15px;min-height:40px;font-size:14px;font-weight:550;border-color:var(--border)}
+.actions .primary{background:var(--action);color:white;border-color:var(--action);flex:1;max-width:210px}
+.actions .primary:hover{filter:brightness(1.12)}
+.actions .reset{margin-right:auto;border-color:transparent;padding:8px 4px;color:var(--sub)}
+.actions button[hidden]{display:none}
+.complete .ticks .past{background:var(--done)}.complete h2{color:var(--done)}
+@media(max-width:530px){
+header{padding:12px}header strong{font-size:16px}.tabs{gap:5px;padding:0 10px 12px}.tabs button{flex-direction:column;gap:0;font-size:13px;line-height:1.45;height:50px;padding:0}.tabs small{font-size:10px}
+.graph{height:188px}.node{font-size:12px;height:62px;width:24%}.node svg{height:22px}
+.meta{padding:9px 0}.meta b{font-size:12px}.meta small{font-size:11px}.panel{padding:12px}
+p{font-size:13px;min-height:61px;margin-bottom:7px}.actions{gap:5px}.actions button{padding:7px 6px;font-size:13px;white-space:nowrap}.actions .primary{flex:auto}
+.actions .reset{padding:6px 1px;font-size:12px}.head small{font-size:11px}h2{font-size:15px}
+}
+@media(max-width:355px){.panel{padding:10px 8px}.actions button{font-size:12px;padding:6px 4px}.actions{gap:3px}.node{width:26%}.actions .reset{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none;stroke-dashoffset:-48}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>一份文件的旅程</strong><span>交互演示 · 模拟数据</span></header>
+<div class="tabs" role="group" aria-label="选择示例文件">
+<button data-file="word" aria-pressed="true">会议纪要 <small>.docx</small></button>
+<button data-file="pdf" aria-pressed="false">上盖图纸 <small>.pdf</small></button>
+<button data-file="stp" aria-pressed="false">上盖模型 <small>.stp</small></button>
+</div>
+<div class="graph" role="group" aria-label="文件流转架构图">
+<svg id="lines" aria-hidden="true"></svg>
+</div>
+<div class="meta"><div><small>业务版本</small><b id="ver">未发布</b></div><div><small>原件编号</small><b id="orig">—</b></div><div><small>当前预览</small><b id="asset">—</b></div></div>
+<div class="panel">
+<div aria-live="polite" aria-atomic="true"><div class="head"><h2 id="status"></h2><small class="count"></small></div><p id="why"></p></div>
+<div class="ticks" aria-hidden="true"></div>
+<div class="actions">
+<button class="reset" id="reset">↺ 重置</button>
+<button id="back" hidden>上一步</button>
+<button id="next">下一步</button>
+<button id="redo" hidden>重新生成</button>
+<button id="rev" hidden>提交新版</button>
+<button id="play" class="primary">模拟上传</button>
+</div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), pick=s=>document.querySelector(s);
+const labels=['浏览器','预览网关','对象存储','业务系统','任务队列','转换进程'];
+const icons=[
+'<rect x="2" y="3" width="20" height="15" rx="2"/><path d="M8 22h8m-4-4v4M2 8h20M5 5.5h.1m2.5 0h.1"/>',
+'<path d="M12 2 3 5v6c0 5 5 9 9 11 4-2 9-6 9-11V5zM8 11l3 3 5-6"/>',
+'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>',
+'<rect x="3" y="2" width="18" height="20" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/>',
+'<rect x="2" y="3" width="15" height="5" rx="1"/><rect x="2" y="10" width="15" height="5" rx="1"/><rect x="2" y="17" width="15" height="5" rx="1"/><path d="M20 5.5h2m-2 7h2m-2 7h2"/>',
+'<path d="M4 10a8 8 0 0 1 14-3l2 2m0-5v5h-5M20 14a8 8 0 0 1-14 3l-2-2m0 5v-5h5"/><circle cx="12" cy="12" r="2"/>'
+];
+const nodes=labels.map((label,i)=>{
+ const el=document.createElement('div');el.className='node';
+ el.style.left=[16,50,84][i%3]+'%';el.style.top=i<3?'24%':'76%';
+ el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[i]+'</svg>'+label;
+ pick('.graph').append(el);return el;
+});
+const intro={
+word:'试试上传一份 Word。预览生成后，再给转换环境补上中文字体，看看哪些编号会变。',
+pdf:'这份 PDF 由工程师提交，可以原样打开。留意下排的任务队列和转换进程。',
+stp:'一个 STP 原件会生成一份零件清单和一份网格数据。两份都齐了才能切换预览。'
+};
+let file='word',mode='upload',version=0,product=0,index=-1,steps=[],playing=false,timer,done=false;
+function setup(action){
+ mode=action;const direct=file==='pdf',rebuild=mode==='redo',open=mode==='view',model=file==='stp';
+ steps=[];
+ const step=(path,title,desc,change)=>steps.push({path,title,desc,change});
+ if(!open&&!rebuild){
+  step([0,1,2],'先保存原件','浏览器通过网关上传文件。存储服务收好原件，等业务系统确认后再关联版本。','store');
+  step(direct?[0,3]:[0,3,4],direct?'发布资料，跳过转换':'发布资料，同时登记任务',direct?'业务系统把 PDF 关联到这个版本。它本身就能用来预览，无需排队。':'业务系统在同一笔事务里保存版本、关联原件、登记转换任务。新版生成预览前，旧图只留在旧版里。','publish');
+ }
+ if(!open&&!direct){
+  if(rebuild)step([3,4],'同一份原件，重新排队','这次只登记一条转换任务。新结果准备好之前，用户仍然可以看同一版的旧预览。');
+  step([4,5],'转换进程领取任务','进程通过业务 API 独占领取任务，得到原件编号。其他进程接着处理别的文件。');
+  step([2,5],model?'计算三维模型':'生成 PDF',model?'转换进程读回 STP，生成零件清单和三角网格。浏览器打开时可以直接画。':rebuild?'转换进程重新读取同一份 Word，用装好中文字体的环境再转一份 PDF。':'转换进程读回 Word，用 LibreOffice 排版并导出 PDF。原件保持不动。');
+  step([5,2],'写入并读回校验',model?'清单和网格分别上传，再读回来核对。少一份都不能切换。':'新 PDF 存入私有对象存储，再读回来逐字节比对。此时还没有更换当前预览。');
+  step([5,4,3],'确认结果，更新预览',model?'任务完成，业务系统一次性关联清单和网格。只用这一组数据展示模型。':'任务完成，业务系统把本版的预览指向新的 PDF。原件编号和业务版本不受这一步影响。','accept');
+ }
+ step([0,1,3],'查看前先核对权限','浏览器带着访问者的身份请求文件。网关向业务系统确认，这个人能看这一版资料吗？');
+ step([2,1,0],open?'再次打开，无需重转':direct?'直接查看 PDF':rebuild?'预览已更新，版本不变':mode==='rev'?'新版已就绪，旧版仍保留':'预览已就绪',
+ open?'仍要检查访问权限，已有文件直接复用。转换进程没有收到新任务。':
+ direct?'网关取回工程师交付的 PDF，浏览器直接显示原件。全程没有创建转换任务。':
+ rebuild?'对比上方三个编号，只有预览换了。试试「提交新版」，这次原件也一起换。':
+ mode==='rev'?'新原件属于新版本。回到历史版本，仍能找到当时交付的那份文件。':
+ model?'浏览器用零件清单显示结构，用网格绘制模型。点「再次打开」看看会跳过哪几步。':
+ '浏览器展示 PDF。假如这份预览缺少中文，点「重新生成」，原来的会议纪要会升版吗？');
+}
+function graph(path){
+ const svg=$('lines'),w=svg.clientWidth,h=svg.clientHeight;
+ const pos=i=>[w*[.16,.5,.84][i%3],h*(i<3?.24:.76)];
+ const line=p=>p.map((n,j)=>(j?'L':'M')+pos(n).join(' ')).join(' ');
+ const base=[[0,1,2,5,4,3,0],[1,3]];
+ let drawing=base.map(p=>'<path class="link" d="'+line(p)+'"/>').join('');
+ if(path.length){
+   const d=line(path);
+   drawing+='<path d="'+d+'" class="track"/><path d="'+d+'" class="flow" pathLength="100"/>';
+   const last=path.at(-1), [x,y]=pos(last),[u,v]=pos(path.at(-2)),angle=Math.atan2(y-v,x-u);
+   const el=nodes[last],r=Math.min(el.offsetWidth/(2*Math.abs(Math.cos(angle))),el.offsetHeight/(2*Math.abs(Math.sin(angle))))+3;
+   drawing+='<path d="M0 0L-7 -4V4Z" fill="var(--blue)" transform="translate('+(x-r*Math.cos(angle))+' '+(y-r*Math.sin(angle))+') rotate('+(angle*180/Math.PI)+')"/>';
+ }
+ svg.innerHTML=drawing;
+ nodes.forEach((el,i)=>{el.className='node'+(path.includes(i)?' lit':'')+(path.at(-1)===i?' target':'')+((file==='pdf'||mode==='view')&&i>3?' idle':'')});
+}
+function display(){
+ const s=steps[index];
+ const has=c=>steps.slice(0,index+1).some(item=>item.change===c);
+ const fresh=mode==='rev'||mode==='upload',direct=file==='pdf';
+ const current=version+Number(has('publish')), orig=current;
+ const asset=product+Number(has('accept'));
+ const switching=fresh&&has('publish')&&!has('accept');
+ $('ver').textContent=current?'V'+current+'.0':'未发布';
+ $('orig').textContent=orig?'F'+String(orig).padStart(2,'0'):'—';
+ $('asset').textContent=direct?(current?'直接看原件':'—'):switching?'生成中':asset?(file==='stp'?'模型组 ':'PDF ')+'P'+asset:'—';
+ $('status').textContent=s?s.title:'选一份文件，看看它怎么走';
+ $('why').textContent=s?s.desc:intro[file];
+ pick('.count').textContent=String(index+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0');
+ pick('.ticks').innerHTML=steps.map((_,i)=>'<span class="'+(i<=index?'past':'')+'"></span>').join('');
+ done=index===steps.length-1;
+ if(done){playing=false;clearTimeout(timer)}
+ pick('main').classList.toggle('complete',done);
+ pick('main').classList.toggle('paused',!playing);
+ $('back').hidden=index<1||done;
+ $('next').hidden=done;
+ $('rev').hidden=!done;
+ $('redo').hidden=!done||direct;
+ $('play').textContent=done?'再次打开':playing?'暂停':index<0?'模拟上传':'继续';
+ graph(s?s.path:[]);
+}
+function advance(delta,auto){
+ clearTimeout(timer);index=Math.max(-1,Math.min(steps.length-1,index+delta));playing=auto;display();
+ if(playing)timer=setTimeout(()=>advance(1,true),2150);
+}
+function another(action){
+ if(!done)return;
+ if(mode==='rev'||mode==='upload')version++;
+ if(mode!=='view'&&file!=='pdf')product++;
+ index=-1;setup(action);advance(1,true);
+}
+function reset(kind){
+ clearTimeout(timer);version=product=0;index=-1;file=kind;playing=false;
+ document.querySelectorAll('[data-file]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.file===file)));
+ setup('upload');display();
+}
+$('play').onclick=()=>done?another('view'):playing?advance(0,false):advance(1,true);
+$('reset').onclick=()=>reset(file);
+$('next').onclick=()=>advance(1,false);
+$('back').onclick=()=>advance(-1,false);
+$('redo').onclick=()=>another('redo');
+$('rev').onclick=()=>another('rev');
+document.querySelectorAll('[data-file]').forEach(b=>b.onclick=()=>reset(b.dataset.file));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)advance(0,false)});
+reset('word');
+new ResizeObserver(()=>graph(steps[index]?.path||[])).observe(pick('.graph'));
+</script>
+</body></html>
