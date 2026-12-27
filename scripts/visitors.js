@@ -15,7 +15,7 @@
     var compact = !root.querySelector('.vmap__ticker');
     var latest = root.querySelector('.vmap__latest');
     var NS = 'http://www.w3.org/2000/svg', canvas = root.querySelector('canvas'), svg = root.querySelector('svg');
-    var past = root.querySelector('.vmap__past'), now = root.querySelector('.vmap__now'), ticker = root.querySelector('.vmap__ticker'), online = root.querySelector('[data-online]');
+    var past = root.querySelector('.vmap__past'), now = root.querySelector('.vmap__now'), ticker = root.querySelector('.vmap__ticker');
     var L, land, SPAN, cols, W = 0, H = 0, known = {}, lit = {};
     function key(v) { return v.cc + '|' + v.name; }
     function xy(lng, lat) { return [(lng + 180) / 360 * W, (L.lat1 - lat) / SPAN * H]; }
@@ -91,8 +91,6 @@
         .then(function (me) { if (me && me.name) setTimeout(function () { light(me, true, true); tick('你 · <b>' + esc(me.name) + '</b>'); }, 600); }).catch(function () { });
       fetch(STATS + '/api/public/visitors', { mode: 'cors', credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) { if (d && d.visitors) update(d, first); }).catch(function () { });
-      fetch(STATS + '/api/public/online', { mode: 'cors', credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) { if (d && typeof d.online === 'number') online.textContent = d.online; }).catch(function () { });
     }
     fetch('/scripts/vmap-land.json').then(function (r) { return r.json(); }).then(function (l) {
       L = l; SPAN = L.lat1 - L.lat0; cols = 360 / L.res;
