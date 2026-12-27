@@ -28,17 +28,23 @@
 @keyframes vm-glow { 0%, 100% { transform: scale(1); opacity: 0; } 50% { transform: scale(2.4); opacity: .22; } }
 @keyframes vm-pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
 @keyframes vm-fade { from { opacity: 0; } }
-.vmap__ticker { display: flex; flex-wrap: wrap; gap: 6px var(--s-5); min-height: 20px; margin: var(--s-3) 0 0; padding: 0; list-style: none; font-size: var(--fs-meta); color: var(--text-4); }
+.vmap__locations { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: var(--fs-micro); color: var(--text-3); }
+.vmap__locations:has(p:not([hidden])) { margin-top: var(--s-3); }
+.vmap__locations p { margin: 0; overflow-wrap: anywhere; }
+.vmap__locations b { color: var(--text-1); font-weight: 500; }
+.vmap__locations .vmap__latest { margin-left: auto; text-align: right; }
+.vmap__ticker { display: flex; flex-wrap: wrap; gap: 6px var(--s-5); margin: 6px 0 0; padding: 0; list-style: none; font-size: var(--fs-micro); color: var(--text-4); }
+.vmap__ticker:empty { display: none; }
 .vmap__ticker li { display: inline-flex; align-items: center; gap: 6px; animation: vm-rise .5s var(--ease-out) both; }
 .vmap__ticker li b { font-weight: 500; color: var(--text-2); }
 .vmap__ticker li i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
-.vmap__ticker li:not(:first-child) { opacity: .6; }
+.vmap__ticker li { opacity: .6; }
 @keyframes vm-rise { from { opacity: 0; transform: translateY(6px); } }
 @media (max-width: 640px) {
   .vmap { padding: var(--s-4); border-radius: 14px; }
   .vmap__head { position: relative; display: block; }
   .vmap__live { position: absolute; top: -2px; right: 0; }   /* 手机上“N 人正在看”和小标题同一行、靠右 */
-  .vmap__ticker li:nth-child(n+3) { display: none; }
+  .vmap__ticker li:nth-child(n+2) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .vmap *, .vmap *::after { animation: none !important; }

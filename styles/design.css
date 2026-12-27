@@ -1186,6 +1186,4 @@ a.poster:hover .shelf-cover { transform: translateY(-5px); box-shadow: 0 0 0 1px
 .home-activity__marker span { position: absolute; bottom: 11px; transform: translateX(calc(-50% + 3px)); color: var(--text-2); white-space: nowrap; background: var(--bg); }
 .home-activity__marker b { color: var(--accent); font-weight: 500; }
 .home-activity__range { display: flex; justify-content: space-between; color: var(--text-4); margin-top: 8px; }
-.sidebar .vmap__latest { margin: var(--s-3) 0 0; font-size: var(--fs-meta); color: var(--text-3); }
-.vmap__latest b { color: var(--text-1); font-weight: 500; }
-.sidebar .vmap__latest:not([hidden]) + .vmap__sub { margin-top: 4px; font-size: var(--fs-micro); color: var(--text-4); }
+.sidebar .vmap__locations:has(p:not([hidden])) + .vmap__sub { margin-top: 4px; font-size: var(--fs-micro); color: var(--text-4); }
