@@ -14,7 +14,7 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
-<link rel="stylesheet" href="/styles/design.css?v=20261227a">
+<link rel="stylesheet" href="/styles/design.css?v=20261227m">
 
 
 
@@ -973,7 +973,22 @@ if errLess == nil {
             dark: 'html:not(.theme-light)',
             locale: { placeholder: '说点什么吧…', comment: '条评论' }
           });
-          new MutationObserver(polish).observe(box, { childList: true, subtree: true, characterData: true });
+          // Waline 在异步请求后才创建评论节点，初次打开时浏览器可能已经处理过锚点。
+          var targetId = /^#(\d+)$/.exec(location.hash);
+          function locateReply() {
+            if (!targetId) return;
+            var target = document.getElementById(targetId[1]);
+            if (!target || !box.contains(target)) return;
+            targetId = null;
+            requestAnimationFrame(function () {
+              target.scrollIntoView({ block: 'start', behavior: 'instant' });
+            });
+          }
+          new MutationObserver(function () {
+            polish();
+            locateReply();
+          }).observe(box, { childList: true, subtree: true, characterData: true });
+          locateReply();
           polish();
         });
       }
@@ -1111,7 +1126,7 @@ if errLess == nil {
 <script src="/scripts/search.js?v=20261130"></script>
   
 
-  <script src="/scripts/site.js?v=20261203a" defer></script>
+  <script src="/scripts/site.js?v=20261227g" defer></script>
   
   <script src="/scripts/views.js?v=20261202d" data-host="https://stats.are.ink" defer></script>
   

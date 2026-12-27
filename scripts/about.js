@@ -4,7 +4,7 @@
    取不到的数字保持“—”，标签页显示“暂时读不到数据”，不影响页面其他部分。 */
 (function () {
   var page = document.getElementById('aboutPage'); if (!page) return;
-  var SRC = page.dataset.src || '/blog-data/', STATS = (page.dataset.stats || '').replace(/\/$/, '');
+  var SRC = blogDataOrigin + (page.dataset.src || '/blog-data/'), STATS = (page.dataset.stats || '').replace(/\/$/, '');
   var STAR = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.8 4.2.61a.75.75 0 0 1 .41 1.28l-3.04 2.96.72 4.18a.75.75 0 0 1-1.09.79L8 12.33l-3.75 1.96a.75.75 0 0 1-1.09-.79l.72-4.18L.84 6.36a.75.75 0 0 1 .41-1.28l4.2-.61L7.33.67A.75.75 0 0 1 8 .25Z"/></svg>';
   var WK = '一二三四五六日';
 

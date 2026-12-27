@@ -14,7 +14,7 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
-<link rel="stylesheet" href="/styles/design.css?v=20261227a">
+<link rel="stylesheet" href="/styles/design.css?v=20261227m">
 
 
 
@@ -42,6 +42,11 @@
   <meta name="generator" content="Gridea Pro 1.4.0+local.003d84a">
   <title>述尔</title>
   
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"最新文章","itemListElement":[{"@type":"ListItem","position":1,"name":"感冒时，身体里到底在打什么仗？","url":"https://are.ink/post/cold-02-immune-battle/"},{"@type":"ListItem","position":2,"name":"感冒求生手册：90% 的感冒不需要消炎药","url":"https://are.ink/post/cold-01-survival-guide/"},{"@type":"ListItem","position":3,"name":"我们如何成为自己","url":"https://are.ink/post/how-we-become-ourselves/"},{"@type":"ListItem","position":4,"name":"念念不忘，必有回响 —— Gridea Pro，我们回来了","url":"https://are.ink/post/hello-gridea-pro/"},{"@type":"ListItem","position":5,"name":"Gridea Pro 完全上手指南 —— 从写作到发布，一篇搞定","url":"https://are.ink/post/quick-start/"},{"@type":"ListItem","position":6,"name":"都 2026 年了，我们为什么还要写博客","url":"https://are.ink/post/why-we-write/"},{"@type":"ListItem","position":7,"name":"独立博客没有死，正在死的是平庸的博客","url":"https://are.ink/post/indie-blog-is-not-dead/"},{"@type":"ListItem","position":8,"name":"我为什么复活了 Gridea —— 每个想写点什么的人，都值得一个更简单的开始","url":"https://are.ink/post/why-i-revived-gridea/"},{"@type":"ListItem","position":9,"name":"从 Gridea 迁移到 Gridea Pro：零风险完整指南","url":"https://are.ink/post/migrating-from-gridea-to-gridea-pro/"},{"@type":"ListItem","position":10,"name":"从零实现 CDN 图床：Gridea Pro 如何让图片管理彻底自动化","url":"https://are.ink/post/gridea-pro-cdn/"}]}
+</script>
+
 <link rel="stylesheet" href="/styles/visitors.css?v=20261227a">
 
 <meta name="description" content="述尔（are.ink）是产品经理 Eliauk 的个人博客。述尔，取“说给你听”之意。记录 AI 时代的思考与心得；正在转型 FDE，也是开源静态博客客户端 Gridea Pro 的作者。">
@@ -997,9 +1002,93 @@
         </script>
       </div>
       
+      
+      <section class="sidebar__section home-notes" data-rotation>
+        <div class="home-heading">
+          <h3 class="sidebar__section-title meta-text">碎碎念</h3>
+          <a href="/memos/">全部闪念 →</a>
+        </div>
+        <div class="home-slides">
+          
+          <a class="home-slide" href="/memos/#memo-6M9rQZ">
+            <p>AI如果真能帮你省下一点属于自己的时间，请把这些时间拿去休息、玩乐、散
+步、恋爱、发呆，甚至直接浪费掉——这才是“AI赋能”的正确用法。
+</p>
+            <time datetime="2026-12-14">2026-12-14</time>
+          </a>
+          
+          <a class="home-slide" href="/memos/#memo-bPKEu2">
+            <p>真我不是藏在深处的一块宝石等着被挖出来，而是通过剥离那些不属于你的东西才慢慢显现。
+</p>
+            <time datetime="2026-04-22">2026-04-22</time>
+          </a>
+          
+          <a class="home-slide" href="/memos/#memo-JQY9yS">
+            <p>用 GUI 的极致体验降低静态博客的使用门槛，同时通过开放的主题/插件生态保证可扩展性，让“不会写代码但追求高质量博客”的用户群体拥有一个真正好用的工具。
+</p>
+            <time datetime="2026-02-25">2026-02-25</time>
+          </a>
+          
+        </div>
+      </section>
+      
       <section class="sidebar__section">
-        <h3 class="sidebar__section-title meta-text"><a href="/shelf/#book">最近在读</a></h3>
+        <div class="home-heading">
+          <h3 class="sidebar__section-title meta-text"><a href="/shelf/#book">最近在读</a></h3>
+          <a href="/shelf/#book">查看更多 →</a>
+        </div>
         <div id="readingShelf" data-src="/blog-data/shelf/" aria-busy="true"></div>
+      </section>
+      
+      <section class="sidebar__section home-comments" data-rotation data-server="https://comment.are.ink" hidden>
+        <div class="home-heading">
+          <h3 class="sidebar__section-title meta-text">最新评论</h3>
+        </div>
+        <template class="home-source-icons">
+          <svg class="article" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>
+          <svg class="page" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8m-8 4h5"/></svg>
+        </template>
+        <div class="home-slides"></div>
+      </section>
+      
+      <section class="sidebar__section home-projects">
+        <div class="home-heading">
+          <h3 class="sidebar__section-title meta-text">开源项目</h3>
+          <a href="/about/#projects">全部项目 →</a>
+        </div>
+        <div class="home-slides">
+          <a class="home-slide" href="https://github.com/Gridea-Pro/gridea-pro" data-cover="/media/project-gridea-pro.webp?v=20261227m">
+  <span class="home-project__title">Gridea Pro <span data-project="Gridea-Pro/gridea-pro"></span></span>
+  <p>用桌面客户端写作，把文章发布到自己的静态博客。</p>
+</a>
+<a class="home-slide" href="https://github.com/Tespera/decision-kernel">
+  <span class="home-project__title">decision-kernel <span data-project="Tespera/decision-kernel"></span></span>
+  <p>从对话记录提炼决策习惯，让 AI 按你的标准做判断。</p>
+</a>
+<a class="home-slide" href="https://github.com/Tespera/weclaw" data-cover="/media/project-weclaw.webp?v=20261227m">
+  <span class="home-project__title">WeClaw <span data-project="Tespera/weclaw"></span></span>
+  <p>在微信里和 Claude Code、Codex 等编程助手对话。</p>
+</a>
+<a class="home-slide" href="https://github.com/Tespera/mail-me-when-done" data-cover="/media/project-mail-me-when-done.webp?v=20261227m">
+  <span class="home-project__title">mail-me-when-done <span data-project="Tespera/mail-me-when-done"></span></span>
+  <p>AI 跑完长任务后，用 Mac 自带的邮件服务发一封汇报。</p>
+</a>
+<a class="home-slide" href="https://github.com/Tespera/clawd-crab" data-cover="/media/project-clawd-crab.webp?v=20261227m">
+  <span class="home-project__title">Clawd 小螃蟹 <span data-project="Tespera/clawd-crab"></span></span>
+  <p>一只在网页横线上出没的像素小螃蟹。</p>
+</a>
+
+        </div>
+      </section>
+      <section class="sidebar__section home-activity">
+        <div class="home-heading">
+          <h3 class="sidebar__section-title meta-text">GitHub 贡献</h3>
+          <a href="/about/#github">查看全部 →</a>
+        </div>
+        <a href="/about/#github" class="home-activity__summary">
+          <span class="home-activity__caption">正在读取…</span>
+          <span class="home-activity__days" aria-hidden="true"></span>
+        </a>
       </section>
       <section class="sidebar__section">
         <h3 class="sidebar__section-title meta-text bill-heading">
@@ -1138,15 +1227,16 @@
 <script src="/scripts/search.js?v=20261130"></script>
   
 
-  <script src="/scripts/site.js?v=20261203a" defer></script>
+  <script src="/scripts/site.js?v=20261227g" defer></script>
   
   <script src="/scripts/views.js?v=20261202d" data-host="https://stats.are.ink" defer></script>
   
   
 
-<script src="/scripts/shelf.js?v=20261227a" defer></script>
+<script src="/scripts/home-updates.js?v=20261227k" defer></script>
+<script src="/scripts/shelf.js?v=20261227g" defer></script>
 <script src="/scripts/visitors.js?v=20261227a" defer></script>
-<script src="/scripts/daily-bill.js?v=20261227a" defer></script>
+<script src="/scripts/daily-bill.js?v=20261227g" defer></script>
 
 
 <script src="/scripts/hero.js?v=20261222a" defer></script>

@@ -2,6 +2,8 @@
    1. 二级菜单：电脑端通栏下拉、手机端整屏菜单
    2. 导航红线：悬停时滑到对应菜单项，移开后滑回当前栏目
    3. 正文图片点击放大，连续多图组内切换 */
+// Gridea Pro 的本地预览只提供博客本体，独立数据仓库从站点的公开地址读取。
+var blogDataOrigin = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'https://are.ink' : '';
 /* 二级菜单的交互：电脑端悬停下拉，手机端整屏菜单。结构由模板输出，这里只管开合。 */
 (function () {
   var root = document.documentElement;

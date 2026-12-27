@@ -14,7 +14,7 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
-<link rel="stylesheet" href="/styles/design.css?v=20261227a">
+<link rel="stylesheet" href="/styles/design.css?v=20261227m">
 
 
 
@@ -439,7 +439,7 @@
 
   <div class="memo-timeline">
     
-    <div class="memo-item" data-created="2026-12-14">
+    <div class="memo-item" id="memo-6M9rQZ" data-created="2026-12-14">
       <div class="memo-item__marker"></div>
       <div class="memo-item__card">
         <div class="memo-item__content article-content">
@@ -451,7 +451,7 @@
       </div>
     </div>
     
-    <div class="memo-item" data-created="2026-04-22">
+    <div class="memo-item" id="memo-bPKEu2" data-created="2026-04-22">
       <div class="memo-item__marker"></div>
       <div class="memo-item__card">
         <div class="memo-item__content article-content">
@@ -462,7 +462,7 @@
       </div>
     </div>
     
-    <div class="memo-item" data-created="2026-02-25">
+    <div class="memo-item" id="memo-JQY9yS" data-created="2026-02-25">
       <div class="memo-item__marker"></div>
       <div class="memo-item__card">
         <div class="memo-item__content article-content">
@@ -473,7 +473,7 @@
       </div>
     </div>
     
-    <div class="memo-item" data-created="2026-02-25">
+    <div class="memo-item" id="memo-gO8cKO" data-created="2026-02-25">
       <div class="memo-item__marker"></div>
       <div class="memo-item__card">
         <div class="memo-item__content article-content">
@@ -484,7 +484,7 @@
       </div>
     </div>
     
-    <div class="memo-item" data-created="2026-02-25">
+    <div class="memo-item" id="memo-wAKGac" data-created="2026-02-25">
       <div class="memo-item__marker"></div>
       <div class="memo-item__card">
         <div class="memo-item__content article-content">
@@ -495,7 +495,7 @@
       </div>
     </div>
     
-    <div class="memo-item" data-created="2026-02-25">
+    <div class="memo-item" id="memo-OPK4sp" data-created="2026-02-25">
       <div class="memo-item__marker"></div>
       <div class="memo-item__card">
         <div class="memo-item__content article-content">
@@ -506,7 +506,7 @@
       </div>
     </div>
     
-    <div class="memo-item" data-created="2026-02-25">
+    <div class="memo-item" id="memo-RMejGe" data-created="2026-02-25">
       <div class="memo-item__marker"></div>
       <div class="memo-item__card">
         <div class="memo-item__content article-content">
@@ -550,6 +550,10 @@
         box.append(side, notes); list.append(box);
       });
       timeline.replaceChildren(bars, names, list);
+      if (location.hash.indexOf('#memo-') === 0) {
+        var target = document.getElementById(location.hash.slice(1));
+        if (target) requestAnimationFrame(function () { target.scrollIntoView({ block: 'start', behavior: 'instant' }); });
+      }
     })();
   </script>
 
@@ -772,7 +776,7 @@
 <script src="/scripts/search.js?v=20261130"></script>
   
 
-  <script src="/scripts/site.js?v=20261203a" defer></script>
+  <script src="/scripts/site.js?v=20261227g" defer></script>
   
   <script src="/scripts/views.js?v=20261202d" data-host="https://stats.are.ink" defer></script>
   

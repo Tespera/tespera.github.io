@@ -6,7 +6,7 @@
   var reading = document.getElementById('readingShelf');
   var page = reading || document.getElementById('shelfPage'), body = reading || document.getElementById('shelfBody');
   if (!page || !body) return;
-  var base = page.dataset.src;
+  var base = blogDataOrigin + page.dataset.src;
 
   function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function stars(n) { return n ? '<span class="stars" aria-label="我打 ' + n + ' 星">' + '★'.repeat(n) + '<i>' + '★'.repeat(5 - n) + '</i></span>' : ''; }

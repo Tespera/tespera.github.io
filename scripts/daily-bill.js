@@ -61,7 +61,7 @@
     box.innerHTML = html;
   }
 
-  fetch('/blog-data/ai/tokens.json', { cache: 'no-cache' }).then(function (response) {
+  fetch(blogDataOrigin + '/blog-data/ai/tokens.json', { cache: 'no-cache' }).then(function (response) {
     if (!response.ok) throw new Error(response.status);
     return response.json();
   }).then(render).catch(function () { box.textContent = '暂时读不到账单'; });
