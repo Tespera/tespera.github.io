@@ -120,27 +120,49 @@
     var counts = days.map(function (row) { return row[1]; });
     var total = counts.reduce(function (sum, count) { return sum + count; }, 0);
     var active = counts.filter(Boolean).length;
-    var peak = Math.max(1, ...counts);
+    var peak = Math.max(...counts);
     var block = activity.querySelector('.home-activity__summary');
     var caption = block.querySelector('.home-activity__caption');
     caption.replaceChildren(
-      element('span', '', '近 30 天'),
-      element('strong', '', String(active)), ' 天活跃',
-      element('strong', '', total.toLocaleString('zh-CN')), ' 次贡献'
+      element('strong', '', total.toLocaleString('zh-CN')), '次贡献',
+      element('span', '', '近 30 天 · ' + active + ' 天活跃')
     );
-    block.title = days[0][0] + ' 至 ' + data.updated + ' · GitHub 公开贡献';
-    var heat = block.querySelector('.home-activity__days');
-    '一二三四五六日'.split('').forEach(function (weekday) {
-      heat.append(element('span', '', weekday));
+    var trend = block.querySelector('.home-activity__trend');
+    var plot = trend.querySelector('.home-activity__plot');
+    var marker = plot.querySelector('.home-activity__marker');
+    function shortDate(index) {
+      return days[index][0].slice(5).replace('-', '/').replace(/^0/, '');
+    }
+    // 30 天之间有 29 个间隔，横坐标与图中的 290 个单位对应。
+    var heights = counts.map(function (n) { return 86 * (1 - n / (peak || 1)); });
+    var line = 'M' + heights.map(function (y, i) { return i * 10 + ',' + y; }).join(' L');
+    plot.querySelector('.home-activity__line').setAttribute('d', line);
+    plot.querySelector('.home-activity__area').setAttribute('d', line + ' V86 H0 Z');
+    trend.querySelector('.home-activity__range').append(element('span', '', shortDate(0)), element('span', '', shortDate(29)));
+    var selected = -1;
+    function mark(index) {
+      if (selected === index) return;
+      selected = index;
+      marker.style.left = index / 29 * 100 + '%';
+      marker.style.top = heights[index] + 'px';
+      marker.firstElementChild.replaceChildren(shortDate(index) + ' · ', element('b', '', counts[index] + ' 次'));
+      var label = marker.firstElementChild;
+      var half = label.offsetWidth / 2;
+      var center = plot.clientWidth * index / 29;
+      label.style.left = Math.max(half - center, Math.min(0, plot.clientWidth - half - center)) + 'px';
+    }
+    trend.hidden = false;
+    var highest = counts.indexOf(peak);
+    mark(highest);
+    block.setAttribute('aria-label', caption.textContent + '，' + days[0][0] + ' 至 ' + data.updated +
+      '，最高单日 ' + peak + ' 次，查看 GitHub 详情');
+    plot.addEventListener('pointermove', function (event) {
+      if (event.pointerType !== 'mouse') return;
+      var bounds = plot.getBoundingClientRect();
+      var index = Math.round((event.clientX - bounds.left) / bounds.width * 29);
+      mark(Math.max(0, Math.min(29, index)));
     });
-    days.forEach(function (day) {
-      var date = new Date(day[0]);
-      var cell = element('i', '', String(date.getUTCDate()));
-      if (day === days[0]) cell.style.gridColumnStart = date.getUTCDay() || 7;
-      cell.title = day[0] + ' · ' + day[1] + ' 次贡献';
-      cell.style.setProperty('--level', day[1] ? 15 + 60 * Math.sqrt(day[1] / peak) + '%' : '0%');
-      heat.append(cell);
-    });
+    plot.addEventListener('pointerleave', function () { mark(highest); });
   }
 
   var comments = document.querySelector('.home-comments');

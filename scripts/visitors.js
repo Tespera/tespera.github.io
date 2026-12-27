@@ -13,6 +13,7 @@
     var STATS = (root.dataset.stats || '').replace(/\/$/, '');
     if (!STATS) return;
     var compact = !root.querySelector('.vmap__ticker');
+    var latest = root.querySelector('.vmap__latest');
     var NS = 'http://www.w3.org/2000/svg', canvas = root.querySelector('canvas'), svg = root.querySelector('svg');
     var past = root.querySelector('.vmap__past'), now = root.querySelector('.vmap__now'), ticker = root.querySelector('.vmap__ticker'), online = root.querySelector('[data-online]');
     var L, land, SPAN, cols, W = 0, H = 0, known = {}, lit = {};
@@ -54,11 +55,24 @@
       ticker.insertBefore(li, ticker.firstChild); while (ticker.children.length > 4) ticker.lastChild.remove();
     }
     function ago(iso) {
-      var m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 6e4));
+      var m = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 6e4));
       return m < 1 ? '刚刚' : m < 60 ? m + ' 分钟前' : m < 1440 ? Math.floor(m / 60) + ' 小时前' : Math.floor(m / 1440) + ' 天前';
     }
     function update(d, first) {
       root.querySelector('[data-countries]').textContent = d.countries;
+      if (latest) {
+        // 访客数据按城市汇总，只展示最近一次访问的城市和时间。
+        var last = d.visitors.reduce(function (recent, city) {
+          return city.name && city.last && (!recent || city.last > recent.last) ? city : recent;
+        }, null);
+        latest.hidden = !last;
+        if (last) {
+          var time = latest.querySelector('time');
+          time.dateTime = last.last;
+          time.textContent = ago(last.last);
+          latest.querySelector('b').textContent = last.name;
+        }
+      }
       var recent = Date.now() - 5 * 6e4;
       d.visitors.forEach(function (v, i) {
         var k = key(v), prev = known[k];

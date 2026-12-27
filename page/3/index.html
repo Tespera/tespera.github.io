@@ -14,7 +14,7 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
-<link rel="stylesheet" href="/styles/design.css?v=20261227m">
+<link rel="stylesheet" href="/styles/design.css?v=20261228a">
 
 
 
@@ -1087,7 +1087,23 @@
         </div>
         <a href="/about/#github" class="home-activity__summary">
           <span class="home-activity__caption">正在读取…</span>
-          <span class="home-activity__days" aria-hidden="true"></span>
+          <span class="home-activity__trend" aria-hidden="true" hidden>
+            <span class="home-activity__plot">
+              <svg viewBox="0 0 290 86" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="contributionFill" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--accent)" stop-opacity=".42"/>
+                    <stop offset="100%" stop-color="var(--accent)" stop-opacity=".02"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 43H290" stroke="var(--line)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+                <path class="home-activity__area" fill="url(#contributionFill)"/>
+                <path class="home-activity__line" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <span class="home-activity__marker"><span></span></span>
+            </span>
+            <span class="home-activity__range"></span>
+          </span>
         </a>
       </section>
       <section class="sidebar__section">
@@ -1106,6 +1122,7 @@
           <canvas class="vmap__land" aria-hidden="true"></canvas>
           <svg class="vmap__svg" role="img" aria-label="近 7 天访客分布"><g class="vmap__past"></g><g class="vmap__now"></g></svg>
         </div>
+        <p class="vmap__latest" hidden><time></time> · 来自<b></b></p>
         <p class="vmap__sub">近 7 天 · <b data-countries>—</b> 个国家和地区</p>
       </section>
     </aside>
@@ -1233,9 +1250,9 @@
   
   
 
-<script src="/scripts/home-updates.js?v=20261227k" defer></script>
+<script src="/scripts/home-updates.js?v=20261228a" defer></script>
 <script src="/scripts/shelf.js?v=20261227g" defer></script>
-<script src="/scripts/visitors.js?v=20261227a" defer></script>
+<script src="/scripts/visitors.js?v=20261228b" defer></script>
 <script src="/scripts/daily-bill.js?v=20261227g" defer></script>
 
 
