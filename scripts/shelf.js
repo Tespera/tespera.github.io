@@ -3,7 +3,8 @@
    书架：想读 / 在读 / 读过三层搁板，点书脊转出封面并更新该层的说明。
    网址带 #film / #tv / #book 时直接打开对应标签。 */
 (function () {
-  var page = document.getElementById('shelfPage'), body = document.getElementById('shelfBody');
+  var reading = document.getElementById('readingShelf');
+  var page = reading || document.getElementById('shelfPage'), body = reading || document.getElementById('shelfBody');
   if (!page || !body) return;
   var base = page.dataset.src;
 
@@ -63,7 +64,7 @@
     }).join('');
   }
   function bookcase(books) {
-    var tiers = [['wish', '想读'], ['doing', '在读'], ['done', '读过']].map(function (t) {
+    var tiers = (reading ? [['doing', '在读']] : [['wish', '想读'], ['doing', '在读'], ['done', '读过']]).map(function (t) {
       var mine = books.filter(function (i) { return i.status === t[0]; }).sort(function (a, b) { return b.marked_at.localeCompare(a.marked_at); });
       var track = '<p class="shelf-empty">还没有</p>', cap = '';
       if (mine.length) {
@@ -72,8 +73,10 @@
         cap = '<div class="shelf-cap" aria-live="polite"><strong>' + esc(short(first.title)) + '</strong><span class="stars">' + (first.my_rating ? '★'.repeat(first.my_rating) + '<i>' + '★'.repeat(5 - first.my_rating) + '</i>' : '') + '</span>'
           + '<p><span data-line>' + esc(describe(first)) + '</span>　<a href="' + esc(first.url) + '" target="_blank" rel="noopener">详情 ↗</a></p></div>';
       }
-      return '<section class="shelf-tier"><h3 class="shelf-tier__name">' + t[1] + '<span>' + mine.length + '</span></h3><div class="shelf"><div class="shelf__track">' + track + '</div></div>' + cap + '</section>';
+      var title = reading ? '' : '<h3 class="shelf-tier__name">' + t[1] + '<span>' + mine.length + '</span></h3>';
+      return '<section class="shelf-tier">' + title + '<div class="shelf"><div class="shelf__track">' + track + '</div></div>' + cap + '</section>';
     }).join('');
+    if (reading) return tiers;
     return '<div class="shelf-card">' + tiers + '<div class="shelf-foot"><span>点书脊看封面，左右滑动翻看</span><span>数据来自 <a href="https://book.douban.com/people/162368243/" target="_blank" rel="noopener">豆瓣读书</a></span></div></div>';
   }
 
@@ -82,6 +85,12 @@
     var films = items.filter(function (i) { return i.kind === 'movie'; });
     var shows = items.filter(function (i) { return i.kind === 'tv'; });
     var books = items.filter(function (i) { return i.kind === 'book'; });
+    if (reading) {
+      body.innerHTML = bookcase(books);
+      body.removeAttribute('aria-busy');
+      bindBooks();
+      return;
+    }
     var rated = films.concat(shows).map(function (i) { return i.my_rating; }).filter(Boolean);
     var avg = rated.length ? (rated.reduce(function (a, b) { return a + b; }, 0) / rated.length).toFixed(1) : '–';
     var first = films.concat(shows).sort(function (a, b) { return b.marked_at.localeCompare(a.marked_at); })[0];
@@ -135,6 +144,10 @@
       });
     });
 
+    bindBooks();
+  }
+
+  function bindBooks() {
     // 书架：每层各自点开一本
     body.querySelectorAll('.shelf-tier').forEach(function (tier) {
       var cap = tier.querySelector('.shelf-cap'), track = tier.querySelector('.shelf__track');
@@ -161,6 +174,6 @@
 
   fetch(base + 'data.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(render).catch(function () {
     body.removeAttribute('aria-busy');
-    body.innerHTML = '<p class="empty-state__text">书影数据暂时没加载出来，稍后再试。</p>';
+    body.innerHTML = '<p class="shelf-empty">暂时读不到书架数据</p>';
   });
 })();

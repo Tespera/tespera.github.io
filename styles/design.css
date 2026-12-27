@@ -1041,3 +1041,43 @@ a.poster:hover .shelf-cover { transform: translateY(-5px); box-shadow: 0 0 0 1px
   .hero-controls { bottom:calc(var(--s-5) - 5px); }
   .hero-nav { gap:0; }
 }
+
+/* 首页侧栏跟随文章滚动，窄屏移到文章列表后。 */
+.sidebar:has(#readingShelf) { position: static; align-self: flex-start; }
+.sidebar__section-title a { color: inherit; }
+.sidebar__section-title a:hover { color: var(--text-1); }
+#readingShelf .shelf { --h: 148px; }
+#readingShelf .shelf__track:has(.bk:only-child) { justify-content: center; }
+#readingShelf .shelf-cap strong { font-size: var(--fs-ui); }
+#readingShelf .shelf-cap p { line-height: 1.65; }
+#readingShelf .shelf-cap a { white-space: nowrap; }
+#readingShelf .shelf__track { padding-inline: 4px; }
+#readingShelf .shelf::after { left: 0; right: 0; height: 11px; }
+.bill-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.bill-heading a:last-child { color: var(--text-3); letter-spacing: 0; font-weight: 400; white-space: nowrap; }
+.bill-heading a:hover { color: var(--text-1); }
+#dailyBill { color: var(--text-3); font-size: var(--fs-meta); font-variant-numeric: tabular-nums; }
+#dailyBill time { color: var(--text-4); }
+#dailyBill dl { margin: var(--s-3) 0 0; }
+#dailyBill dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+#dailyBill dd { margin: 0; color: var(--text-1); }
+#dailyBill dl div + div { margin-top: 6px; }
+#dailyBill .bill-days dd { display: flex; align-items: center; flex: 1; gap: 12px; }
+.bill-days dd > span { flex: 1; }
+.bill-days dd b { min-width: 9ch; text-align: right; font-weight: 400; }
+.bill-days dd i { display: block; min-width: 2px; height: 4px; border-radius: 2px; background: var(--accent); }
+#dailyBill .bill-totals { margin-top: var(--s-3); padding-top: var(--s-3); border-top: 1px dashed var(--line); }
+#dailyBill .bill-total dd { font-size: var(--fs-item); font-weight: 500; }
+#dailyBill .bill-note { color: var(--text-4); margin: 6px 0 0; }
+.sidebar .vmap { background: none; border: 0; border-radius: 0; }
+.sidebar .vmap__sub, .sidebar .vmap__live { position: static; font-size: var(--fs-meta); }
+.sidebar .vmap__sub { color: var(--text-3); margin-top: var(--s-3); }
+.sidebar .vmap__head { display: flex; align-items: baseline; gap: 8px; }
+.sidebar .vmap__head h3 { margin-bottom: 0; }
+.sidebar .vmap__live { gap: 5px; }
+@media (max-width: 1024px) {
+  .content-grid:has(#readingShelf) { display: block; }
+  .sidebar:has(#readingShelf) { display: block; width: 100%; margin-top: var(--s-6); border-top: 1px solid var(--line); }
+  .sidebar:has(#readingShelf) > div { display: none; }
+  #readingShelf .shelf { --h: 176px; }
+}

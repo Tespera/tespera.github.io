@@ -116,17 +116,26 @@
   // ── AI 账单 ──
   function renderAI(T) {
     var t = T.total, top = t.top_day.split('-');
-    var rows = T.months.map(function (m) { return '<tr><td>' + dotted(m.month) + '</td><td>' + m.days + '</td><td>' + (m.tokens / 1e8).toFixed(1) + ' 亿</td><td>' + money(m.cost) + '</td></tr>'; }).join('');
+    function tokens(n) {
+      var divisor = n >= 1e8 ? 1e8 : n >= 1e4 ? 1e4 : 1;
+      var unit = divisor === 1e8 ? ' 亿' : divisor === 1e4 ? ' 万' : '';
+      return (n / divisor).toLocaleString('zh-CN', {maximumFractionDigits: 2}) + unit;
+    }
+    var combined = T.daily.some(function (d) { return d[3] && d[3].Codex; });
+    var brand = combined ? 'CLAUDE CODE · CODEX' : 'CLAUDE CODE';
+    var basis = combined ? '按 Anthropic 与 OpenAI API 标准价折算 · 实际使用订阅' : '按 Anthropic API 官方价目折算 · 实际用的是 Max 订阅';
+    if (t.unpriced) basis += ' · ' + num(t.unpriced) + ' Tokens 未计价';
+    var rows = T.months.map(function (m) { return '<tr><td>' + dotted(m.month) + '</td><td>' + m.days + '</td><td>' + tokens(m.tokens) + '</td><td>' + money(m.cost) + '</td></tr>'; }).join('');
     var cm = (page.dataset.crabMeta || '36,16,61,12').split(',').map(Number);
     var crab = '--crab:url(' + page.dataset.crab + ');--n:' + cm[2] + ';--dur:' + (cm[2] / cm[3]).toFixed(2) + 's;--cw:' + cm[0] + ';--ch:' + cm[1];
     var receipt = '<div class="ab-receipt"><div class="ab-receipt__crab" style="' + crab + '" role="img" aria-label="Claude 的小螃蟹 Clawd 在写代码"></div>' +
-      '<p class="ab-receipt__brand">CLAUDE CODE</p><p class="ab-receipt__sub">我的 Vibe Coding 账单</p>' +
+      '<p class="ab-receipt__brand">' + brand + '</p><p class="ab-receipt__sub">我的 Vibe Coding 账单</p>' +
       '<p class="ab-receipt__range">' + dotted(T.since) + ' — ' + dotted(T.updated) + '</p>' +
       '<table><thead><tr><th>月份</th><th>天</th><th>Tokens</th><th>折合</th></tr></thead><tbody>' + rows + '</tbody>' +
-      '<tfoot><tr><td>合计</td><td>' + t.days + '</td><td>' + Math.round(t.tokens / 1e8) + ' 亿</td><td>' + money(t.cost) + '</td></tr></tfoot></table>' +
-      '<dl><div><dt>最忙的一天</dt><dd>' + top[1] + '.' + top[2] + ' · ' + money(t.top_cost) + '</dd></div><div><dt>会话</dt><dd>' + num(t.sessions) + ' 次</dd></div><div><dt>Claude 回复</dt><dd>' + num(t.replies) + ' 条</dd></div></dl>' +
-      '<p class="ab-receipt__stamp" aria-hidden="true"><b>PAID</b><small>WITH MAX PLAN</small></p>' +
-      '<p class="ab-receipt__note">按 Anthropic API 官方价目折算 · 实际用的是 Max 订阅</p><div class="ab-receipt__code" aria-hidden="true"></div></div>';
+      '<tfoot><tr><td>合计</td><td>' + t.days + '</td><td>' + tokens(t.tokens) + '</td><td>' + money(t.cost) + '</td></tr></tfoot></table>' +
+      '<dl><div><dt>最忙的一天</dt><dd>' + top[1] + '.' + top[2] + ' · ' + money(t.top_cost) + '</dd></div><div><dt>会话</dt><dd>' + num(t.sessions) + ' 次</dd></div><div><dt>模型回复</dt><dd>' + num(t.replies) + ' 条</dd></div></dl>' +
+      '<p class="ab-receipt__stamp" aria-hidden="true"><b>PAID</b><small>' + (combined ? 'WITH SUBSCRIPTIONS' : 'WITH MAX PLAN') + '</small></p>' +
+      '<p class="ab-receipt__note">' + basis + '</p><div class="ab-receipt__code" aria-hidden="true"></div></div>';
     var daily = T.daily, mx = Math.max.apply(null, daily.map(function (d) { return d[1]; })), d0 = daily[0][0], n = days(d0, T.updated) + 1, by = {}, bars = '';
     daily.forEach(function (d) { by[d[0]] = d; });
     for (var i = 0; i < n; i++) {
@@ -139,16 +148,27 @@
       return '<li data-tip="' + esc(m.model) + '　' + (m.tokens / 1e8).toFixed(1) + ' 亿 tokens"><span>' + esc(m.model) + '</span><i><b style="width:' + (m.cost / mmax * 100).toFixed(1) + '%"></b></i><em>' + money(m.cost) + '</em></li>';
     }).join('') + '</ul>';
     var figs = '<dl class="ab-figures ab-figures--6">' +
-      '<div data-tip="' + (days(T.since, T.updated) + 1) + ' 天里有 ' + t.days + ' 天在用 Claude Code"><dt>Coding 天数</dt><dd>' + t.days + '<small>天</small></dd></div>' +
+      '<div data-tip="' + (days(T.since, T.updated) + 1) + ' 天里有 ' + t.days + ' 天使用编程助手"><dt>Coding 天数</dt><dd>' + t.days + '<small>天</small></dd></div>' +
       '<div><dt>最忙的一天</dt><dd>' + Number(top[1]) + '<small>月</small>' + Number(top[2]) + '<small>日</small><small class="ab-figures__aside">' + money(t.top_cost) + '</small></dd></div>' +
       '<div><dt>会话</dt><dd>' + num(t.sessions) + '<small>次</small></dd></div>' +
-      '<div><dt>Claude 回复</dt><dd>' + num(t.replies) + '<small>条</small></dd></div>' +
-      '<div><dt>Tokens</dt><dd>' + Math.round(t.tokens / 1e8) + '<small>亿</small></dd></div>' +
+      '<div><dt>模型回复</dt><dd>' + num(t.replies) + '<small>条</small></dd></div>' +
+      '<div><dt>Tokens</dt><dd>' + tokens(t.tokens) + '</dd></div>' +
       '<div><dt>折合 API 费用</dt><dd>' + money(t.cost) + '</dd></div></dl>';
     var side = '<div class="ab-ai-side"><div class="ab-card ab-card--daily"><div class="ab-card__head"><h3>每天的花费</h3><span>峰值 ' + money(mx) + '</span></div><div class="ab-daily">' + bars + '</div>' +
       '<div class="ab-stars__axis"><span>' + dotted(d0) + '</span><span>' + dotted(T.updated) + '</span></div></div>' +
       '<div class="ab-card"><div class="ab-card__head"><h3>用到的模型</h3><span>折合费用</span></div>' + models + '</div></div>';
-    return { html: figs + '<div class="ab-ai-grid">' + receipt + side + '</div>' };
+    var totals = {};
+    daily.forEach(function (d) {
+      Object.keys(d[3] || {}).forEach(function (key) {
+        var item = totals[key] || (totals[key] = {tokens: 0, cost: 0});
+        item.tokens += d[3][key].tokens;
+        item.cost += d[3][key].cost;
+      });
+    });
+    var split = combined ? '<dl class="ab-figures ab-figures--2">' + Object.keys(totals).map(function (key) {
+      return '<div><dt>' + esc(key) + '</dt><dd>' + tokens(totals[key].tokens) + '<small> Tokens · ' + money(totals[key].cost) + '</small></dd></div>';
+    }).join('') + '</dl>' : '';
+    return { html: figs + split + '<div class="ab-ai-grid">' + receipt + side + '</div>' };
   }
 
   // ── 足迹 ──
@@ -182,97 +202,12 @@
     }).catch(function () { panel.innerHTML = '<p class="ab-loading">暂时读不到数据，稍后刷新再试。</p>'; delete panel.dataset.state; });
   }
 
-  // ── 访客地图 ──
-  // 陆地点阵（/scripts/vmap-land.json，0.5° 栅格，按行记 [起点, 长度]）+ 统计服务 /api/public/visitors（近 7 天，按城市汇总，不含任何个人信息）。
-  // 近 7 天的访客是暗红小点；5 分钟内来过的亮起并呼吸；页面开着时每 30 秒刷新，新来的访客荡开涟漪。
-  // “你”的位置取 /api/public/whereami（按请求现算、不缓存），只在打开时问一次。
-  function initVisitors(root) {
-    if (!root || root.dataset.ready) return; root.dataset.ready = 1;
-    if (!STATS) return;
-    var NS = 'http://www.w3.org/2000/svg', canvas = root.querySelector('canvas'), svg = root.querySelector('svg');
-    var past = root.querySelector('.vmap__past'), now = root.querySelector('.vmap__now'), ticker = root.querySelector('.vmap__ticker'), online = root.querySelector('[data-online]');
-    var L, land, SPAN, cols, W = 0, H = 0, known = {}, lit = {};
-    function key(v) { return v.cc + '|' + v.name; }
-    function xy(lng, lat) { return [(lng + 180) / 360 * W, (L.lat1 - lat) / SPAN * H]; }
-    function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
-    function place(g, v) { g.dataset.lng = v.lng; g.dataset.lat = v.lat; var p = xy(v.lng, v.lat); g.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')'); return g; }
-    function draw() {
-      var w = canvas.clientWidth; if (!w || w === W) return;
-      W = w; H = Math.round(W * SPAN / 360);
-      var dpr = Math.min(window.devicePixelRatio || 1, 3), gap = W < 600 ? 4 : 5, r = gap < 5 ? .85 : 1.05;
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.height = H + 'px';
-      var ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
-      ctx.fillStyle = getComputedStyle(root).getPropertyValue('--vmap-land').trim() || 'rgba(255,255,255,.24)';
-      ctx.beginPath();
-      for (var y = gap / 2; y < H; y += gap) {
-        var row = land[Math.floor(y / H * SPAN / L.res)]; if (!row) continue;
-        for (var x = gap / 2; x < W; x += gap) {
-          if (!row[Math.floor(x / W * cols)]) continue;
-          var px = Math.round(x * dpr) / dpr, py = Math.round(y * dpr) / dpr;   // 圆心对齐设备像素
-          ctx.moveTo(px + r, py); ctx.arc(px, py, r, 0, Math.PI * 2);
-        }
-      }
-      ctx.fill();
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      svg.querySelectorAll('[data-lng]').forEach(function (g) { place(g, { lng: +g.dataset.lng, lat: +g.dataset.lat }); });
-    }
-    function light(v, isMe, fresh) {
-      var k = isMe ? 'me' : key(v), g = lit[k];
-      if (g) { g.remove(); }
-      g = lit[k] = place(el('g', {}, now), v);
-      if (fresh) { el('circle', { class: 'ring', r: 22 }, g); el('circle', { class: 'ring', r: 22 }, g); }
-      var R = isMe ? 3.4 : 2.8; el('circle', { class: 'glow', r: R }, g); el('circle', { class: 'core', r: R }, g);
-      if (isMe) { var t = el('text', { class: 'me-label', x: 8, y: 4 }, g); t.textContent = '你'; }
-    }
-    function tick(text) {
-      var li = document.createElement('li'); li.innerHTML = '<i></i>' + text;
-      ticker.insertBefore(li, ticker.firstChild); while (ticker.children.length > 4) ticker.lastChild.remove();
-    }
-    function ago(iso) {
-      var m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 6e4));
-      return m < 1 ? '刚刚' : m < 60 ? m + ' 分钟前' : m < 1440 ? Math.floor(m / 60) + ' 小时前' : Math.floor(m / 1440) + ' 天前';
-    }
-    function update(d, first) {
-      root.querySelector('[data-countries]').textContent = d.countries;
-      var recent = Date.now() - 5 * 6e4;
-      d.visitors.forEach(function (v, i) {
-        var k = key(v), prev = known[k];
-        if (!prev) { var g = place(el('g', {}, past), v); var c = el('circle', { r: Math.min(1.8 + v.n * .35, 3.6) }, g); c.style.animationDelay = (first ? i * 12 : 0) + 'ms'; }
-        var isNew = !first && (!prev || v.last > prev.last);
-        if (isNew) { light(v, false, true); tick('刚刚 · 来自<b>' + esc(v.name) + '</b>'); }
-        else if (Date.parse(v.last) > recent) light(v, false, false);
-        else if (lit[k]) lit[k].classList.add('out');
-        known[k] = v;
-      });
-      if (first) d.visitors.slice(-4).forEach(function (v) { tick(ago(v.last) + ' · 来自<b>' + esc(v.name) + '</b>'); });
-    }
-    function poll(first) {
-      if (!first && (document.hidden || root.closest('[hidden]'))) return;
-      if (first) fetch(STATS + '/api/public/whereami', { mode: 'cors', credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (me) { if (me && me.name) setTimeout(function () { light(me, true, true); tick('你 · <b>' + esc(me.name) + '</b>'); }, 600); }).catch(function () { });
-      fetch(STATS + '/api/public/visitors', { mode: 'cors', credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) { if (d && d.visitors) update(d, first); }).catch(function () { });
-      fetch(STATS + '/api/public/online', { mode: 'cors', credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) { if (d && typeof d.online === 'number') online.textContent = Math.max(d.online, 1); }).catch(function () { });
-    }
-    fetch('/scripts/vmap-land.json').then(function (r) { return r.json(); }).then(function (l) {
-      L = l; SPAN = L.lat1 - L.lat0; cols = 360 / L.res;
-      land = L.mask.map(function (runs) { var row = new Uint8Array(cols); for (var i = 0; i < runs.length; i += 2) row.fill(1, runs[i], runs[i] + runs[i + 1]); return row; });
-      draw(); poll(true);
-      addEventListener('resize', draw);
-      new MutationObserver(function () { W = 0; draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });   // 切换深浅色时重画
-      if (window.ResizeObserver) new ResizeObserver(draw).observe(canvas);
-      setInterval(poll, 30000);
-      document.addEventListener('visibilitychange', function () { poll(false); });
-    }).catch(function () { });
-  }
-
   // ── 标签切换（网址带 #标签名，可直接分享某一页） ──
   function select(key) {
     var btn = page.querySelector('.ab-tabs [data-tab="' + key + '"]'); if (!btn) return;
     page.querySelectorAll('.ab-tabs [data-tab]').forEach(function (b) { b.setAttribute('aria-selected', b === btn); });
     page.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== key; if (!p.hidden) render(p); });
-    if (key === 'visitors') initVisitors(document.getElementById('vmap'));
+    if (key === 'visitors') document.getElementById('vmap').dispatchEvent(new Event('show-map'));
     hideTip();
   }
   // 导航二级菜单里指向本页的链接（关于我 = /about/，AI 账单 = /about/#ai）跟着当前标签高亮；“关于我”标签不带 #，对应 /about/

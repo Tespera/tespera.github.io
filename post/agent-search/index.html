@@ -14,15 +14,17 @@
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 <link rel="stylesheet" href="/styles/main.min.css">
 
-<link rel="stylesheet" href="/styles/design.css?v=20261222e">
+<link rel="stylesheet" href="/styles/design.css?v=20261227a">
 
 
 
 <script defer src="https://stats.are.ink/ink.js" data-website-id="a4ea7d46-21cb-4061-86a0-b996f94a733a" data-domains="are.ink" data-exclude-hash="true"></script>
 
 
+<link rel="alternate" type="application/rss+xml" title="述尔" href="/feed.xml">
 
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" type="image/png" href="/./images/avatar.png">
 
 
 <script>
@@ -37,7 +39,7 @@
   })();
 </script>
 
-  <meta name="generator" content="Gridea Pro 1.4.0+local.94c0ca3">
+  <meta name="generator" content="Gridea Pro 1.4.0+local.003d84a">
   <title>Loria 逛了一圈互联网，回来给我的博客推荐了一个功能 | 述尔</title>
   
 <meta name="description" content="Loria 给自己的博客装了一个 AI 用的搜索框，又推荐我也装上。用「Gridea Pro」搜一遍，看看它和普通站内搜索有什么区别，再跟着步骤给自己的博客配一个。">
@@ -781,7 +783,10 @@
 /* ── 正文里的 Markdown（发表后的评论和预览共用）：主题全局清掉了间距和列表符号，这里补回 ── */
 #waline .wl-preview .wl-content { font-size: 14px; line-height: 2; }
 #waline .wl-content :is(p, ul, ol, blockquote, pre, table, hr) { margin: 0 0 8px; }
-#waline .wl-content .wl-reply-to { margin: 0 .5em 0 0; }  /* 「@某人」是浮动段落，不能带段后距 */
+/* 回复对象与首段同行，换行时从评论正文左边缘开始。 */
+#waline .wl-card .wl-content .wl-reply-to { float: none; display: inline; margin: 0 .5em 0 0; }
+#waline .wl-content .wl-reply-to + div:has(> p:first-child),
+#waline .wl-content .wl-reply-to + div > p:first-child { display: inline; }
 #waline .wl-content blockquote > :last-child { margin-bottom: 0; }
 #waline .wl-content ul:has(> li > input[type="checkbox"]) { padding-inline-start: 0; }
 #waline .wl-content :is(h1, h2, h3, h4, h5, h6) { margin: 12px 0 6px; font-size: 1em; line-height: 1.6; letter-spacing: 0; }
@@ -1136,6 +1141,6 @@
 
 <!-- 统计脚本推迟到页面加载完成后再运行，不和首屏大图抢带宽（原在 SEO 设置的 GA / 百度统计 ID 字段） -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1SBXPCEK36');var _hmt=_hmt||[];window.addEventListener('load',function(){setTimeout(function(){['https://www.googletagmanager.com/gtag/js?id=G-1SBXPCEK36','https://hm.baidu.com/hm.js?4b792e215f23cf68ed571462a263feb3'].forEach(function(u){var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);});},0);});</script>
-<script>console.log("\n%c ✦ Gridea Pro v1.4.0+local.94c0ca3 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0+local.003d84a %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>
